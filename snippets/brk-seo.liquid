@@ -47,8 +47,9 @@
       assign custom_description = product.metafields.global.description_tag.value | default: product.metafields.global.description_tag
       if custom_description == blank
         assign desc_text = product.description | strip_html | strip_newlines | replace: '  ', ' ' | strip | truncate: 110
+        assign price_text = product.price | money_without_trailing_zeros
         capture seo_description
-          echo product.title | append: ' por ' | append: product.price | money_without_trailing_zeros
+          echo product.title | append: ' por ' | append: price_text
           if product.price_varies
             echo ' (a partir de)'
           endif

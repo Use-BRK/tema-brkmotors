@@ -12,5 +12,13 @@
     "market": "br"
   },
   "parent": "collection.explorerx-motors.json",
-  "sections": {}
+  "sections": {
+    "explorer_x": {
+      "settings": {
+        "launch_date": "10/12/2026",
+        "launch_hour": "12"
+      },
+      "blocks": {}
+    }
+  }
 }

@@ -166,7 +166,6 @@
           }
         },
         "menu_promotion_kitcasal": {
-          "type": "menu_promotion",
           "settings": {
             "text": "Kit Casal 🔥",
             "item_label": "popular"

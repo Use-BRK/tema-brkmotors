@@ -25,16 +25,8 @@
     {%- if settings.favicon != blank -%}
       <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
     {%- endif -%}
-    <title>
-      {{ page_title }}
-      {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
-      {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
-      {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
-    </title>
-    {% if page_description %}
-      <meta name="description" content="{{ page_description | escape }}">
-    {% endif %}
-    {% render 'meta-tags' %}
+    {%- comment -%} Title, meta description, Open Graph/Twitter e JSON-LD: snippets/brk-seo.liquid {%- endcomment -%}
+    {% render 'brk-seo' %}
     <script>
       // Bloqueia o "script customizado" do edrone (externals/custom/<app_id>/*.js): é
       // escrito para um tema específico e já quebrou em outra loja (erro em todo clique).
@@ -54,6 +46,9 @@
     {% if enable_rtl %}{{ 'rtl.css' | asset_url | stylesheet_tag: preload: true }}{% endif %}
     {{ 'product-card.css' | asset_url | stylesheet_tag }}
     {{ 'brk-redesign.css' | asset_url | stylesheet_tag }}
+    {%- if template.name == 'collection' and template.suffix == 'explorerx-motors' -%}
+      {{ 'brk-explorer-x-header.css' | asset_url | stylesheet_tag }}
+    {%- endif -%}
     {{ 'swiper-bundle.min.css' | asset_url | stylesheet_tag }}
     {{ 'judgeme-reviews.css' | asset_url | stylesheet_tag }}
     {% render 'font-variables' %}

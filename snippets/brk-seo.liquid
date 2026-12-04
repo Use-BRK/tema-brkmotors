@@ -1,0 +1,101 @@
+{%- comment -%}
+  BRK Motors | SEO dinâmico do <head>: title, meta description e robots.
+  Renderizado em layout/theme.liquid. Os dados estruturados (JSON-LD) ficam em brk-seo-schema.liquid
+  e as tags Open Graph/Twitter em meta-tags.liquid.
+
+  Regras:
+  - O título e a descrição de SEO definidos no admin (página inicial em Preferências; coleções e produtos
+    em "Listagem do mecanismo de pesquisa") sempre têm prioridade.
+  - Sem eles, o texto é montado com os dados da própria página.
+  - Textos padrão da página inicial e nome da marca: editor de temas > Configurações do tema > SEO (BRK).
+{%- endcomment -%}
+{%- liquid
+  assign brand = settings.brk_seo_brand | default: shop.name | strip
+  assign seo_title = page_title | strip
+  assign seo_description = page_description | strip_html | strip_newlines | strip
+
+  case request.page_type
+    when 'index'
+      if seo_title == blank or seo_title == shop.name
+        assign seo_title = settings.brk_seo_home_title | default: brand
+      endif
+      if seo_description == blank
+        assign seo_description = settings.brk_seo_home_description
+      endif
+
+    when 'collection'
+      assign custom_title = collection.metafields.global.title_tag.value | default: collection.metafields.global.title_tag
+      if custom_title == blank
+        assign seo_title = collection.title | append: ' | ' | append: brand
+      endif
+      if seo_description == blank
+        assign count = collection.all_products_count
+        capture seo_description
+          echo 'Confira ' | append: collection.title | append: ' na ' | append: brand
+          if count > 1
+            echo ': ' | append: count | append: ' produtos'
+          endif
+          echo '. Camisas com proteção UV50+ e acessórios para motociclismo e aventura, com envio para todo o Brasil.'
+        endcapture
+      endif
+
+    when 'product'
+      assign custom_title = product.metafields.global.title_tag.value | default: product.metafields.global.title_tag
+      if custom_title == blank
+        assign seo_title = product.title | append: ' | ' | append: brand
+      endif
+      assign custom_description = product.metafields.global.description_tag.value | default: product.metafields.global.description_tag
+      if custom_description == blank
+        assign desc_text = product.description | strip_html | strip_newlines | replace: '  ', ' ' | strip | truncate: 110
+        capture seo_description
+          echo product.title | append: ' por ' | append: product.price | money_without_trailing_zeros
+          if product.price_varies
+            echo ' (a partir de)'
+          endif
+          if desc_text != blank
+            echo '. ' | append: desc_text
+          else
+            echo '. Compre na ' | append: brand | append: ' com envio para todo o Brasil.'
+          endif
+        endcapture
+      endif
+
+    else
+      if seo_title == blank
+        assign seo_title = brand
+      endif
+  endcase
+
+  assign seo_description = seo_description | strip_newlines | strip | truncate: 300
+-%}
+<title>
+  {{- seo_title -}}
+  {%- if current_tags %} &ndash; {{ current_tags | join: ', ' }}{% endif -%}
+  {%- if current_page != 1 %} &ndash; Página {{ current_page }}{% endif -%}
+  {%- unless seo_title contains brand or seo_title contains shop.name %} | {{ brand }}{% endunless -%}
+</title>
+{%- if seo_description != blank %}
+  <meta name="description" content="{{ seo_description | escape }}">
+{%- endif %}
+{%- comment -%}
+  Listas de coleção com filtro ou ordenação geram muitas URLs com o mesmo conteúdo: ficam fora do índice,
+  mas os links continuam rastreáveis. A URL canônica (sem parâmetros) segue indexável.
+{%- endcomment -%}
+{%- liquid
+  assign has_filter_params = false
+  if request.page_type == 'collection'
+    if current_tags or collection.sort_by != blank
+      assign has_filter_params = true
+    endif
+    for filter in collection.filters
+      if filter.active_values.size > 0 or filter.min_value.value != blank or filter.max_value.value != blank
+        assign has_filter_params = true
+      endif
+    endfor
+  endif
+-%}
+{%- if has_filter_params %}
+  <meta name="robots" content="noindex, follow">
+{%- endif %}
+{% render 'meta-tags', seo_title: seo_title, seo_description: seo_description %}
+{% render 'brk-seo-schema' %}

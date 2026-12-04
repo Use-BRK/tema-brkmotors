@@ -1898,5 +1898,40 @@
       { "type": "inline_richtext", "id": "promo2_cart_total", "label": "Com par (economia)", "info": "[economia].", "default": "Você economizou <strong>[economia]</strong>" },
       { "type": "inline_richtext", "id": "promo2_cart_unlock", "label": "Animação ao fechar o par", "info": "Aparece por ~2s quando o cliente adiciona a 2ª peça e depois troca para a economia. [percent]. Vazio = sem animação.", "default": "🎉 <strong>[percent] OFF</strong> desbloqueado!" }
     ]
+  },
+  {
+    "name": "SEO (BRK)",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Textos usados quando a página não tem título ou descrição de SEO definidos no admin. Página inicial: o título e a descrição em Loja virtual > Preferências têm prioridade."
+      },
+      {
+        "type": "text",
+        "id": "brk_seo_brand",
+        "label": "Nome da marca nos títulos",
+        "default": "BRK Motors"
+      },
+      {
+        "type": "text",
+        "id": "brk_seo_home_title",
+        "label": "Título da página inicial",
+        "info": "Até 60 caracteres.",
+        "default": "BRK Motors | Camisas UV50+ para Motociclismo e Aventura"
+      },
+      {
+        "type": "textarea",
+        "id": "brk_seo_home_description",
+        "label": "Descrição da página inicial",
+        "info": "Até 160 caracteres.",
+        "default": "Camisas com proteção UV50+, segunda pele, kits e acessórios para motociclistas e aventureiros. Compre na BRK Motors com envio para todo o Brasil."
+      },
+      {
+        "type": "image_picker",
+        "id": "brk_seo_share_image",
+        "label": "Imagem de compartilhamento",
+        "info": "Usada em redes sociais quando a página não tem imagem própria. Recomendado: 1200 x 630 px. Sem imagem, usa o logo."
+      }
+    ]
   }
 ]

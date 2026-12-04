@@ -1,0 +1,146 @@
+/*
+  BRK Motors | Destaque do item "ExplorerX" no menu principal (desktop e mobile).
+  O item é identificado pelo link da coleção: qualquer URL que contenha /collections/explorerx
+  (por exemplo /collections/explorerx ou /collections/explorerx-motors).
+  Não altera o snippet horizontal-menu.liquid; usa apenas o <span> de texto do link.
+*/
+.horizontal-list .level0 > menu-item > a[href*="/collections/explorerx"] {
+  --brk-x-lime: #b6ea6e;
+  --brk-x-lime-strong: #d9ff9e;
+  --brk-x-dark: #0b160d;
+  gap: 6px;
+}
+@media screen and (min-width: 1025px) {
+  .horizontal-list .level0 > menu-item > a[href*="/collections/explorerx"] {
+    gap: 0;
+  }
+
+  /* Pill escura atrás do texto. Reaproveita o a::after que o tema usa como sublinhado no hover
+     (assets/brk-redesign.css, com !important), posicionado atrás do conteúdo: não muda a largura
+     nem a altura do item no menu. */
+  .section-header .horizontal-list .level0 > menu-item > a[href*="/collections/explorerx"]::after,
+  .section-header .horizontal-list .level0:hover > menu-item > a[href*="/collections/explorerx"]::after,
+  .section-header .horizontal-list .level0:focus-within > menu-item > a[href*="/collections/explorerx"]::after,
+  .section-header .horizontal-list .level0.active > menu-item > a[href*="/collections/explorerx"]::after {
+    top: 50% !important;
+    bottom: auto !important;
+    left: 4px !important;
+    width: calc(100% - 8px) !important;
+    height: 34px !important;
+    z-index: -1 !important;
+    border: 1px solid #799a52 !important;
+    border-radius: 999px !important;
+    background: linear-gradient(112deg, #13241a 0%, #0a140d 85%) !important;
+    box-shadow: 0 0 12px rgba(117, 166, 73, 0.18) !important;
+    transform: translateY(-50%) !important;
+    transition: border-color 0.3s, box-shadow 0.3s !important;
+  }
+  .section-header .horizontal-list .level0:hover > menu-item > a[href*="/collections/explorerx"]::after,
+  .section-header .horizontal-list .level0:focus-within > menu-item > a[href*="/collections/explorerx"]::after {
+    border-color: var(--brk-x-lime) !important;
+    box-shadow: 0 0 16px rgba(182, 234, 110, 0.45) !important;
+  }
+
+  /* O selo fica sobre a borda da pill, como uma etiqueta. */
+  .section-header .horizontal-list .level0 > menu-item > a[href*="/collections/explorerx"]::before {
+    top: -4px;
+    right: -10px;
+  }
+}
+
+/* Texto com brilho que percorre a palavra de tempos em tempos. */
+.horizontal-list .level0 > menu-item > a[href*="/collections/explorerx"] > span:first-of-type {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--brk-x-lime);
+  background: linear-gradient(100deg, var(--brk-x-lime) 0%, var(--brk-x-lime) 40%, #ffffff 50%, var(--brk-x-lime) 60%, var(--brk-x-lime) 100%);
+  background-size: 250% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: brk-x-shine 4.5s ease-in-out infinite;
+}
+
+/* Estrela que pisca antes do texto. */
+.horizontal-list .level0 > menu-item > a[href*="/collections/explorerx"] > span:first-of-type::before {
+  content: '\2726';
+  display: inline-block;
+  font-size: 0.8em;
+  line-height: 1;
+  color: var(--brk-x-lime-strong);
+  -webkit-text-fill-color: var(--brk-x-lime-strong);
+  text-shadow: 0 0 6px rgba(182, 234, 110, 0.75);
+  animation: brk-x-twinkle 2.2s ease-in-out infinite;
+}
+
+/* Selo "NOVIDADE", no mesmo formato dos selos do tema (menu_label). Fica no <a>,
+   fora do <span> com texto em gradiente, para não ser recortado pelo background-clip. */
+.horizontal-list .level0 > menu-item > a[href*="/collections/explorerx"]::before {
+  content: 'NOVIDADE';
+  position: absolute;
+  top: 0;
+  right: -18px;
+  z-index: 2;
+  padding: 3px 5px 2px;
+  border-radius: 2px;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  color: var(--brk-x-dark);
+  background: var(--brk-x-lime);
+  pointer-events: none;
+  animation: brk-x-pulse 2.4s ease-out infinite;
+}
+
+/* Mobile (gaveta do menu, fundo claro): a linha vira um cartão escuro nas cores da ExplorerX,
+   com o selo em linha depois do texto. */
+@media screen and (max-width: 1024.98px) {
+  .horizontal-list .level0 > menu-item:has(> a[href*="/collections/explorerx"]) {
+    margin: 10px 0 6px;
+    border: 1px solid #799a52;
+    border-radius: 10px;
+    background: linear-gradient(112deg, #13241a 0%, #0a140d 85%);
+    box-shadow: 0 4px 14px rgba(11, 22, 13, 0.18);
+    padding-inline: 16px;
+  }
+  .horizontal-list .level0 > menu-item > a[href*="/collections/explorerx"] {
+    width: 100%;
+    min-height: 52px;
+  }
+  .horizontal-list .level0 > menu-item > a[href*="/collections/explorerx"]::before {
+    position: static;
+    order: 2;
+  }
+  .horizontal-list .level0 > menu-item > a[href*="/collections/explorerx"]:hover,
+  .horizontal-list .level0:hover > menu-item > a[href*="/collections/explorerx"] {
+    color: var(--brk-x-lime);
+  }
+}
+
+@keyframes brk-x-shine {
+  0%, 55% { background-position: 100% 0; }
+  85%, 100% { background-position: 0 0; }
+}
+
+@keyframes brk-x-twinkle {
+  0%, 100% { opacity: 1; transform: scale(1) rotate(0deg); }
+  50% { opacity: 0.45; transform: scale(0.7) rotate(45deg); }
+}
+
+@keyframes brk-x-pulse {
+  0%, 100% { box-shadow: 0 0 0 rgba(182, 234, 110, 0); }
+  50% { box-shadow: 0 0 10px rgba(182, 234, 110, 0.7); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .horizontal-list .level0 > menu-item > a[href*="/collections/explorerx"] > span:first-of-type,
+  .horizontal-list .level0 > menu-item > a[href*="/collections/explorerx"] > span:first-of-type::before,
+  .horizontal-list .level0 > menu-item > a[href*="/collections/explorerx"]::before {
+    animation: none;
+  }
+}

@@ -1,0 +1,119 @@
+/*
+  BRK Motors | Header e barra superior no tema ExplorerX.
+  Carregado em layout/theme.liquid somente no template collection.explorerx-motors,
+  por isso os seletores não precisam de escopo de página.
+  Sobrescreve o laranja do assets/brk-redesign.css (que usa !important) pelo verde da ExplorerX.
+*/
+:root {
+  --brk-xh-bg: #07110d;
+  --brk-xh-bg-2: #0d1d14;
+  --brk-xh-line: rgba(157, 207, 100, 0.28);
+  --brk-xh-lime: #b6ea6e;
+  --brk-xh-lime-soft: #d9ff9e;
+  --brk-xh-dark: #0b160d;
+}
+
+/* ---------- Barra superior (anúncio) ---------- */
+.section-top-bar .topbar {
+  position: relative;
+  background: linear-gradient(90deg, #0a140d 0%, #13281a 50%, #0a140d 100%) !important;
+  color: var(--brk-xh-lime-soft) !important;
+  --color-text: var(--brk-xh-lime-soft);
+  --color-heading: var(--brk-xh-lime-soft);
+  --color-link: var(--brk-xh-lime-soft);
+  border-bottom: 1px solid var(--brk-xh-line);
+}
+.section-top-bar .topbar,
+.section-top-bar .topbar * {
+  color: var(--brk-xh-lime-soft) !important;
+  letter-spacing: 0.06em;
+}
+/* Brilho que atravessa a barra lentamente. */
+.section-top-bar .topbar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(100deg, transparent 0%, transparent 42%, rgba(182, 234, 110, 0.18) 50%, transparent 58%, transparent 100%);
+  background-size: 250% 100%;
+  animation: brk-xh-sweep 7s ease-in-out infinite;
+}
+
+/* ---------- Header (desktop e mobile) ---------- */
+/* Mesma especificidade da regra do brk-redesign.css (:is(body.product, body.collection) ...);
+   como este arquivo carrega depois, prevalece. */
+body.collection .section-header .header,
+.section-header .header {
+  background-color: var(--brk-xh-bg) !important;
+  background-image: linear-gradient(180deg, var(--brk-xh-bg-2) 0%, var(--brk-xh-bg) 100%) !important;
+  --color-background: var(--brk-xh-bg);
+  border-bottom: 1px solid var(--brk-xh-line) !important;
+  --color-heading: #ffffff;
+  --color-link-hover: var(--brk-xh-lime);
+}
+.section-header {
+  border-bottom-color: var(--brk-xh-line) !important;
+}
+
+/* Contadores do carrinho e da lista de desejos. */
+.section-header .h-count {
+  background: var(--brk-xh-lime) !important;
+  color: var(--brk-xh-dark) !important;
+  font-weight: 700;
+}
+
+/* Ícones: hover em verde. */
+.section-header .header-icon:hover,
+.section-header .header-icon:focus-visible {
+  color: var(--brk-xh-lime) !important;
+}
+
+@media screen and (min-width: 1025px) {
+  /* Itens do menu: hover/ativo em verde no lugar do laranja. */
+  .section-header .horizontal-list .level0:hover > menu-item > a,
+  .section-header .horizontal-list .level0:focus-within > menu-item > a,
+  .section-header .horizontal-list .level0.visible > menu-item > a,
+  .section-header .horizontal-list .level0.open > menu-item > a,
+  .section-header .horizontal-list .level0.active > menu-item > a {
+    color: var(--brk-xh-lime) !important;
+  }
+  .section-header .horizontal-list .level0:not(:has(> menu-item > a[href*="/collections/explorerx"])) > menu-item > a::after {
+    background: var(--brk-xh-lime) !important;
+  }
+  .section-header .horizontal-list .level0:hover > menu-item svg,
+  .section-header .horizontal-list .level0.visible > menu-item svg,
+  .section-header .horizontal-list .level0.open > menu-item svg {
+    color: var(--brk-xh-lime) !important;
+  }
+
+  /* Campo de busca em formato de pill, com borda verde. */
+  .section-header .header-search-pill {
+    border-color: var(--brk-xh-line) !important;
+    background: rgba(11, 22, 13, 0.6) !important;
+    transition: border-color 0.25s, box-shadow 0.25s;
+  }
+  .section-header .header-search-pill:hover,
+  .section-header .header-search-pill:focus-visible {
+    border-color: var(--brk-xh-lime) !important;
+    box-shadow: 0 0 12px rgba(182, 234, 110, 0.25);
+  }
+}
+
+/* ---------- Gaveta do menu (mobile) ---------- */
+.menu-mobile-title {
+  background: linear-gradient(112deg, #13241a 0%, var(--brk-xh-bg) 85%) !important;
+  border-bottom: 1px solid var(--brk-xh-line);
+  color: var(--brk-xh-lime-soft) !important;
+}
+.menu-mobile-title * {
+  color: var(--brk-xh-lime-soft) !important;
+}
+
+@keyframes brk-xh-sweep {
+  0%, 40% { background-position: 100% 0; }
+  80%, 100% { background-position: 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-top-bar .topbar::after { animation: none; display: none; }
+}

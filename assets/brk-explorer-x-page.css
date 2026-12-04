@@ -1,0 +1,97 @@
+.brk-xpage { position:relative; display:block; width:100%; overflow:hidden; isolation:isolate; background:#07110d; color:#fff; font-family:Arial,Helvetica,sans-serif; line-height:1.15; }
+.brk-xpage *, .brk-xpage *::before, .brk-xpage *::after { box-sizing:border-box; }
+.brk-xpage [hidden] { display:none !important; }
+/* O tema aplica position:absolute em todo <picture> (critical.css); a arte define a altura da seção. */
+.brk-xpage .brk-xpage__picture { position:relative; inset:auto; display:block; width:100%; height:auto; }
+.brk-xpage__effects { position:absolute; inset:0; z-index:1; pointer-events:none; overflow:hidden; }
+/* V3: animate the original LED pixels and the original fog texture only. */
+.brk-xpage__headlight { position:absolute; z-index:2; left:31.481481%; top:48.177083%; width:19.444444%; height:7.291667%; background:var(--brk-lamp-mobile) center / 100% 100% no-repeat; opacity:0; animation:brk-xpage-headlight 6s ease-in-out infinite; will-change:opacity; }
+.brk-xpage__fog { position:absolute; z-index:1; overflow:hidden; -webkit-mask-image:radial-gradient(ellipse closest-side at 50% 60%,#000 0%,rgba(0,0,0,.95) 40%,rgba(0,0,0,.6) 66%,transparent 100%); mask-image:radial-gradient(ellipse closest-side at 50% 60%,#000 0%,rgba(0,0,0,.95) 40%,rgba(0,0,0,.6) 66%,transparent 100%); opacity:.86; }
+.brk-xpage__fog::before { content:""; position:absolute; inset:0; background:var(--brk-fog-mobile) center / 100% 100% no-repeat; animation:brk-xpage-fog 13s ease-in-out infinite alternate; will-change:transform; }
+.brk-xpage__fog--a { left:1.851852%; top:56.250000%; width:45.925926%; height:11.979167%; }
+.brk-xpage__fog--b { display:none; }
+@keyframes brk-xpage-headlight { 0%,100% { opacity:0; } 50% { opacity:.9; } }
+@keyframes brk-xpage-fog { 0% { transform:translate3d(-7%,0,0); } 100% { transform:translate3d(7%,0,0); } }
+@media(max-width:1023px) { .brk-xpage--no-mobile-art .brk-xpage__effects { display:none; } }
+.brk-xpage--static .brk-xpage__effects { display:none; }
+.brk-xpage__image { display:block; width:100%; height:auto; aspect-ratio:9 / 16; object-fit:cover; }
+.brk-xpage__missing { aspect-ratio:9 / 16; display:grid; place-items:center; color:#fff; text-align:center; padding:20px; }
+.brk-xpage__timer { display:block; position:absolute; z-index:2; top:var(--brk-mobile-position,15.5%); left:50%; transform:translateX(-50%); width:76%; max-width:390px; text-align:center; }
+.brk-xpage__values { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; }
+.brk-xpage__unit { padding:8px 2px 7px; min-width:0; background:linear-gradient(180deg,rgba(8,22,15,.92),rgba(3,12,8,.86)); border:1px solid rgba(157,207,100,.55); border-top-color:#a2ce6b; box-shadow:0 0 15px rgba(91,162,46,.10); }
+.brk-xpage__digit { display:block; font-size:clamp(19px,6.5vw,32px); font-weight:700; font-variant-numeric:tabular-nums; letter-spacing:.02em; line-height:1; color:#fff; }
+.brk-xpage__label { display:block; margin-top:6px; color:#bcdf9a; font-size:clamp(8px,2.35vw,11px); font-weight:700; letter-spacing:.04em; line-height:1.15; }
+.brk-xpage__status { display:block; background:rgba(5,15,10,.9); border:1px solid #9ac56a; padding:12px 5px; color:#fff; font-size:clamp(11px,3.3vw,16px); font-weight:700; letter-spacing:.08em; }
+.brk-xpage__cta { position:absolute; z-index:3; left:50%; transform:translateX(-50%); top:80.5%; width:75%; max-width:380px; height:7.8%; min-height:44px; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:2px 6px; text-align:center; text-decoration:none !important; background:linear-gradient(110deg,#101e13,#09140d); color:#fff !important; border:1px solid #a5ce6b; box-shadow:0 0 17px rgba(116,196,62,.19); border-radius:3px; transition:background .25s,border-color .25s,box-shadow .25s; font-size:clamp(10px,3.25vw,21px); font-weight:700; line-height:1.15; }
+.brk-xpage__cta small { color:#b6dc77; font-size:.69em; font-weight:700; letter-spacing:.06em; margin-top:4px; }
+.brk-xpage__cta:hover { background:#172b17; border-color:#d0f3a1; }
+.brk-xpage__cta:focus-visible { outline:3px solid #fff; outline-offset:2px; }
+@media(min-width:1024px) {
+ .brk-xpage__image,.brk-xpage__missing { aspect-ratio:12 / 5; }
+ .brk-xpage__timer { top:var(--brk-desktop-position,18.5%); width:27%; max-width:390px; }
+ .brk-xpage__values { gap:clamp(5px,.7vw,10px); }
+ .brk-xpage__unit { padding:clamp(5px,.75vw,12px) 2px; }
+ .brk-xpage__digit { font-size:clamp(17px,2.55vw,38px); }
+ .brk-xpage__label { font-size:clamp(8px,.85vw,12px); margin-top:4px; }
+ .brk-xpage__status { font-size:clamp(11px,1.2vw,16px); }
+ .brk-xpage__cta { left:50%; top:79.9%; width:27%; max-width:410px; height:8.5%; min-height:36px; font-size:clamp(11px,1.3vw,20px); }
+ .brk-xpage__headlight { left:45.572917%; top:68.750000%; width:10.416667%; height:16.250000%; background-image:var(--brk-lamp-desktop); }
+ .brk-xpage__fog--a { left:30.468750%; top:78.125000%; width:15.885417%; height:19.375000%; }
+ .brk-xpage__fog--a::before { background-image:var(--brk-fog-desktop-a); }
+ .brk-xpage__fog--b { display:block; left:55.208333%; top:80.625000%; width:13.802083%; height:18.750000%; }
+ .brk-xpage__fog--b::before { background-image:var(--brk-fog-desktop-b); animation-duration:15s; animation-delay:-4s; }
+ .brk-xpage--no-desktop-art .brk-xpage__effects { display:none; }
+}
+@media(prefers-reduced-motion:reduce) { .brk-xpage * { scroll-behavior:auto!important; transition:none!important; animation:none!important; } .brk-xpage__effects { display:none!important; } }
+
+/* V4: clickable ignition, independent from the still artwork. */
+.brk-xpage__cta.brk-xpage-ignition { top:84.4%; left:50%; transform:translate(-50%,-50%); width:max-content; max-width:88%; height:auto; min-height:44px; display:flex; flex-direction:row; align-items:center; justify-content:center; gap:0; padding:0; background:none; border:0; box-shadow:none; border-radius:100px; text-align:left; -webkit-tap-highlight-color:transparent; touch-action:manipulation; cursor:pointer; text-transform:none; }
+.brk-xpage-ignition__mechanism { position:relative; z-index:2; flex:0 0 auto; width:clamp(54px,17vw,85px); aspect-ratio:1; filter:drop-shadow(0 3px 6px #000a); }
+.brk-xpage-ignition__dial { display:block; width:100%; height:100%; overflow:visible; }
+.brk-xpage-ignition__key { transform-box:view-box; transform-origin:48px 52px; transform:rotate(-49deg); transition:transform .68s cubic-bezier(.32,.04,.25,1); }
+.brk-xpage-ignition__copy { position:relative; display:flex; flex-direction:column; justify-content:center; align-self:center; min-width:0; min-height:clamp(43px,13vw,63px); padding:6px 30px 6px 22px; margin-left:-14px; background:linear-gradient(112deg,#101b12 0%,#09120c 85%); border:1px solid #799a52; border-left:0; border-radius:0 8px 8px 0; box-shadow:0 0 16px #75a64919; transition:border-color .3s,background .3s; }
+.brk-xpage-ignition__label { font-size:clamp(11px,3.7vw,17px); font-weight:700; line-height:1.12; text-transform:uppercase; letter-spacing:.025em; white-space:normal; }
+.brk-xpage .brk-xpage-ignition__copy small { display:block; color:#b3d28c; margin-top:4px; font-size:clamp(7px,1.95vw,10px); font-weight:700; letter-spacing:.07em; line-height:1.15; white-space:normal; }
+.brk-xpage-ignition__arrow { position:absolute; z-index:3; right:7px; width:17px; height:17px; color:#c0df9a; pointer-events:none; }
+.brk-xpage__cta.brk-xpage-ignition:hover { background:none; }
+.brk-xpage-ignition:hover .brk-xpage-ignition__copy, .brk-xpage-ignition:focus-visible .brk-xpage-ignition__copy { border-color:#d0eea5; background:linear-gradient(112deg,#1a2a17,#0a140d); }
+.brk-xpage-ignition:focus-visible { outline:2px solid #d1f3ab; outline-offset:4px; }
+.brk-xpage-ignition.is-ignited .brk-xpage-ignition__key { transform:rotate(49deg); }
+.brk-xpage-ignition.is-ignited .brk-xpage-ignition__off { fill:#6b7a6d; }
+.brk-xpage-ignition.is-ignited .brk-xpage-ignition__on, .brk-xpage-ignition.is-ignited .brk-xpage-ignition__led { fill:#d6ff9b; filter:drop-shadow(0 0 2px #8cda42); }
+.brk-xpage-ignition.is-ignited .brk-xpage-ignition__copy { border-color:#c2e995; background:linear-gradient(112deg,#1b2e19,#0b160d); }
+.brk-xpage.is-ignited .brk-xpage__headlight { animation:brk-xpage-ignition-light .85s ease-in-out forwards; }
+@keyframes brk-xpage-ignition-light { from { opacity:var(--brk-lamp-start,.35); } to { opacity:0; } }
+@media(min-width:1024px) {
+ .brk-xpage__cta.brk-xpage-ignition { top:83.55%; max-width:31%; }
+ .brk-xpage-ignition__mechanism { width:clamp(45px,4.25vw,78px); }
+ .brk-xpage-ignition__copy { min-height:clamp(39px,3.4vw,60px); padding:5px 28px 5px 22px; }
+ .brk-xpage-ignition__label { font-size:clamp(10px,1.16vw,18px); }
+ .brk-xpage .brk-xpage-ignition__copy small { font-size:clamp(7px,.71vw,11px); }
+}
+@media(prefers-reduced-motion:reduce) { .brk-xpage-ignition__key { transition:none!important; } }
+/* Isolate from the rest of the theme; retain the approved image proportions. */
+.brk-xpage-section { width:100%; max-width:none; margin:0; padding:0; }
+.brk-xpage__sr-only { position:absolute!important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+.brk-xpage__cta[aria-disabled="true"] { cursor:default; opacity:.78; }
+.brk-xpage__cta[aria-disabled="true"] .brk-xpage-ignition__copy { border-color:#667c53; }
+.brk-xpage__cta[aria-busy="true"] { cursor:progress; }
+
+/* Na página da Explorer X, a borda clara do rodapé do tema aparece sobre a arte escura. */
+body:has(.brk-xpage) .footer { border-top-color:transparent; }
+/* Partida do motor: após a chave chegar em ON, a ignição vibra e o botão acende. */
+.brk-xpage-ignition.is-ignited .brk-xpage-ignition__mechanism { animation:brk-xpage-engine .55s .62s linear 1 both; }
+.brk-xpage-ignition.is-ignited .brk-xpage-ignition__copy { animation:brk-xpage-engine-glow 1.1s .62s ease-out 1 both; }
+@keyframes brk-xpage-engine {
+ 0%,100% { transform:translate(0,0) rotate(0); }
+ 15% { transform:translate(-1px,1px) rotate(-1.2deg); }
+ 30% { transform:translate(1px,-1px) rotate(1.2deg); }
+ 45% { transform:translate(-1px,0) rotate(-.8deg); }
+ 60% { transform:translate(1px,1px) rotate(.8deg); }
+ 80% { transform:translate(0,-1px) rotate(-.4deg); }
+}
+@keyframes brk-xpage-engine-glow {
+ 0% { box-shadow:0 0 16px #75a64919; }
+ 35% { box-shadow:0 0 26px #9fdc5c80, inset 0 0 14px #9fdc5c26; }
+ 100% { box-shadow:0 0 18px #9fdc5c40; }
+}

@@ -1,0 +1,313 @@
+{% comment %}
+  BRK Motors | Explorer X — seção de pré-lançamento (coleção explorerx-motors).
+  Data, hora, fuso, links e atraso da ignição são configurados no editor de temas.
+  Arquivos relacionados: assets/brk-explorer-x-page.css, assets/brk-explorer-x-page.js e assets/brk-explorer-x-*.webp.
+{% endcomment %}
+
+{%- liquid
+  assign launch_iso = ''
+  assign raw_date = section.settings.launch_date | strip | replace: '-', '/' | replace: '.', '/'
+  assign date_parts = raw_date | split: '/'
+
+  if date_parts.size == 3
+    assign p0 = date_parts[0] | strip
+    assign p1 = date_parts[1] | strip
+    assign p2 = date_parts[2] | strip
+    if p0.size == 4
+      assign d_year = p0
+      assign d_month = p1
+      assign d_day = p2
+    else
+      assign d_year = p2
+      assign d_month = p1
+      assign d_day = p0
+    endif
+
+    assign n_year = d_year | plus: 0
+    assign n_month = d_month | plus: 0
+    assign n_day = d_day | plus: 0
+
+    if d_year.size == 4 and n_year >= 2024 and n_month >= 1 and n_month <= 12 and n_day >= 1 and n_day <= 31
+      assign s_month = n_month | prepend: '0' | slice: -2, 2
+      assign s_day = n_day | prepend: '0' | slice: -2, 2
+      assign launch_iso = d_year | append: '-' | append: s_month | append: '-' | append: s_day | append: 'T' | append: section.settings.launch_hour | append: ':' | append: section.settings.launch_minute | append: ':00' | append: section.settings.launch_timezone
+    endif
+  endif
+
+  assign access_label = section.settings.access_label | default: 'Ligue o Motor e Participe'
+  assign has_access = false
+  if section.settings.access_url != blank
+    assign has_access = true
+  endif
+-%}
+
+{{ 'brk-explorer-x-page.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'brk-explorer-x-page.js' | asset_url }}" defer="defer"></script>
+
+<div
+  class="brk-xpage{% unless section.settings.animate_scene %} brk-xpage--static{% endunless %}"
+  id="brk-xpage-{{ section.id }}"
+  style="--brk-mobile-position:{{ section.settings.mobile_position }}%;--brk-desktop-position:{{ section.settings.desktop_position }}%;--brk-lamp-mobile:url('{{ 'brk-explorer-x-lamp-mobile.webp' | asset_url }}');--brk-lamp-desktop:url('{{ 'brk-explorer-x-lamp-desktop.webp' | asset_url }}');--brk-fog-mobile:url('{{ 'brk-explorer-x-fog-mobile.webp' | asset_url }}');--brk-fog-desktop-a:url('{{ 'brk-explorer-x-fog-desktop-a.webp' | asset_url }}');--brk-fog-desktop-b:url('{{ 'brk-explorer-x-fog-desktop-b.webp' | asset_url }}');"
+>
+  <h1 class="brk-xpage__sr-only">{{ collection.title | default: 'Explorer X' }} — BRK Motors</h1>
+
+  <picture class="brk-xpage__picture">
+    <source
+      media="(min-width: 1024px)"
+      srcset="{{ 'brk-explorer-x-desktop.webp' | asset_url }}"
+      width="1920"
+      height="800"
+    >
+    <img
+      class="brk-xpage__image"
+      src="{{ 'brk-explorer-x-mobile.webp' | asset_url }}"
+      width="1080"
+      height="1920"
+      alt="Em breve. Uma nova rota te espera. Esteja pronto."
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+    >
+  </picture>
+
+  <div class="brk-xpage__effects" aria-hidden="true">
+    <div class="brk-xpage__headlight"></div>
+    <div class="brk-xpage__fog brk-xpage__fog--a"></div>
+    <div class="brk-xpage__fog brk-xpage__fog--b"></div>
+  </div>
+
+  <brk-xpage-countdown class="brk-xpage__timer" data-deadline="{{ launch_iso | escape }}">
+    <div
+      class="brk-xpage__values"
+      data-values
+      role="timer"
+      aria-live="off"
+      aria-label="Tempo restante para o lançamento"
+      {% if launch_iso == blank %}
+        hidden
+      {% endif %}
+    >
+      <div class="brk-xpage__unit">
+        <span class="brk-xpage__digit" data-days>--</span><span class="brk-xpage__label">DIAS</span>
+      </div>
+      <div class="brk-xpage__unit">
+        <span class="brk-xpage__digit" data-hours>--</span><span class="brk-xpage__label">HORAS</span>
+      </div>
+      <div class="brk-xpage__unit">
+        <span class="brk-xpage__digit" data-minutes>--</span><span class="brk-xpage__label">MIN</span>
+      </div>
+      <div class="brk-xpage__unit">
+        <span class="brk-xpage__digit" data-seconds>--</span><span class="brk-xpage__label">SEG</span>
+      </div>
+    </div>
+    <div
+      class="brk-xpage__status"
+      data-status
+      role="status"
+      {% if launch_iso != blank %}
+        hidden
+      {% endif %}
+    >
+      DATA A CONFIRMAR
+    </div>
+  </brk-xpage-countdown>
+
+  <a
+    class="brk-xpage__cta brk-xpage-ignition"
+    data-cta
+    {% if has_access %}
+      href="{{ section.settings.access_url | escape }}"
+    {% else %}
+      aria-disabled="true" role="link"
+    {% endif %}
+    rel="noopener"
+    data-access-url="{{ section.settings.access_url | escape }}"
+    data-access-label="{{ access_label | escape }}"
+    data-launch-url="{{ section.settings.launch_url | escape }}"
+    data-launch-label="{{ section.settings.launch_label | escape }}"
+    data-delay="{{ section.settings.ignition_delay }}"
+  >
+    <span class="brk-xpage-ignition__mechanism">
+      {%- comment -%} Ilustração da ignição: a chave (grupo .brk-xpage-ignition__key) gira de OFF para ON. {%- endcomment -%}
+      <svg class="brk-xpage-ignition__dial" viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="xpage-ign-bezel-{{ section.id }}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a9b4ab"/><stop offset=".16" stop-color="#3a4740"/><stop offset=".42" stop-color="#101714"/><stop offset=".64" stop-color="#717d72"/><stop offset="1" stop-color="#151c18"/></linearGradient>
+          <radialGradient id="xpage-ign-face-{{ section.id }}" cx=".36" cy=".22" r=".85"><stop stop-color="#39443c"/><stop offset=".58" stop-color="#101913"/><stop offset="1" stop-color="#030805"/></radialGradient>
+          <linearGradient id="xpage-ign-metal-{{ section.id }}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e4e9e2"/><stop offset=".38" stop-color="#8c9b91"/><stop offset=".7" stop-color="#37433c"/><stop offset="1" stop-color="#b4c1b4"/></linearGradient>
+          <linearGradient id="xpage-ign-key-{{ section.id }}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#58645b"/><stop offset=".24" stop-color="#28352e"/><stop offset=".75" stop-color="#0a100d"/><stop offset="1" stop-color="#2c3931"/></linearGradient>
+        </defs>
+        <circle cx="48" cy="48" r="46" fill="#050a07" stroke="#101f15" stroke-width="2"/>
+        <circle cx="48" cy="48" r="43" fill="url(#xpage-ign-bezel-{{ section.id }})" stroke="#747d72" stroke-width=".6"/>
+        <circle cx="48" cy="48" r="38.8" fill="#060e09" stroke="#1f2b22" stroke-width="1.2"/>
+        <circle cx="48" cy="48" r="35.6" fill="url(#xpage-ign-face-{{ section.id }})" stroke="#4a594d" stroke-width=".8"/>
+        <path d="M25 27 A31 31 0 0 1 71 27" fill="none" stroke="#778a76" stroke-width="1" stroke-linecap="round" stroke-dasharray="2 3" opacity=".8"/>
+        <path d="M64 24l7 3-2-7" fill="none" stroke="#a8ce70" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <g font-family="Arial,sans-serif" font-size="8.1" font-weight="bold" text-anchor="middle" letter-spacing=".45">
+          <text class="brk-xpage-ignition__off" x="22" y="41" fill="#e5ebe5">OFF</text>
+          <text class="brk-xpage-ignition__on" x="74" y="41" fill="#769252">ON</text>
+        </g>
+        <circle class="brk-xpage-ignition__led" cx="48" cy="78" r="2.7" fill="#4e6939"/>
+        <circle cx="48" cy="52" r="17" fill="#0a110c" stroke="#677368" stroke-width="1.1"/>
+        <circle cx="48" cy="52" r="13.6" fill="url(#xpage-ign-metal-{{ section.id }})" stroke="#242e25" stroke-width="1.2"/>
+        <circle cx="48" cy="52" r="10.6" fill="#18241c" stroke="#abb5a8" stroke-width=".6"/>
+        <g class="brk-xpage-ignition__key">
+          <rect x="44" y="36" width="8" height="22" rx="1.5" fill="#030704" stroke="#6f7e71" stroke-width=".5"/>
+          <path d="M43 33h10v11l-2 2v7h-5v-3h-3z" fill="url(#xpage-ign-metal-{{ section.id }})" stroke="#131a15" stroke-width=".7"/>
+          <path d="M33 12Q48 6 63 12L66 18V33L60 40H36L30 33V18Z" fill="#000" opacity=".45" transform="translate(1.8 2.2)"/>
+          <path d="M33 11Q48 5 63 11L66 17V32L60 38H36L30 32V17Z" fill="url(#xpage-ign-key-{{ section.id }})" stroke="#859387" stroke-width="1"/>
+          <path d="M35 14Q48 9 61 14L62 18V30L58 34H38L34 30V18Z" fill="#121d16" stroke="#3f5144" stroke-width=".8"/>
+          <rect x="41" y="14.5" width="14" height="5.5" rx="2.5" fill="#050a07" stroke="#829080" stroke-width=".7"/>
+          <path d="M38 24h20M38 27h20M40 30h16" fill="none" stroke="#536356" stroke-width=".85" opacity=".8"/>
+          <path d="M34 17v13M62 17v13" stroke="#76877a" stroke-width=".7" opacity=".6"/>
+        </g>
+      </svg>
+    </span>
+    <span class="brk-xpage-ignition__copy">
+      <span class="brk-xpage-ignition__label" data-cta-label>{{ access_label | escape }}</span>
+      <small data-ignition-hint>{% if has_access %}TOQUE PARA GIRAR A CHAVE{% else %}LINK A CONFIRMAR{% endif %}</small>
+    </span>
+    <svg class="brk-xpage-ignition__arrow" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+</div>
+
+{% schema %}
+{
+  "name": "Explorer X — Lançamento",
+  "tag": "section",
+  "class": "brk-xpage-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Contador"
+    },
+    {
+      "type": "text",
+      "id": "launch_date",
+      "label": "Data do lançamento",
+      "placeholder": "10/12/2026",
+      "info": "Formato DD/MM/AAAA. Sem data válida, o contador mostra DATA A CONFIRMAR."
+    },
+    {
+      "type": "select",
+      "id": "launch_hour",
+      "label": "Hora",
+      "options": [
+        { "value": "00", "label": "00h" }, { "value": "01", "label": "01h" }, { "value": "02", "label": "02h" },
+        { "value": "03", "label": "03h" }, { "value": "04", "label": "04h" }, { "value": "05", "label": "05h" },
+        { "value": "06", "label": "06h" }, { "value": "07", "label": "07h" }, { "value": "08", "label": "08h" },
+        { "value": "09", "label": "09h" }, { "value": "10", "label": "10h" }, { "value": "11", "label": "11h" },
+        { "value": "12", "label": "12h" }, { "value": "13", "label": "13h" }, { "value": "14", "label": "14h" },
+        { "value": "15", "label": "15h" }, { "value": "16", "label": "16h" }, { "value": "17", "label": "17h" },
+        { "value": "18", "label": "18h" }, { "value": "19", "label": "19h" }, { "value": "20", "label": "20h" },
+        { "value": "21", "label": "21h" }, { "value": "22", "label": "22h" }, { "value": "23", "label": "23h" }
+      ],
+      "default": "20"
+    },
+    {
+      "type": "select",
+      "id": "launch_minute",
+      "label": "Minuto",
+      "options": [
+        { "value": "00", "label": ":00" }, { "value": "05", "label": ":05" }, { "value": "10", "label": ":10" },
+        { "value": "15", "label": ":15" }, { "value": "20", "label": ":20" }, { "value": "25", "label": ":25" },
+        { "value": "30", "label": ":30" }, { "value": "35", "label": ":35" }, { "value": "40", "label": ":40" },
+        { "value": "45", "label": ":45" }, { "value": "50", "label": ":50" }, { "value": "55", "label": ":55" }
+      ],
+      "default": "00"
+    },
+    {
+      "type": "select",
+      "id": "launch_timezone",
+      "label": "Fuso horário",
+      "options": [
+        { "value": "-03:00", "label": "Brasília (UTC-3)" },
+        { "value": "-04:00", "label": "Amazonas / Mato Grosso (UTC-4)" },
+        { "value": "-05:00", "label": "Acre (UTC-5)" },
+        { "value": "-02:00", "label": "Fernando de Noronha (UTC-2)" }
+      ],
+      "default": "-03:00",
+      "info": "O contador converte a data para o horário de cada visitante. Não bloqueia produtos no servidor."
+    },
+    {
+      "type": "header",
+      "content": "Botão da ignição"
+    },
+    {
+      "type": "text",
+      "id": "access_label",
+      "label": "Texto do botão",
+      "default": "Ligue o Motor e Participe"
+    },
+    {
+      "type": "url",
+      "id": "access_url",
+      "label": "Link do botão",
+      "info": "Link do grupo de WhatsApp (chat.whatsapp.com) ou outra página. Sem link, a ignição fica inativa."
+    },
+    {
+      "type": "range",
+      "id": "ignition_delay",
+      "label": "Tempo da animação antes de abrir o link",
+      "min": 800,
+      "max": 3000,
+      "step": 100,
+      "unit": "ms",
+      "default": 1500
+    },
+    {
+      "type": "header",
+      "content": "Após o lançamento"
+    },
+    {
+      "type": "url",
+      "id": "launch_url",
+      "label": "Link após o lançamento (opcional)",
+      "info": "Se informado, o botão passa a abrir este link quando o contador zerar."
+    },
+    {
+      "type": "text",
+      "id": "launch_label",
+      "label": "Texto do botão após o lançamento",
+      "default": "Conheça a Explorer X"
+    },
+    {
+      "type": "header",
+      "content": "Visual"
+    },
+    {
+      "type": "checkbox",
+      "id": "animate_scene",
+      "label": "Animar farol e fumaça",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "mobile_position",
+      "label": "Posição vertical do contador — mobile",
+      "min": 5,
+      "max": 75,
+      "step": 1,
+      "unit": "%",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "desktop_position",
+      "label": "Posição vertical do contador — desktop",
+      "min": 5,
+      "max": 75,
+      "step": 1,
+      "unit": "%",
+      "default": 19
+    }
+  ],
+  "presets": [
+    {
+      "name": "Explorer X — Lançamento"
+    }
+  ],
+  "enabled_on": {
+    "templates": ["collection", "page"]
+  }
+}
+{% endschema %}

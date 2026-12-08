@@ -1,0 +1,385 @@
+/*
+ * Modal de personalização (custom-name-modal): página do produto e carrinho.
+ * Markup: snippets/custom-name-modal-dialog.liquid. Comportamento: assets/custom-name-modal.js.
+ * Desktop (>= 900px): prévia à esquerda, formulário à direita, rodapé fixo com o botão de compra.
+ * Mobile: painel em tela cheia, prévia e formulário rolam juntos, rodapé fixo.
+ */
+custom-name-modal[hidden] { display: none; }
+
+.cnm {
+  /* identidade da loja: só estas variáveis mudam entre os temas (fishing, motors, agro) */
+  --cnm-accent: #fc5106;
+  --cnm-accent-soft: #fff0e8;
+  --cnm-accent-ink: #b33a00; /* texto sobre --cnm-accent-soft (laranja da marca escurecido para leitura) */
+  --cnm-accent-ring: rgba(252, 81, 6, .18);
+  --cnm-text: #111111;
+  --cnm-muted: #6b7280;
+  --cnm-line: #e3e6ea;
+  --cnm-surface: #f4f5f7;
+  --cnm-radius: 12px;
+  position: fixed;
+  inset: 0;
+  z-index: 100000; /* acima do header sticky (o modal é portado pro <body> via JS) */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cnm-text);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.cnm__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 14, 20, .55);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  animation: cnm-fade .2s ease-out;
+}
+
+/* Desktop: cabeçalho em cima; prévia ocupa a coluna esquerda inteira; formulário e rodapé à direita */
+.cnm__dialog {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "header header"
+    "preview form"
+    "preview footer";
+  width: min(980px, 94vw);
+  max-height: min(90vh, 780px);
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 24px 70px rgba(10, 14, 20, .28);
+  overflow: hidden;
+  outline: none;
+  animation: cnm-pop .22s ease-out;
+}
+
+/* ---------- Cabeçalho ---------- */
+.cnm__header {
+  grid-area: header;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px 16px 24px;
+  border-bottom: 1px solid var(--cnm-line);
+}
+.cnm__title { margin: 0; font-size: 20px; line-height: 1.2; font-weight: 700; color: var(--cnm-text); letter-spacing: -.01em; }
+.cnm__subtitle,
+.cnm__cart-product { margin: 4px 0 0; font-size: 13.5px; color: var(--cnm-muted); }
+.cnm__cart-product:empty { display: none; }
+.cnm__close {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  margin: -4px -4px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--cnm-surface);
+  color: var(--cnm-text);
+  cursor: pointer;
+  transition: background .15s ease;
+}
+.cnm__close:hover { background: #e7e9ed; }
+
+/* ---------- Corpo ---------- */
+.cnm__body { display: contents; }
+.cnm__preview {
+  grid-area: preview;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 20px;
+  background: #fafbfc;
+  border-right: 1px solid var(--cnm-line);
+}
+.cnm__form {
+  grid-area: form;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 20px 24px 8px;
+}
+
+/* Prévia: zoom só pelos botões (sem pan no canvas, para não travar o scroll) */
+.cnm__stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: var(--cnm-surface);
+  border-radius: var(--cnm-radius);
+}
+.cnm__canvas { width: 100%; height: 100%; display: block; transform-origin: center center; will-change: transform; }
+.cnm__zoom { position: absolute; right: 10px; bottom: 10px; display: flex; gap: 6px; }
+.cnm__zoom button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--cnm-text);
+  box-shadow: 0 2px 8px rgba(10, 14, 20, .16);
+  cursor: pointer;
+}
+.cnm__illustrative { margin: 8px 0 0; font-size: 11.5px; color: #9aa0a6; text-align: center; }
+
+/* ---------- Etapas do formulário ---------- */
+.cnm__form { counter-reset: cnm-step; }
+.cnm__step { margin: 0 0 22px; padding: 0; border: 0; min-width: 0; }
+.cnm__step-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 10px;
+  padding: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--cnm-text);
+}
+.cnm__step-title::before {
+  counter-increment: cnm-step;
+  content: counter(cnm-step);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--cnm-accent);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.cnm__label { display: block; margin: 12px 0 6px; font-size: 13px; font-weight: 600; color: var(--cnm-muted); }
+
+/* Chips de opção (tamanho, cor...) */
+/* chips dividem a largura da linha: a grade de tamanhos (PP a G2) cabe numa linha só no mobile; valores longos quebram para a linha seguinte */
+.cnm__chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.cnm__chip {
+  flex: 1 1 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  height: 44px;
+  padding: 0 8px;
+  border: 1px solid var(--cnm-line);
+  border-radius: 10px;
+  background: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color .15s ease, background .15s ease, color .15s ease;
+}
+.cnm__chip:hover { border-color: #b9c0c9; }
+.cnm__opt-input:checked + .cnm__chip { border-color: var(--cnm-text); background: var(--cnm-text); color: #fff; }
+.cnm__opt-input:focus-visible + .cnm__chip { outline: 2px solid var(--cnm-accent); outline-offset: 2px; }
+
+/* Controle segmentado (Nome/Empresa, Frente/Costas) */
+.cnm__seg {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--cnm-surface);
+}
+.cnm__seg button {
+  flex: 1;
+  height: 40px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--cnm-muted);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease, box-shadow .15s ease;
+}
+.cnm__seg button:hover { color: var(--cnm-text); }
+.cnm__seg button.active { background: #fff; color: var(--cnm-text); box-shadow: 0 1px 3px rgba(10, 14, 20, .14); }
+
+/* Campo do nome */
+.cnm__name-wrap { position: relative; }
+.cnm .cnm__name {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 13px 60px 13px 14px;
+  border: 1px solid #d5d9df;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--cnm-text);
+  font-family: inherit;
+  font-size: 16px; /* 16px evita o zoom automático do iOS */
+  line-height: 1.3;
+  resize: none;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.cnm .cnm__name::placeholder { color: #9aa0a6; }
+.cnm .cnm__name:focus { outline: none; border: 1px solid var(--cnm-accent); box-shadow: 0 0 0 3px var(--cnm-accent-ring); }
+.cnm__counter { position: absolute; right: 12px; top: 15px; font-size: 12px; color: #9aa0a6; pointer-events: none; }
+
+/* Posições */
+.cnm__positions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.cnm__positions[hidden] { display: none; }
+.cnm__positions button {
+  height: 46px;
+  padding: 0 10px;
+  border: 1px solid var(--cnm-line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--cnm-text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color .15s ease, background .15s ease, color .15s ease;
+}
+.cnm__positions button:hover { border-color: #b9c0c9; }
+.cnm__positions button.active {
+  border-color: var(--cnm-accent);
+  background: var(--cnm-accent-soft);
+  color: var(--cnm-accent-ink);
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1px var(--cnm-accent);
+}
+
+.cnm__seg button:focus-visible,
+.cnm__positions button:focus-visible,
+.cnm__close:focus-visible,
+.cnm__zoom button:focus-visible,
+.cnm__buy:focus-visible { outline: 2px solid var(--cnm-accent); outline-offset: 2px; }
+
+/* ---------- Avisos ---------- */
+.cnm__notes { display: flex; flex-direction: column; gap: 8px; margin: 0 0 12px; }
+.cnm__note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--cnm-surface);
+  font-size: 13px;
+  line-height: 1.4;
+  color: #374151;
+}
+.cnm__note[hidden] { display: none; }
+.cnm__note svg { flex: 0 0 auto; margin-top: 1px; color: var(--cnm-accent); }
+.cnm__note strong { font-weight: 600; color: var(--cnm-text); }
+.cnm__note--alert { background: #fdf0ef; color: #a1271b; }
+.cnm__note--alert svg { color: #c0392b; }
+.cnm__details { border: 1px solid var(--cnm-line); border-radius: 10px; }
+.cnm__details summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.cnm__details summary::-webkit-details-marker { display: none; }
+.cnm__details summary::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  margin-right: 4px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform .2s ease;
+}
+.cnm__details[open] summary::after { transform: rotate(-135deg) translateY(-2px); }
+.cnm__details-body { padding: 0 12px 4px; }
+.cnm__details-body p { margin: 0 0 10px; font-size: 12.5px; line-height: 1.5; color: var(--cnm-muted); }
+
+/* ---------- Rodapé (sempre visível) ---------- */
+.cnm__footer {
+  grid-area: footer;
+  display: grid;
+  gap: 10px;
+  padding: 14px 24px 18px;
+  border-top: 1px solid var(--cnm-line);
+  background: #fff;
+}
+.cnm__terms { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 14px; font-weight: 600; cursor: pointer; }
+.cnm__terms input { width: 20px; height: 20px; margin: 0; flex: 0 0 auto; accent-color: var(--cnm-accent); cursor: pointer; }
+.cnm__msg { margin: 0; font-size: 13.5px; color: #c0392b; }
+.cnm__buy {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--cnm-accent);
+  color: #fff;
+  font: inherit;
+  font-size: 15.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: filter .15s ease, opacity .15s ease;
+}
+.cnm__buy:hover { filter: brightness(.9); }
+.cnm__buy-price { font-weight: 600; opacity: .9; white-space: nowrap; }
+.cnm__buy:disabled { opacity: .45; cursor: not-allowed; filter: none; }
+.cnm__buy[data-loading] { opacity: .7; pointer-events: none; }
+
+/* ---------- Mobile: painel em tela cheia ---------- */
+@media (max-width: 899px) {
+  .cnm { align-items: flex-end; }
+  .cnm__dialog {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "header" "body" "footer";
+    width: 100%;
+    height: 100%;
+    max-height: 100dvh;
+    border-radius: 0;
+    animation-name: cnm-sheet;
+  }
+  .cnm__header { padding: 12px 14px 12px 18px; }
+  .cnm__title { font-size: 18px; }
+  .cnm__subtitle, .cnm__cart-product { font-size: 13px; }
+  .cnm__body { grid-area: body; display: block; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+  /* prévia rola junto com o formulário */
+  .cnm__preview {
+    padding: 10px 16px 8px;
+    border-right: 0;
+    border-bottom: 1px solid var(--cnm-line);
+    background: #fafbfc;
+  }
+  .cnm__stage { width: auto; height: min(34dvh, 92vw); margin: 0 auto; }
+  .cnm__illustrative { margin-top: 6px; font-size: 11px; }
+  .cnm__zoom button { width: 34px; height: 34px; }
+  .cnm__form { overflow: visible; padding: 18px 16px 8px; }
+  .cnm__step { margin-bottom: 20px; }
+  .cnm__footer { gap: 8px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); box-shadow: 0 -6px 18px rgba(10, 14, 20, .06); }
+  .cnm__terms { font-size: 13.5px; }
+}
+
+@keyframes cnm-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes cnm-pop { from { opacity: 0; transform: translateY(12px) scale(.985); } to { opacity: 1; transform: none; } }
+@keyframes cnm-sheet { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .cnm__overlay, .cnm__dialog { animation: none; }
+}

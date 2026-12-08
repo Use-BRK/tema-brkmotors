@@ -1,0 +1,146 @@
+{% doc %}
+  Conteúdo do modal de personalização (<custom-name-modal>), usado na página do produto
+  (snippets/custom-name-button.liquid) e no carrinho (snippets/cart-custom-name-modal.liquid).
+  Estilos em assets/custom-name-modal.css; comportamento em assets/custom-name-modal.js
+  (as classes cnm__* e os data-attributes abaixo são lidos pelo JS).
+
+  Desktop: prévia fixa à esquerda e formulário à direita. Mobile: painel em tela cheia
+  com a prévia presa no topo. Nos dois, o botão de compra fica fixo no rodapé.
+
+  @param {string} uid - Sufixo único para ids (block.id ou 'cart')
+  @param {string} price - Preço da personalização (texto, ex.: 29,90)
+  @param {string} buy_label - Texto do botão de compra
+  @param {object} [product] - Produto (página do produto): mostra os seletores de opção
+  @param {boolean} [cart_mode] - Modo carrinho: mostra a camisa da linha e o aviso de separação
+
+  @example
+  {% render 'custom-name-modal-dialog', uid: block.id, price: perso_price, buy_label: 'Comprar personalizada', product: product %}
+{% enddoc %}
+<div class="cnm__overlay"></div>
+<div class="cnm__dialog" role="dialog" aria-modal="true" aria-labelledby="cnm-title-{{ uid }}" tabindex="-1">
+  <header class="cnm__header">
+    <div class="cnm__heading">
+      <h3 class="cnm__title" id="cnm-title-{{ uid }}">Personalize sua camisa</h3>
+      {%- if cart_mode -%}
+        <p class="cnm__cart-product"></p>
+      {%- else -%}
+        <p class="cnm__subtitle">Nome ou empresa na camisa por + R$ {{ price }}</p>
+      {%- endif -%}
+    </div>
+    <button type="button" class="cnm__close" aria-label="Fechar">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </header>
+
+  <div class="cnm__body">
+    <div class="cnm__preview">
+      <div class="cnm__stage">
+        <canvas class="cnm__canvas" width="1080" height="1080"></canvas>
+        <div class="cnm__zoom">
+          <button type="button" class="cnm__zoom-out" aria-label="Diminuir zoom">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>
+          </button>
+          <button type="button" class="cnm__zoom-in" aria-label="Aumentar zoom">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </div>
+      </div>
+      <p class="cnm__illustrative">*Imagem meramente ilustrativa</p>
+    </div>
+
+    <div class="cnm__form">
+      {%- comment -%} Modo carrinho/kit: a camisa já foi escolhida; sem seletor de opção
+        (o objeto global product existe na página do produto mesmo sem ser passado). {%- endcomment -%}
+      {%- if cart_mode != true and product != blank and product.variants.size > 1 -%}
+        {%- assign cnm_def_variant = product.selected_or_first_available_variant -%}
+        {%- comment -%} Um seletor por OPÇÃO (Cor, Tamanho...) em vez de listar todas as combinações. {%- endcomment -%}
+        {%- for option in product.options_with_values -%}
+          {%- assign cnm_opt_idx = forloop.index0 -%}
+          <fieldset class="cnm__step">
+            <legend class="cnm__step-title">{{ option.name }}</legend>
+            <div class="cnm__chips cnm__options" data-option-position="{{ option.position }}">
+              {%- for value in option.values -%}
+                <input
+                  type="radio"
+                  id="cnm-opt-{{ uid }}-{{ option.position }}-{{ forloop.index0 }}"
+                  name="cnm-opt-{{ uid }}-{{ option.position }}"
+                  value="{{ value | escape }}"
+                  class="visually-hidden cnm__opt-input"
+                  {% if cnm_def_variant.options[cnm_opt_idx] == value %}checked{% endif %}
+                >
+                <label for="cnm-opt-{{ uid }}-{{ option.position }}-{{ forloop.index0 }}" class="cnm__chip">{{ value }}</label>
+              {%- endfor -%}
+            </div>
+          </fieldset>
+        {%- endfor -%}
+        <script type="application/json" class="cnm__variants-data">{{ product.variants | json }}</script>
+      {%- endif -%}
+
+      <fieldset class="cnm__step">
+        <legend class="cnm__step-title">O que escrever</legend>
+        <div class="cnm__seg cnm__modes" role="group" aria-label="Tipo de personalização">
+          <button type="button" data-mode="name" class="active">Nome</button>
+          <button type="button" data-mode="company">Nome da empresa</button>
+        </div>
+        <label class="cnm__label cnm__name-label" for="cnm-name-{{ uid }}">Nome</label>
+        <div class="cnm__name-wrap">
+          <textarea id="cnm-name-{{ uid }}" maxlength="20" rows="1" class="cnm__name" placeholder="Digite o nome" autocomplete="off" enterkeyhint="done"></textarea>
+          <span class="cnm__counter" aria-live="polite">0/20</span>
+        </div>
+      </fieldset>
+
+      <fieldset class="cnm__step">
+        <legend class="cnm__step-title">Onde aplicar</legend>
+        <div class="cnm__seg cnm__sides" role="group" aria-label="Lado da camisa">
+          <button type="button" data-side="frente">Frente</button>
+          <button type="button" data-side="costas">Costas</button>
+        </div>
+        <div class="cnm__positions" data-positions="frente">
+          <button type="button" data-pos-key="peito_esquerdo" data-pos-label="Peito Esquerdo">Peito esquerdo</button>
+          <button type="button" data-pos-key="peito_direito" data-pos-label="Peito Direito">Peito direito</button>
+        </div>
+        <div class="cnm__positions" data-positions="costas" hidden>
+          <button type="button" data-pos-key="costas_cima" data-pos-label="Costas Cima">Costas em cima</button>
+          <button type="button" data-pos-key="costas_baixo" data-pos-label="Costas Baixo">Costas embaixo</button>
+        </div>
+      </fieldset>
+
+      <div class="cnm__notes">
+        <p class="cnm__note">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <span><strong>A entrega do produto personalizado tem um prazo de 15 dias úteis.</strong></span>
+        </p>
+        <p class="cnm__note cnm__note--alert">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.4 17.5A2 2 0 0 0 4.1 20.5h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+          <span>Não é possível trocar um produto personalizado.</span>
+        </p>
+        {%- if cart_mode -%}
+          <p class="cnm__note cnm__cart-split" hidden>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+            <span>Esta camisa está com mais de 1 unidade no carrinho: a personalização vale para 1 unidade, que passa a aparecer separada.</span>
+          </p>
+        {%- endif -%}
+        <details class="cnm__details">
+          <summary>Como funciona a personalização</summary>
+          <div class="cnm__details-body">
+            <p>Vamos utilizar uma fonte padrão com alguma cor selecionada da camisa, não vamos escrever em laranja em uma parte da camisa que é laranja, em função de preservar o design da camisa.</p>
+            <p>O designer mantém os elementos visuais da camisa — nenhum texto da arte é removido para inserir o nome. Se o nome ficar no mesmo local de algum elemento, ele será adaptado pelo designer.</p>
+            <p>Camisas de envio imediato (ou FULL) não podem ser personalizadas, uma vez que já estão produzidas.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <footer class="cnm__footer">
+    <label class="cnm__terms">
+      <input type="checkbox" class="cnm__accept">
+      <span>Li e aceito os termos de personalização</span>
+    </label>
+    <p class="cnm__msg" role="alert" hidden></p>
+    <button type="button" class="cnm__buy" disabled>
+      <span>{{ buy_label }}</span>
+      <span class="cnm__buy-price">+ R$ {{ price }}</span>
+    </button>
+  </footer>
+</div>

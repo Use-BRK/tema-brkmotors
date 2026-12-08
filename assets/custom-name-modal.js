@@ -8,6 +8,7 @@
  * Modo carrinho (data-cart-mode, snippets/cart-custom-name-modal.liquid): anexa o PE1198 a uma
  * camisa que já está no minicart. Na página do produto o arquivo é incluído 2x (botão do produto + snippet
  * global): o guard abaixo faz só a 1ª inclusão rodar.
+ * Microsoft Clarity: eventos cnm_* do funil (abrir, passos, compra, erro, desistência); ver track().
  */
 (function () {
 if (window.__brkCnmLoaded) return;
@@ -140,6 +141,7 @@ class CustomNameModal extends HTMLElement {
         }
         this.state.name = formatted;
         if (this.counter) this.counter.textContent = `${formatted.length}/${this.maxLen()}`;
+        if (formatted) this.trackOnce("cnm_nome");
         this.draw();
       });
       // no modo NOME a quebra de linha é automática (por palavra) — Enter não cria linha
@@ -153,11 +155,11 @@ class CustomNameModal extends HTMLElement {
     );
     // frente / costas
     this.querySelectorAll("[data-side]").forEach((btn) =>
-      btn.addEventListener("click", () => this.setSide(btn.dataset.side))
+      btn.addEventListener("click", () => { this.setSide(btn.dataset.side); this.trackOnce("cnm_posicao"); })
     );
     // posições
     this.querySelectorAll("[data-pos-key]").forEach((btn) =>
-      btn.addEventListener("click", () => this.selectPos(btn))
+      btn.addEventListener("click", () => { this.selectPos(btn); this.trackOnce("cnm_posicao"); })
     );
     // fechar
     this.querySelectorAll(".cnm__close, .cnm__overlay").forEach((el) =>
@@ -173,7 +175,16 @@ class CustomNameModal extends HTMLElement {
     if (zin) zin.addEventListener("click", () => this.setZoom(this.zoom + 0.3));
     if (zout) zout.addEventListener("click", () => this.setZoom(this.zoom - 0.3));
     // aceitar termos habilita o botão de comprar
-    if (this.acceptInput) this.acceptInput.addEventListener("change", () => this.syncBuyEnabled());
+    if (this.acceptInput) {
+      this.acceptInput.addEventListener("change", () => {
+        this.syncBuyEnabled();
+        if (this.acceptInput.checked) this.trackOnce("cnm_aceite");
+      });
+    }
+    // opção da camisa (tamanho, cor...) trocada pelo cliente
+    this.querySelectorAll(".cnm__opt-input").forEach((r) =>
+      r.addEventListener("change", () => this.trackOnce("cnm_tamanho"))
+    );
   }
 
   syncBuyEnabled() {
@@ -186,7 +197,7 @@ class CustomNameModal extends HTMLElement {
     this.state.mode = mode === "company" ? "company" : "name";
     this.state.modeLabel = this.state.mode === "company" ? "Nome da empresa" : "Nome";
     this.querySelectorAll("[data-mode]").forEach((b) => b.classList.toggle("active", b.dataset.mode === this.state.mode));
-    if (this.nameLabel) this.nameLabel.textContent = this.state.mode === "company" ? "Nome da empresa:" : "Nome:";
+    if (this.nameLabel) this.nameLabel.textContent = this.state.mode === "company" ? "Nome da empresa" : "Nome";
     if (this.nameInput) {
       this.nameInput.setAttribute("placeholder", this.state.mode === "company" ? "Nome da empresa (Enter = nova linha)" : "Digite o nome");
       this.nameInput.rows = this.state.mode === "company" ? 2 : 1;
@@ -301,6 +312,14 @@ class CustomNameModal extends HTMLElement {
     this.hidden = false;
     document.documentElement.style.overflow = "hidden";
     this.ensureFontThenDraw();
+    // foco no diálogo (leitores de tela e teclado), sem abrir o teclado virtual no celular
+    const dialog = this.querySelector(".cnm__dialog");
+    if (dialog) dialog.focus({ preventScroll: true });
+    // Clarity: início do funil (cada abertura conta os passos de novo) e gravação completa da sessão
+    this._tracked = new Set();
+    this._done = false;
+    this.track("cnm_abrir", { cnm_origem: this.origin(), cnm_produto: this.productRef() });
+    try { if (typeof window.clarity === "function") window.clarity("upgrade", "cnm_abrir"); } catch (e) {}
   }
 
   /* Modo carrinho: abre para uma linha do minicart (dados do link .cnm-cart-open-js). */
@@ -375,6 +394,7 @@ class CustomNameModal extends HTMLElement {
     });
   }
   close() {
+    if (!this.hidden && !this._done) this.track("cnm_fechar_sem_comprar", { cnm_origem: this.origin() });
     this.hidden = true;
     document.documentElement.style.overflow = "";
   }
@@ -415,6 +435,7 @@ class CustomNameModal extends HTMLElement {
 
   async buy() {
     const buyBtn = this.querySelector(".cnm__buy");
+    this.track("cnm_comprar", { cnm_origem: this.origin() });
     const name = (this.state.name || "").trim();
     if (!name) { this.flash("Digite o nome (até 20 caracteres)."); this.nameInput && this.nameInput.focus(); return; }
     if (!this.state.posKey) { this.flash("Escolha a posição."); return; }
@@ -437,7 +458,7 @@ class CustomNameModal extends HTMLElement {
         } catch (e) {
           bundleItems = [];
         }
-        if (bundleItems === null) return; // fechou o popup do bundle → cancela
+        if (bundleItems === null) { this.track("cnm_bundle_cancelado"); return; } // fechou o popup do bundle → cancela
       }
 
       // Uma request só (FormData): camisa + PE1198 aninhado (parent_id = variant da camisa)
@@ -469,6 +490,7 @@ class CustomNameModal extends HTMLElement {
       const r2 = await fetch(this.root + "cart/add.js", { method: "POST", headers: { Accept: "application/json" }, body: fd });
       const d2 = await r2.json();
       if (!r2.ok) throw new Error((d2 && d2.description) || "Erro ao adicionar ao carrinho");
+      this.trackSuccess();
 
       // Add-ons do bundle (falha aqui não desfaz a compra da camisa)
       if (bundleItems.length) await bundles.addAddons(bundleItems);
@@ -605,6 +627,7 @@ class CustomNameModal extends HTMLElement {
         }
       }
 
+      this.trackSuccess();
       this._line = null;
       ok = true;
       this.close();
@@ -678,7 +701,54 @@ class CustomNameModal extends HTMLElement {
     }
   }
 
+  /* ---------- Microsoft Clarity: funil do modal ----------
+     Eventos (filtro "Eventos personalizados" no painel do Clarity): cnm_abrir, cnm_tamanho,
+     cnm_nome, cnm_posicao, cnm_aceite, cnm_comprar, cnm_sucesso, cnm_erro,
+     cnm_fechar_sem_comprar e cnm_bundle_cancelado. Os passos contam uma vez por abertura.
+     Tags da sessão: cnm_origem (produto | carrinho | kit), cnm_produto, cnm_tipo, cnm_local
+     e cnm_erro_motivo. Sem o Clarity na página, nada é enviado. */
+  origin() {
+    if (this.hasAttribute("data-kit-mode")) return "kit";
+    return this.hasAttribute("data-cart-mode") ? "carrinho" : "produto";
+  }
+
+  productRef() {
+    if (this._line && this._line.title) return this._line.title;
+    const m = window.location.pathname.match(/\/products\/([^/?#]+)/);
+    return m ? decodeURIComponent(m[1]) : "";
+  }
+
+  track(name, tags) {
+    try {
+      const clarity = window.clarity;
+      if (typeof clarity !== "function") return;
+      if (tags) {
+        Object.keys(tags).forEach((k) => {
+          if (tags[k] != null && tags[k] !== "") clarity("set", k, String(tags[k]));
+        });
+      }
+      clarity("event", name);
+    } catch (e) {}
+  }
+
+  trackOnce(name) {
+    if (!this._tracked) this._tracked = new Set();
+    if (this._tracked.has(name)) return;
+    this._tracked.add(name);
+    this.track(name);
+  }
+
+  trackSuccess() {
+    this._done = true;
+    this.track("cnm_sucesso", {
+      cnm_origem: this.origin(),
+      cnm_tipo: this.state.modeLabel,
+      cnm_local: (this.state.side === "frente" ? "Frente" : "Costas") + " - " + (this.state.posLabel || ""),
+    });
+  }
+
   flash(msg) {
+    this.track("cnm_erro", { cnm_origem: this.origin(), cnm_erro_motivo: String(msg || "").slice(0, 100) });
     const el = this.querySelector(".cnm__msg");
     if (el) { el.textContent = msg; el.hidden = false; }
     else console.warn("[custom-name-modal]", msg);
@@ -691,6 +761,14 @@ document.addEventListener("click", (e) => {
   const trigger = e.target.closest(".cnm-open-js");
   if (!trigger) return;
   e.preventDefault();
+  // Clarity: mesmo evento do botão no modo WhatsApp
+  try {
+    if (typeof window.clarity === "function") {
+      window.clarity("event", "nome_personalizado_click");
+      const m = window.location.pathname.match(/\/products\/([^/?#]+)/);
+      if (m) window.clarity("set", "botao_nome_camisa", decodeURIComponent(m[1]));
+    }
+  } catch (err) {}
   const sel = trigger.getAttribute("data-target");
   const modal = sel && document.querySelector(sel);
   if (modal && typeof modal.open === "function") modal.open();

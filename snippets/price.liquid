@@ -8,6 +8,25 @@
   assign compare_at_price = target.compare_at_price
   assign price = target.price | default: 1999
 
+  # Promo % OFF por coleção (Configurações do tema > Promo % OFF): mostra o preço já com o desconto automático.
+  # O "De" ganha a classe brk-pct-compare: um script (layout/theme.liquid) impede o JS de troca de variante de apagá-lo.
+  assign compare_class = 'compare-price'
+  assign pct_off = ''
+  if product != blank
+    capture pct_off
+      render 'brk-pct-off', product: product
+    endcapture
+    assign pct_off = pct_off | strip
+  endif
+  if pct_off != blank
+    assign pct_keep = 100 | minus: pct_off
+    if compare_at_price == blank or compare_at_price <= price
+      assign compare_at_price = price
+    endif
+    assign price = price | times: pct_keep | divided_by: 100.0 | round
+    assign compare_class = 'compare-price brk-pct-compare'
+  endif
+
   assign money_price = price | money
   if theme_st.show_currency_code
     assign money_price = price | money_with_currency
@@ -28,7 +47,7 @@
         <span class="visually-hidden">
           {{- 'products.product.price.regular_price' | t -}}
         </span>
-        <s class="price-item compare-price dark-grey">
+        <s class="price-item {{ compare_class }} dark-grey">
           {%- if theme_st.show_currency_code -%}
             {{ compare_at_price | money_with_currency }}
           {%- else -%}

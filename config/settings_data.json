@@ -9,6 +9,23 @@
  */
 {
   "current": {
+    "pct_enable": true,
+    "pct_percent": 12,
+    "pct_collections": [
+      "masculino",
+      "feminino",
+      "segunda-pele-masculino",
+      "segunda-pele-femininas"
+    ],
+    "pct_exclude": [],
+    "pct_exclude_types": "Kit, Bandana Tubeneck",
+    "promo_menu_enable": true,
+    "promo_menu_text": "🔥 12.12",
+    "promo_menu_link": "/pages/12-12",
+    "promo_menu_after": "ExplorerX",
+    "promo_menu_label": "12% OFF",
+    "promo_menu_label_bg": "#0a3fd6",
+    "promo_menu_label_color": "#ffffff",
     "purchase_code": "fa55c980-2c56-4abf-b5e7-930e006045b3",
     "favicon": "shopify://shop_images/favicon.png",
     "logo": "shopify://shop_images/Logo_BRKMOTORS.png",

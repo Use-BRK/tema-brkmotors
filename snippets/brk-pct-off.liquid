@@ -1,0 +1,42 @@
+{%- comment -%}
+  Promo % OFF por coleção (ex.: 12.12) — devolve o % do desconto se o produto participa, ou nada.
+  Uso: {%- capture pct -%}{%- render 'brk-pct-off', product: produto -%}{%- endcapture -%}
+  Config: Configurações do tema > Promo % OFF. O desconto real é o automático da Shopify.
+{%- endcomment -%}
+{%- liquid
+  if settings.pct_enable and product != blank and settings.pct_collections.size > 0
+    assign po_out = false
+    assign po_type = product.type | downcase | strip
+    if po_type != blank
+      assign po_ex_types = settings.pct_exclude_types | downcase | split: ','
+      for po_t in po_ex_types
+        assign po_ts = po_t | strip
+        if po_ts != blank and po_ts == po_type
+          assign po_out = true
+          break
+        endif
+      endfor
+    endif
+
+    assign po_ids = product.collections | map: 'id' | join: ',' | prepend: ',' | append: ','
+    unless po_out
+      for po_c in settings.pct_exclude
+        assign po_needle = ',' | append: po_c.id | append: ','
+        if po_ids contains po_needle
+          assign po_out = true
+          break
+        endif
+      endfor
+    endunless
+
+    unless po_out
+      for po_c in settings.pct_collections
+        assign po_needle = ',' | append: po_c.id | append: ','
+        if po_ids contains po_needle
+          echo settings.pct_percent
+          break
+        endif
+      endfor
+    endunless
+  endif
+-%}

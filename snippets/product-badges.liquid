@@ -155,6 +155,18 @@
     if compare_at_price > price and compare_at_price != blank
       assign sale = true
     endif
+    # Promo % OFF por coleção: o selo de oferta mostra o % da promo (ex.: 12% OFF)
+    assign pct_sale_label = ''
+    if settings.pct_enable and card_product != blank
+      capture pct_sale_off
+        render 'brk-pct-off', product: card_product
+      endcapture
+      assign pct_sale_off = pct_sale_off | strip
+      if pct_sale_off != blank
+        assign sale = true
+        assign pct_sale_label = pct_sale_off | append: '% OFF'
+      endif
+    endif
   endif
 
   assign product_create_at = card_product.created_at | date: '%s'
@@ -197,7 +209,9 @@
           style="--badges-color: {{ settings.sale_color }};--badges-bg:{{ settings.sale_background }};"
         >
           {%- assign p = compare_at_price | minus: price -%}
-          {% if sale_badge_type == 'price' %}
+          {% if pct_sale_label != blank %}
+            {{- pct_sale_label -}}
+          {% elsif sale_badge_type == 'price' %}
             {{ 'products.product.save' | t }}
             {{- p | money -}}
           {% elsif sale_badge_type == 'percent' %}

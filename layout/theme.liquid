@@ -38,6 +38,18 @@
     {{ content_for_header }}
     {{ 'critical.css' | asset_url | stylesheet_tag }}
     {{ 'custom.css' | asset_url | stylesheet_tag }}
+    {%- if settings.pct_enable -%}
+      {%- comment -%} Promo % OFF: o JS de troca de variante reescreve/apaga o preço "De"; aqui ele volta ao valor calculado no Liquid. {%- endcomment -%}
+      <script>
+        document.addEventListener('DOMContentLoaded', function () {
+          document.querySelectorAll('.brk-pct-compare').forEach(function (el) {
+            var keep = el.innerHTML;
+            new MutationObserver(function () { if (el.innerHTML !== keep) el.innerHTML = keep; })
+              .observe(el, { childList: true, characterData: true, subtree: true });
+          });
+        });
+      </script>
+    {%- endif -%}
     {{ 'brk-upsell.css' | asset_url | stylesheet_tag }}
     {%- if settings.promo2_enable -%}{{ 'brk-promo2.css' | asset_url | stylesheet_tag }}<script src="{{ 'brk-promo2.js' | asset_url }}" defer></script>{%- endif -%}
     {% if settings.scroll_animation != 'none' %}

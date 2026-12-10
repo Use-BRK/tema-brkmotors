@@ -98,6 +98,10 @@
   #brk-cc-{{ section.id }} .cc__cta span { transition: transform .25s; }
   #brk-cc-{{ section.id }} .cc__card:hover .cc__cta span { transform: translateX(4px); }
   #brk-cc-{{ section.id }} .cc__fill { display: none; }
+  {%- if s.columns_desktop >= 5 -%}
+  #brk-cc-{{ section.id }} .cc__name { font-size: clamp(22px, 1.9vw, 32px); }
+  #brk-cc-{{ section.id }} .cc__body { padding: 20px 18px 18px; }
+  {%- endif -%}
   #brk-cc-{{ section.id }} .cc__note { margin: 16px 0 0; text-align: center; }
   #brk-cc-{{ section.id }} .cc__note span {
     display: inline-block; padding: 4px 9px; border-radius: 3px;
@@ -214,9 +218,239 @@
     #brk-cc-{{ section.id }} .cc__cta { font-size: 11px; margin-top: 6px; }
   }
   {%- endif -%}
+  {%- if s.decor == 'natal' -%}
+  {%- comment -%} Decoração de Natal: vinheta verde, galhos de pinheiro nos cantos, luzes douradas (bokeh), brilhos caindo e bolas penduradas {%- endcomment -%}
+  #brk-cc-{{ section.id }} { --cc-deep: color-mix(in srgb, var(--cc-bg) 68%, #000); overflow: hidden; background: radial-gradient(ellipse 80% 55% at 50% 28%, color-mix(in srgb, var(--cc-bg) 70%, #3f8a68) 0%, transparent 70%), linear-gradient(180deg, var(--cc-bg) 0%, var(--cc-bg) 35%, var(--cc-deep) 100%); }
+  {%- if template.name == 'page' -%}
+  {%- comment -%} Página: a faixa antes do rodapé continua o verde escuro do fim da seção (sem "degrau") {%- endcomment -%}
+  .shopify-section-group-footer-group .sec__icon-box { background: color-mix(in srgb, {{ s.bg_color }} 68%, #000); }
+  {%- endif -%}
+  #brk-cc-{{ section.id }} .cc__wrap { position: relative; z-index: 2; }
+  #brk-cc-{{ section.id }} .xm { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+  #brk-cc-{{ section.id }} .xm__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: {{ s.bg_image_opacity | divided_by: 100.0 }}; }
+  #brk-cc-{{ section.id }} .xm__pine { position: absolute; width: clamp(200px, 27vw, 420px); height: clamp(200px, 27vw, 420px); filter: drop-shadow(0 6px 14px rgba(0,0,0,.35)); animation: xm-sway 9s ease-in-out infinite alternate; }
+  #brk-cc-{{ section.id }} .xm__pine svg { width: 100%; height: 100%; display: block; }
+  #brk-cc-{{ section.id }} .xm__pine--tl { top: -34px; left: -34px; transform-origin: 0 0; }
+  #brk-cc-{{ section.id }} .xm__pine--tr { top: -34px; right: -34px; transform-origin: 100% 0; animation-delay: -3s; }
+  #brk-cc-{{ section.id }} .xm__pine--tr svg { transform: scaleX(-1); }
+  #brk-cc-{{ section.id }} .xm__pine--bl { bottom: 0; left: -34px; transform-origin: 0 100%; animation-delay: -5s; opacity: .85; }
+  #brk-cc-{{ section.id }} .xm__pine--bl svg { transform: scaleY(-1); }
+  #brk-cc-{{ section.id }} .xm__pine--bl, #brk-cc-{{ section.id }} .xm__pine--br { -webkit-mask-image: linear-gradient(to top, transparent 0, #000 45%); mask-image: linear-gradient(to top, transparent 0, #000 45%); }
+  #brk-cc-{{ section.id }} .xm__pine--br { bottom: 0; right: -34px; transform-origin: 100% 100%; animation-delay: -7s; opacity: .85; }
+  #brk-cc-{{ section.id }} .xm__pine--br svg { transform: scale(-1, -1); }
+  @keyframes xm-sway { from { transform: rotate(-1.4deg); } to { transform: rotate(1.6deg); } }
+  #brk-cc-{{ section.id }} .xm__bokeh { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(255,236,180,.9) 0%, rgba(231,200,115,.4) 32%, rgba(231,200,115,0) 68%); filter: blur(.5px); animation: xm-twinkle 4.5s ease-in-out infinite; }
+  @keyframes xm-twinkle { 0%, 100% { opacity: .12; transform: scale(.9); } 50% { opacity: .75; transform: scale(1.04); } }
+  #brk-cc-{{ section.id }} .xm__flake { position: absolute; top: -12px; border-radius: 50%; background: rgba(255,240,205,.85); box-shadow: 0 0 6px rgba(255,220,140,.8); animation: xm-fall linear infinite; }
+  @keyframes xm-fall { 0% { transform: translate3d(0, -20px, 0); opacity: 0; } 10% { opacity: .9; } 90% { opacity: .7; } 100% { transform: translate3d(var(--dx, 30px), var(--fall, 900px), 0); opacity: 0; } }
+  #brk-cc-{{ section.id }} .xm__ball { position: absolute; top: 0; width: 34px; transform-origin: 50% 0; animation: xm-swing 5s ease-in-out infinite alternate; }
+  #brk-cc-{{ section.id }} .xm__ball svg { display: block; width: 100%; height: auto; overflow: visible; }
+  @keyframes xm-swing { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+  #brk-cc-{{ section.id }} .cc__eyebrow { color: var(--cc-cream); }
+  #brk-cc-{{ section.id }} .cc__eyebrow::before, #brk-cc-{{ section.id }} .cc__eyebrow::after { content: "✦"; width: auto; height: auto; background: none; opacity: .9; font-size: .9em; letter-spacing: 0; }
+  #brk-cc-{{ section.id }} .cc__title em {
+    color: transparent; -webkit-background-clip: text; background-clip: text;
+    background-image: linear-gradient(100deg, #b8892f 0%, #f3dc93 22%, #c9a24a 40%, #fff3c4 50%, #c9a24a 60%, #f3dc93 78%, #b8892f 100%);
+    background-size: 220% 100%; animation: xm-shine 6s linear infinite;
+  }
+  @keyframes xm-shine { from { background-position: 100% 0; } to { background-position: -120% 0; } }
+  #brk-cc-{{ section.id }} .cc__sub { opacity: .85; }
+  /* Título: destaque dourado em linha própria; padding embaixo para o gradiente não cortar descendentes (g, p) */
+  /* Textos em 1 linha sempre que couber; se quebrar, balanceado (sem palavra sozinha na última linha) */
+  #brk-cc-{{ section.id }} .cc__title, #brk-cc-{{ section.id }} .cc__sub, #brk-cc-{{ section.id }} .cc__eyebrow, #brk-cc-{{ section.id }} .cc__name { text-wrap: balance; }
+  #brk-cc-{{ section.id }} .cc__sub { max-width: none; white-space: nowrap; }
+  /* Título em 2 linhas equilibradas: "Seu Natal com" / "mais vantagens" (dourado), mesmo corpo e respiro uniforme */
+  #brk-cc-{{ section.id }} .cc__title { line-height: 1.04; }
+  #brk-cc-{{ section.id }} .cc__title em { display: block; font-size: 1.08em; padding: .02em .04em .16em; margin: .02em 0 -.16em; line-height: 1; white-space: nowrap; }
+  #brk-cc-{{ section.id }} .cc__eyebrow { margin-bottom: 18px; }
+  #brk-cc-{{ section.id }} .cc__sub { margin-top: 18px; }
+  #brk-cc-{{ section.id }} .cc__chips { margin-top: 18px; }
+  @media (max-width: 989px) {
+    #brk-cc-{{ section.id }} .cc__title { font-size: clamp(28px, 9.6vw, 44px); line-height: 1.04; letter-spacing: -0.03em; }
+    #brk-cc-{{ section.id }} .cc__title em { font-size: 1.04em; margin-top: .02em; }
+    #brk-cc-{{ section.id }} .cc__eyebrow { margin-bottom: 14px; }
+    #brk-cc-{{ section.id }} .cc__sub { margin-top: 14px; }
+    #brk-cc-{{ section.id }} .cc__chips { margin-top: 14px; }
+    #brk-cc-{{ section.id }} .cc__sub { font-size: clamp(11px, 3.5vw, 15px); letter-spacing: -0.005em; }
+    #brk-cc-{{ section.id }} .cc__chips { flex-wrap: wrap; gap: 6px; }
+    #brk-cc-{{ section.id }} .cc__chips li { padding: 5px 8px; font-size: clamp(10px, 2.95vw, 11px); white-space: nowrap; gap: 5px; }
+    #brk-cc-{{ section.id }} .cc__chips li::before { width: 5px; height: 5px; }
+    #brk-cc-{{ section.id }} .cc__note span { border: 0; padding: 0; font-size: 11.5px; line-height: 1.4; opacity: .85; }
+  }
+  #brk-cc-{{ section.id }} .cc__head { position: relative; margin-bottom: 22px; }
+  @media (max-width: 989px) { #brk-cc-{{ section.id }} .cc__head { margin-bottom: 18px; } }
+  #brk-cc-{{ section.id }} .cc__head::after { content: ""; display: block; width: 180px; height: 14px; margin: 10px auto 0; background: linear-gradient(90deg, transparent, var(--cc-cream) 30%, var(--cc-cream) 70%, transparent) center / 100% 1px no-repeat; -webkit-mask: radial-gradient(circle at 50% 50%, transparent 9px, #000 10px); mask: radial-gradient(circle at 50% 50%, transparent 9px, #000 10px); }
+  #brk-cc-{{ section.id }} .cc__head::before { content: "✦"; position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); color: var(--cc-cream); font-size: 13px; line-height: 14px; }
+  #brk-cc-{{ section.id }} .cc__card { outline: 1px solid color-mix(in srgb, var(--cc-cream) 55%, transparent); outline-offset: -7px; box-shadow: 0 14px 34px rgba(0,0,0,.35); transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s; }
+  #brk-cc-{{ section.id }} .cc__card:hover { transform: translateY(-4px); box-shadow: 0 22px 44px rgba(0,0,0,.45); }
+  #brk-cc-{{ section.id }} .cc__card::after { background: linear-gradient(180deg, rgba(6,28,20,0) 42%, rgba(6,28,20,.55) 68%, rgba(6,28,20,.94) 100%); }
+  #brk-cc-{{ section.id }} .cc__tag { top: 16px; left: 16px; background: linear-gradient(135deg, #b8892f, #f0d58a 50%, #c9a24a); color: #0d2e22; font-weight: 800; }
+  #brk-cc-{{ section.id }} .cc__chips li { border-color: color-mix(in srgb, var(--cc-cream) 50%, transparent); }
+  #brk-cc-{{ section.id }} .cc__note span { border-color: color-mix(in srgb, var(--cc-cream) 50%, transparent); }
+  #brk-cc-{{ section.id }} .cc__arrow { color: #0d2e22; }
+  @media (max-width: 989px) {
+    #brk-cc-{{ section.id }} .xm__pine { width: 46vw; height: 46vw; }
+    #brk-cc-{{ section.id }} .xm__pine--tl, #brk-cc-{{ section.id }} .xm__pine--tr { top: -22px; }
+    #brk-cc-{{ section.id }} .xm__pine--tl { left: -22px; }
+    #brk-cc-{{ section.id }} .xm__pine--tr { right: -22px; }
+    #brk-cc-{{ section.id }} .xm__pine--bl, #brk-cc-{{ section.id }} .xm__pine--br { display: none; }
+    #brk-cc-{{ section.id }} .xm__ball { width: 24px; }
+    #brk-cc-{{ section.id }} .xm__bokeh { scale: .7; }
+    #brk-cc-{{ section.id }} .xm__ball--3, #brk-cc-{{ section.id }} .xm__ball--4 { display: none; }
+    /* Mobile: bolas mais à esquerda para não ficarem atrás do texto */
+    #brk-cc-{{ section.id }} .xm__ball--1 { left: 0% !important; }
+    #brk-cc-{{ section.id }} .xm__ball--2 { left: 6% !important; }
+    #brk-cc-{{ section.id }} .cc__card { outline-offset: -5px; }
+    #brk-cc-{{ section.id }} .cc__tag { top: 10px; left: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #brk-cc-{{ section.id }} .xm__pine, #brk-cc-{{ section.id }} .xm__bokeh, #brk-cc-{{ section.id }} .xm__ball, #brk-cc-{{ section.id }} .cc__title em { animation: none; }
+    #brk-cc-{{ section.id }} .xm__flake { display: none; }
+  }
+  {%- endif -%}
+  {%- if s.decor == 'doze' -%}
+  {%- comment -%} Decoração 12.12: azul royal, faixa diagonal de luz, feixes de luz, "12/12" gigante ao fundo, texto em itálico pesado {%- endcomment -%}
+  #brk-cc-{{ section.id }} { --cc-deep: color-mix(in srgb, var(--cc-bg) 55%, #000); --cc-glow: color-mix(in srgb, var(--cc-cream) 70%, #fff); overflow: hidden; background: radial-gradient(ellipse 70% 50% at 50% 18%, color-mix(in srgb, var(--cc-cream) 55%, transparent) 0%, transparent 70%), linear-gradient(180deg, var(--cc-bg) 0%, var(--cc-bg) 30%, var(--cc-deep) 100%); }
+  {%- if template.name == 'page' -%}
+  .shopify-section-group-footer-group .sec__icon-box { background: color-mix(in srgb, {{ s.bg_color }} 55%, #000); }
+  .shopify-section-group-footer-group { background: color-mix(in srgb, {{ s.bg_color }} 55%, #000); }
+  {%- endif -%}
+  #brk-cc-{{ section.id }} .cc__wrap { position: relative; z-index: 2; }
+  #brk-cc-{{ section.id }} .dz { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+  #brk-cc-{{ section.id }} .dz__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: {{ s.bg_image_opacity | divided_by: 100.0 }}; }
+  /* Faixa diagonal (como a arte: claro em cima, azul embaixo) */
+  #brk-cc-{{ section.id }} .dz__slash { position: absolute; left: -10%; right: -10%; top: 0; height: {{ s.decor_slash_height | default: 120 }}px; background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,.04)); transform: skewY(-5deg); transform-origin: 0 100%; }
+  #brk-cc-{{ section.id }} .dz__slash::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: linear-gradient(90deg, transparent 0%, var(--cc-glow) 35%, #fff 55%, var(--cc-glow) 70%, transparent 100%); box-shadow: 0 0 18px 3px color-mix(in srgb, var(--cc-glow) 70%, transparent); }
+  /* "12/12" gigante, vazado, atrás do título */
+  #brk-cc-{{ section.id }} .dz__mark { position: absolute; left: 50%; top: 10px; transform: translateX(-50%) skewX(-8deg); font-family: var(--heading-font, inherit); font-weight: 900; font-style: italic; font-size: clamp(160px, 24vw, 380px); line-height: .8; letter-spacing: -0.05em; white-space: nowrap; color: transparent; -webkit-text-stroke: 2px rgba(255,255,255,.1); }
+  /* Feixes de luz horizontais (lens flare) */
+  #brk-cc-{{ section.id }} .dz__beam { position: absolute; height: 2px; border-radius: 2px; background: linear-gradient(90deg, transparent, var(--cc-glow), #fff, var(--cc-glow), transparent); box-shadow: 0 0 12px 2px color-mix(in srgb, var(--cc-glow) 60%, transparent); opacity: 0; animation: dz-beam 7s ease-in-out infinite; }
+  @keyframes dz-beam { 0%, 100% { opacity: 0; transform: translateX(-30px) scaleX(.6); } 45%, 55% { opacity: .85; transform: translateX(0) scaleX(1); } }
+  #brk-cc-{{ section.id }} .dz__spark { position: absolute; border-radius: 50%; background: #fff; box-shadow: 0 0 8px 2px var(--cc-glow); animation: dz-spark 3.6s ease-in-out infinite; }
+  @keyframes dz-spark { 0%, 100% { opacity: 0; transform: scale(.4); } 50% { opacity: .9; transform: scale(1); } }
+  /* Textos: itálico pesado em caixa alta */
+  #brk-cc-{{ section.id }} .cc__eyebrow { color: #fff; font-weight: 800; font-style: italic; letter-spacing: .28em; }
+  #brk-cc-{{ section.id }} .cc__eyebrow::before { display: none; }
+  #brk-cc-{{ section.id }} .cc__eyebrow::after { width: 90px; height: 2px; opacity: 1; background: linear-gradient(90deg, var(--cc-glow), transparent); }
+  #brk-cc-{{ section.id }} .cc__title { font-weight: 900; font-style: italic; text-transform: uppercase; letter-spacing: -0.03em; line-height: .95; text-shadow: 0 6px 30px rgba(0,0,0,.35); }
+  #brk-cc-{{ section.id }} .cc__title em {
+    display: block; font-style: italic; font-size: 1.1em; padding: .02em .06em .1em; margin-bottom: -.1em; white-space: nowrap;
+    color: transparent; -webkit-background-clip: text; background-clip: text; text-shadow: none;
+    background-image: linear-gradient(100deg, #cfe0ff 0%, #ffffff 25%, color-mix(in srgb, var(--cc-glow) 80%, #fff) 45%, #ffffff 55%, #cfe0ff 75%, #ffffff 100%);
+    background-size: 220% 100%; animation: dz-shine 5s linear infinite;
+  }
+  @keyframes dz-shine { from { background-position: 100% 0; } to { background-position: -120% 0; } }
+  #brk-cc-{{ section.id }} .cc__title, #brk-cc-{{ section.id }} .cc__sub, #brk-cc-{{ section.id }} .cc__name { text-wrap: balance; }
+  #brk-cc-{{ section.id }} .cc__sub { opacity: .9; font-weight: 600; }
+  #brk-cc-{{ section.id }} .cc__chips li { border: 1.5px solid var(--cc-glow); background: color-mix(in srgb, var(--cc-deep) 60%, transparent); box-shadow: 0 0 14px color-mix(in srgb, var(--cc-glow) 35%, transparent), inset 0 0 10px color-mix(in srgb, var(--cc-glow) 20%, transparent); font-weight: 800; font-style: italic; letter-spacing: .08em; text-transform: uppercase; }
+  #brk-cc-{{ section.id }} .cc__chips li::before { background: var(--cc-glow); box-shadow: 0 0 6px var(--cc-glow); }
+  #brk-cc-{{ section.id }} .cc__card { outline: 1px solid color-mix(in srgb, var(--cc-glow) 60%, transparent); outline-offset: -7px; box-shadow: 0 14px 34px rgba(0,0,0,.4); transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s; }
+  #brk-cc-{{ section.id }} .cc__card:hover { transform: translateY(-4px); box-shadow: 0 22px 44px rgba(0,0,0,.5), 0 0 0 1px var(--cc-glow); }
+  #brk-cc-{{ section.id }} .cc__card::after { background: linear-gradient(180deg, rgba(4,14,60,0) 42%, rgba(4,14,60,.55) 68%, rgba(4,14,60,.94) 100%); }
+  #brk-cc-{{ section.id }} .cc__name { font-weight: 900; font-style: italic; text-transform: uppercase; letter-spacing: -0.02em; }
+  #brk-cc-{{ section.id }} .cc__cta { color: #fff; border-color: var(--cc-glow); font-weight: 700; }
+  #brk-cc-{{ section.id }} .cc__tag { top: 16px; left: 16px; padding: 6px 10px; background: linear-gradient(135deg, var(--cc-accent), var(--cc-cream)); color: #fff; font-weight: 900; font-style: italic; box-shadow: 0 0 12px color-mix(in srgb, var(--cc-glow) 50%, transparent); }
+  #brk-cc-{{ section.id }} .cc__note span { background: none; border: 1px solid var(--cc-glow); color: #fff; }
+  #brk-cc-{{ section.id }} .cc__arrow { color: var(--cc-deep); }
+  @media (max-width: 989px) {
+    #brk-cc-{{ section.id }} .dz__slash { height: {{ s.decor_slash_height_mobile | default: 70 }}px; }
+    #brk-cc-{{ section.id }} .dz__mark { font-size: 46vw; top: 18px; -webkit-text-stroke-width: 1.5px; }
+    #brk-cc-{{ section.id }} .cc__title { font-size: clamp(32px, 10vw, 46px); }
+    #brk-cc-{{ section.id }} .cc__title em { font-size: 1.12em; }
+    #brk-cc-{{ section.id }} .cc__sub { font-size: clamp(12px, 3.6vw, 15px); }
+    #brk-cc-{{ section.id }} .cc__chips li { font-size: clamp(10px, 2.9vw, 11px); padding: 6px 10px; }
+    #brk-cc-{{ section.id }} .cc__card { outline-offset: -5px; }
+    #brk-cc-{{ section.id }} .cc__tag { top: 10px; left: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #brk-cc-{{ section.id }} .dz__beam, #brk-cc-{{ section.id }} .dz__spark, #brk-cc-{{ section.id }} .cc__title em { animation: none; }
+    #brk-cc-{{ section.id }} .dz__beam { opacity: .5; }
+  }
+  {%- endif -%}
 </style>
 
-<section id="brk-cc-{{ section.id }}" class="brk-collection-cards">
+<section id="brk-cc-{{ section.id }}" class="brk-collection-cards{% if s.decor == 'natal' %} brk-collection-cards--natal{% endif %}">
+  {%- if s.decor == 'natal' -%}
+    {%- render 'brk-natal-pine' -%}
+    <div class="xm" aria-hidden="true">
+      {%- if s.bg_image != blank -%}
+        {{ s.bg_image | image_url: width: 2000 | image_tag: class: 'xm__img', loading: 'lazy', widths: '800, 1200, 1600, 2000', sizes: '100vw', alt: '' }}
+      {%- endif -%}
+      {%- if s.decor_pines -%}
+        <span class="xm__pine xm__pine--tl"><svg><use href="#brk-pine"/></svg></span>
+        <span class="xm__pine xm__pine--tr"><svg><use href="#brk-pine"/></svg></span>
+        <span class="xm__pine xm__pine--bl"><svg><use href="#brk-pine"/></svg></span>
+        <span class="xm__pine xm__pine--br"><svg><use href="#brk-pine"/></svg></span>
+      {%- endif -%}
+      {%- if s.decor_balls -%}
+        {%- assign xm_balls = '13,70,0|22,44,-1.6|78,56,-2.4|87,36,-0.8' | split: '|' -%}
+        {%- for b in xm_balls -%}
+          {%- assign bp = b | split: ',' -%}
+          {%- assign by = bp[1] | plus: 0 -%}
+          <span class="xm__ball xm__ball--{{ forloop.index }}" style="left: {{ bp[0] }}%; animation-delay: {{ bp[2] }}s;">
+            <svg viewBox="0 0 34 {{ by | plus: 40 }}">
+              <defs><radialGradient id="xmg-{{ section.id }}-{{ forloop.index }}" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff3c4"/><stop offset=".35" stop-color="#e2c06a"/><stop offset=".8" stop-color="#a87a26"/><stop offset="1" stop-color="#6e4c12"/></radialGradient></defs>
+              <line x1="17" y1="0" x2="17" y2="{{ by }}" stroke="{{ s.cream_color }}" stroke-width="1" opacity=".7"/>
+              <rect x="13" y="{{ by }}" width="8" height="6" rx="1.5" fill="#c9a24a"/>
+              <circle cx="17" cy="{{ by | plus: 22 }}" r="16" fill="url(#xmg-{{ section.id }}-{{ forloop.index }})"/>
+              <path d="M5 {{ by | plus: 20 }} Q17 {{ by | plus: 27 }} 29 {{ by | plus: 20 }}" stroke="#fff3c4" stroke-width="1" fill="none" opacity=".55"/>
+            </svg>
+          </span>
+        {%- endfor -%}
+      {%- endif -%}
+      {%- if s.decor_lights -%}
+        {%- for i in (1..40) -%}
+          {%- liquid
+            assign bx = i | times: 37 | modulo: 100
+            assign by = i | times: 53 | modulo: 100
+            assign bs = i | times: 7 | modulo: 12 | plus: 5
+            assign bd = i | times: 7 | modulo: 45 | divided_by: 10.0
+            assign bdur = i | modulo: 4 | plus: 3.5
+          -%}
+          <span class="xm__bokeh" data-xm-light style="left: {{ bx }}%; top: {{ by }}%; width: {{ bs }}px; height: {{ bs }}px; animation-delay: -{{ bd }}s; animation-duration: {{ bdur }}s;"></span>
+        {%- endfor -%}
+      {%- endif -%}
+      {%- if s.decor_snow -%}
+        {%- for i in (1..22) -%}
+          {%- liquid
+            assign fx = i | times: 41 | modulo: 100
+            assign fdur = i | times: 3 | modulo: 9 | plus: 11
+            assign fdel = i | times: 17 | modulo: 20
+            assign fdx = i | modulo: 5 | times: 18 | minus: 36
+            assign fsz = i | modulo: 3 | plus: 2
+          -%}
+          <span class="xm__flake" style="left: {{ fx }}%; width: {{ fsz }}px; height: {{ fsz }}px; animation-duration: {{ fdur }}s; animation-delay: -{{ fdel }}s; --dx: {{ fdx }}px; --fall: 1400px;"></span>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+  {%- if s.decor == 'doze' -%}
+    <div class="dz" aria-hidden="true">
+      {%- if s.bg_image != blank -%}
+        {{ s.bg_image | image_url: width: 2000 | image_tag: class: 'dz__img', loading: 'lazy', widths: '800, 1200, 1600, 2000', sizes: '100vw', alt: '' }}
+      {%- endif -%}
+      {%- if s.decor_pines -%}<span class="dz__slash"></span>{%- endif -%}
+      {%- if s.decor_watermark != blank -%}<span class="dz__mark">{{ s.decor_watermark | escape }}</span>{%- endif -%}
+      {%- if s.decor_lights -%}
+        {%- assign dz_beams = '4,12,38,0|58,22,34,-2.2|12,48,26,-4.1|66,58,30,-1.3|30,86,36,-5.2|72,92,22,-3.4' | split: '|' -%}
+        {%- for b in dz_beams -%}
+          {%- assign bp = b | split: ',' -%}
+          <span class="dz__beam" style="left: {{ bp[0] }}%; top: {{ bp[1] }}%; width: {{ bp[2] }}%; animation-delay: {{ bp[3] }}s;"></span>
+        {%- endfor -%}
+      {%- endif -%}
+      {%- if s.decor_snow -%}
+        {%- for i in (1..26) -%}
+          {%- liquid
+            assign sx = i | times: 37 | modulo: 100
+            assign sy = i | times: 53 | modulo: 100
+            assign ss = i | modulo: 3 | plus: 2
+            assign sd = i | times: 7 | modulo: 36 | divided_by: 10.0
+          -%}
+          <span class="dz__spark" style="left: {{ sx }}%; top: {{ sy }}%; width: {{ ss }}px; height: {{ ss }}px; animation-delay: -{{ sd }}s;"></span>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  {%- endif -%}
   {%- if s.anchor != blank -%}<span id="{{ s.anchor | handleize }}" class="cc__anchor" aria-hidden="true"></span>{%- endif -%}
   <div class="cc__wrap">
     {%- if s.eyebrow != blank or s.title != blank or s.subtitle != blank or s.chips != blank -%}
@@ -295,6 +529,66 @@
     {%- if s.note != blank -%}<p class="cc__note"><span>{{ s.note | escape }}</span></p>{%- endif -%}
   </div>
 </section>
+{%- if s.decor == 'natal' and s.decor_lights -%}
+<script>
+  /* Natal: luzes (pisca-pisca) espalhadas pela área visível, nunca atrás de texto.
+     Luz atrás dos cards vai para o topo ou para a faixa de baixo; luz sobre um texto vai para um ponto livre ao lado.
+     Roda ao carregar e ao redimensionar. */
+  (function () {
+    var root = document.getElementById('brk-cc-{{ section.id }}');
+    if (!root) return;
+    function place() {
+      var box = root.getBoundingClientRect();
+      if (!box.width) return;
+      var texts = root.querySelectorAll('.cc__eyebrow, .cc__title, .cc__sub, .cc__chips li, .cc__note span');
+      var rects = [];
+      /* Usa as linhas reais do texto (não o bloco inteiro), para as luzes poderem ficar ao lado do título */
+      texts.forEach(function (t) {
+        var rg = document.createRange(); rg.selectNodeContents(t);
+        var list = rg.getClientRects();
+        if (!list.length) list = [t.getBoundingClientRect()];
+        for (var n = 0; n < list.length; n++) { var r = list[n]; if (r.width) rects.push({ l: r.left - box.left - 14, r: r.right - box.left + 14, t: r.top - box.top - 8, b: r.bottom - box.top + 8 }); }
+      });
+      var stage = root.querySelector('.cc__stage');
+      var st = stage ? stage.getBoundingClientRect() : null;
+      var stTop = st ? st.top - box.top : box.height;
+      var stBot = st ? st.bottom - box.top : box.height;
+      /* Áreas livres: faixa acima dos cards (fora do texto) e faixa abaixo dos cards (fora da observação) */
+      var placed = [];
+      function h(n) { var x = Math.sin(n) * 43758.5453; return x - Math.floor(x); }
+      function hitsText(cx, cy, half) {
+        for (var k = 0; k < rects.length; k++) { var q = rects[k]; if (cx + half > q.l && cx - half < q.r && cy + half > q.t && cy - half < q.b) return true; }
+        return false;
+      }
+      function tooClose(cx, cy, size) {
+        for (var k = 0; k < placed.length; k++) { var p = placed[k]; var dx = p.x - cx, dy = p.y - cy, min = (p.s + size) / 2 + 14; if (dx * dx + dy * dy < min * min) return true; }
+        return false;
+      }
+      var below = box.height - stBot;
+      root.querySelectorAll('[data-xm-light]').forEach(function (el, idx) {
+        var size = el.offsetWidth * (parseFloat(getComputedStyle(el).scale) || 1), half = size / 2;
+        var ok = false, cx = 0, cy = 0;
+        /* Tenta várias posições estáveis (mesma luz cai sempre no mesmo lugar); 1 em 4 vai para a faixa de baixo */
+        for (var tryN = 0; tryN < 24 && !ok; tryN++) {
+          var ox = h(idx * 12.9898 + tryN * 7.31 + 1.1), oy = h(idx * 78.233 + tryN * 3.17 + 4.7);
+          var useBelow = below > size + 12 && (idx % 4 === 3);
+          cx = half + 4 + ox * (box.width - size - 8);
+          cy = useBelow ? stBot + half + 4 + oy * Math.max(below - size - 8, 1) : half + 4 + oy * Math.max(stTop - size - 8, 1);
+          ok = !hitsText(cx, cy, half) && !tooClose(cx, cy, size);
+        }
+        if (!ok) { el.style.display = 'none'; return; }
+        el.style.display = '';
+        placed.push({ x: cx, y: cy, s: size });
+        el.style.left = ((cx - el.offsetWidth / 2) / box.width * 100) + '%';
+        el.style.top = ((cy - el.offsetHeight / 2) / box.height * 100) + '%';
+      });
+    }
+    if (document.readyState === 'complete') place(); else window.addEventListener('load', place);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+    var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(place, 150); });
+  })();
+</script>
+{%- endif -%}
 <script>
   (function () {
     var root = document.getElementById('brk-cc-{{ section.id }}');
@@ -353,6 +647,18 @@
     { "type": "image_picker", "id": "fill_image", "label": "Imagem", "info": "Aparece depois do último card, só na grade do mobile. Use quando sobrar um espaço vazio." },
     { "type": "url", "id": "fill_link", "label": "Link da imagem" },
     { "type": "color", "id": "fill_bg", "label": "Fundo atrás da imagem", "default": "#111214" },
+    { "type": "header", "content": "Decoração" },
+    { "type": "select", "id": "decor", "label": "Tema", "default": "none", "options": [ { "value": "none", "label": "Nenhum" }, { "value": "natal", "label": "Natal (verde e dourado)" }, { "value": "doze", "label": "12.12 (azul)" } ] },
+    { "type": "paragraph", "content": "No tema 12.12: pinheiros = faixa diagonal de luz; luzes = feixes de luz; brilhos = pontos de luz. Cor de realce = azul claro do brilho; Destaque = azul do selo." },
+    { "type": "checkbox", "id": "decor_pines", "label": "Galhos de pinheiro nos cantos", "default": true },
+    { "type": "checkbox", "id": "decor_lights", "label": "Luzes douradas piscando", "default": true },
+    { "type": "checkbox", "id": "decor_snow", "label": "Brilhos caindo", "default": true },
+    { "type": "checkbox", "id": "decor_balls", "label": "Bolas de Natal penduradas", "default": true },
+    { "type": "text", "id": "decor_watermark", "label": "Texto gigante ao fundo (12.12)", "info": "Só no tema 12.12. Vazio = não mostra.", "default": "12/12" },
+    { "type": "range", "id": "decor_slash_height", "label": "Altura da linha de luz (desktop, 12.12)", "min": 20, "max": 300, "step": 5, "unit": "px", "default": 120 },
+    { "type": "range", "id": "decor_slash_height_mobile", "label": "Altura da linha de luz (mobile, 12.12)", "min": 10, "max": 200, "step": 5, "unit": "px", "default": 70 },
+    { "type": "image_picker", "id": "bg_image", "label": "Imagem de fundo (opcional)", "info": "Fica atrás da decoração. Ideal: foto escura (ex.: pinheiros com luzes)." },
+    { "type": "range", "id": "bg_image_opacity", "label": "Opacidade da imagem", "min": 10, "max": 100, "step": 5, "unit": "%", "default": 60 },
     { "type": "header", "content": "Cores e espaçamento" },
     { "type": "color", "id": "bg_color", "label": "Fundo", "default": "#ffffff" },
     { "type": "color", "id": "text_color", "label": "Texto", "default": "#111214" },

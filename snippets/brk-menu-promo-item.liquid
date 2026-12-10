@@ -1,0 +1,16 @@
+{%- comment -%}
+  BRK: item de promoção fixo no menu (desktop e mobile), antes dos itens do main-menu.
+  Configurações do tema > Promo no menu. Ligado/desligado pelo tema (não mexe na Navegação).
+{%- endcomment -%}
+{%- if settings.promo_menu_enable and settings.promo_menu_text != blank -%}
+  <li class="level0 single brk-menu-promo-li">
+    <menu-item class="relative static-1025 flex justify-between align-center border-bottom border-bottom-1025-0 header-color px-15">
+      <a class="no-underline py-10 relative lh-normal inline-flex min-h-55 min-h-1025-50 z-1 align-center{% if settings.menu_font == 'heading_font' %} heading-style{% endif %}{% if uppercase_first %} uppercase{% endif %}" href="{{ settings.promo_menu_link | default: '#' }}">
+        <span>{{ settings.promo_menu_text | escape }}</span>
+        {%- if settings.promo_menu_label != blank -%}
+          <span class="menu_label brk-promo-label rounded-2 text-center heading_weight relative absolute-1025 whitespace-nowrap uppercase" style="--menu-label-bg: {{ settings.promo_menu_label_bg }}; --menu-label-color: {{ settings.promo_menu_label_color }};">{{ settings.promo_menu_label | escape }}</span>
+        {%- endif -%}
+      </a>
+    </menu-item>
+  </li>
+{%- endif -%}

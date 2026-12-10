@@ -1,0 +1,121 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "brk_1212_grid": {
+      "type": "brk-collection-cards",
+      "blocks": {
+        "card_camisas_masc": {
+          "type": "collection_card",
+          "settings": {
+            "collection": "masculino",
+            "title": "Camisas Masculinas",
+            "photo_index": 1,
+            "photo_product": "camisa-de-motociclismo-brk-atacama-chile-azul-e-dourado-com-protecao-solar-uv50",
+            "zoom": 100,
+            "focus_x": 50,
+            "focus_y": 40,
+            "tag": "",
+            "link": ""
+          }
+        },
+        "card_camisas_fem": {
+          "type": "collection_card",
+          "settings": {
+            "collection": "feminino",
+            "title": "Camisas Femininas",
+            "photo_index": 1,
+            "photo_product": "camisa-de-motociclismo-feminina-brk-preta-bandeira-do-brasil-com-protecao-solar-uv50",
+            "zoom": 100,
+            "focus_x": 50,
+            "focus_y": 40,
+            "tag": "",
+            "link": ""
+          }
+        },
+        "card_raglan_masc": {
+          "type": "collection_card",
+          "settings": {
+            "collection": "segunda-pele-masculino",
+            "title": "Segunda Pele Masculina",
+            "photo_index": 1,
+            "photo_product": "camisa-uv50-segunda-pele-brk-gs-make-life-a-ride",
+            "zoom": 100,
+            "focus_x": 50,
+            "focus_y": 40,
+            "tag": "",
+            "link": ""
+          }
+        },
+        "card_raglan_fem": {
+          "type": "collection_card",
+          "settings": {
+            "collection": "segunda-pele-femininas",
+            "title": "Segunda Pele Feminina",
+            "photo_index": 1,
+            "photo_product": "camisa-motociclismo-feminina-brk-big-trail-adventure-explorer-azul-petroleo-com-protecao-uv50",
+            "image": "shopify://shop_images/BLACK_MOTORS_SEGUNDA_PELE_FEM.jpg",
+            "zoom": 100,
+            "focus_x": 50,
+            "focus_y": 40,
+            "tag": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "card_camisas_masc",
+        "card_camisas_fem",
+        "card_raglan_masc",
+        "card_raglan_fem"
+      ],
+      "settings": {
+        "anchor": "doze",
+        "eyebrow": "BRK apresenta 12.12",
+        "title": "12% OFF <em>+ frete grátis</em>",
+        "subtitle": "Em todas as camisas com proteção UV50+",
+        "chips": "",
+        "default_tag": "",
+        "cta": "Aproveitar",
+        "link_sort": "best-selling",
+        "note": "",
+        "full_width": false,
+        "radius": 6,
+        "gap": 10,
+        "fill_link": "",
+        "fill_bg": "#0b2a9e",
+        "bg_color": "#0b2a9e",
+        "text_color": "#ffffff",
+        "accent_color": "#0a3fd6",
+        "cream_color": "#4f9bff",
+        "decor": "doze",
+        "decor_pines": true,
+        "decor_lights": true,
+        "decor_snow": true,
+        "decor_balls": false,
+        "bg_image_opacity": 60,
+        "head_style": "hero",
+        "layout": "grid",
+        "columns_mobile": "2",
+        "height_mobile_grid": 34,
+        "columns_desktop": 4,
+        "mobile_card_width": 80,
+        "height_desktop": 58,
+        "height_mobile": 52,
+        "padding_top": 96,
+        "padding_bottom": 88,
+        "decor_watermark": "12/12"
+      }
+    }
+  },
+  "order": [
+    "brk_1212_grid"
+  ]
+}

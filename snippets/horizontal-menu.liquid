@@ -44,6 +44,7 @@
             <path fill="currentColor" d="M1.09 1.822a.52.52 0 0 1-.178-.396c0-.164.06-.306.178-.424A.557.557 0 0 1 1.5.838c.164 0 .3.055.41.164L5 4.092l3.09-3.09A.557.557 0 0 1 8.5.838c.164 0 .3.055.41.164.119.118.178.26.178.424a.52.52 0 0 1-.178.396l-3.5 3.5A.535.535 0 0 1 5 5.5c-.164 0-.3-.06-.41-.178l-3.5-3.5Z"/>
           </symbol>
         </svg>
+        {%- if settings.promo_menu_after == blank -%}{%- render 'brk-menu-promo-item', uppercase_first: uppercase_first -%}{%- endif -%}
         {%- for link in section_st.mega_menu.links -%}
           {%- liquid
             assign last_block = null
@@ -473,6 +474,11 @@
               {%- endif -%}
             </li>
           {% endif %}
+          {%- liquid
+            assign promo_after = settings.promo_menu_after | downcase | strip
+            assign link_title_dc = link.title | downcase | strip
+          -%}
+          {%- if promo_after != blank and link_title_dc == promo_after -%}{%- render 'brk-menu-promo-item', uppercase_first: uppercase_first -%}{%- endif -%}
         {%- endfor -%}
         {%- if recently_viewed -%}
           <li class="level0 hidden-1025">
@@ -617,6 +623,7 @@
             <path fill="currentColor" d="M1.09 1.822a.52.52 0 0 1-.178-.396c0-.164.06-.306.178-.424A.557.557 0 0 1 1.5.838c.164 0 .3.055.41.164L5 4.092l3.09-3.09A.557.557 0 0 1 8.5.838c.164 0 .3.055.41.164.119.118.178.26.178.424a.52.52 0 0 1-.178.396l-3.5 3.5A.535.535 0 0 1 5 5.5c-.164 0-.3-.06-.41-.178l-3.5-3.5Z"/>
           </symbol>
         </svg>
+        {%- if settings.promo_menu_after == blank -%}{%- render 'brk-menu-promo-item', uppercase_first: uppercase_first -%}{%- endif -%}
         {%- for link in section_st.mega_menu.links -%}
           {%- liquid
             assign last_block = null
@@ -1046,6 +1053,11 @@
               {%- endif -%}
             </li>
           {% endif %}
+          {%- liquid
+            assign promo_after = settings.promo_menu_after | downcase | strip
+            assign link_title_dc = link.title | downcase | strip
+          -%}
+          {%- if promo_after != blank and link_title_dc == promo_after -%}{%- render 'brk-menu-promo-item', uppercase_first: uppercase_first -%}{%- endif -%}
         {%- endfor -%}
         {%- if recently_viewed -%}
           <li class="level0 hidden-1025">

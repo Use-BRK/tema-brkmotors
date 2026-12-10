@@ -527,7 +527,7 @@
             >
               {%- render 'price', scope: 'item', product: card_product, show_badges: false, class: priceclass, show_avista: true -%}
             </div>
-            {%- capture pi_pct -%}{%- render 'brk-pct-off', product: card_product -%}{%- endcapture -%}{%- assign pi_pct = pi_pct | strip -%}{%- assign pi_preco = card_product.price -%}{%- if pi_pct != blank -%}{%- assign pi_keep = 100 | minus: pi_pct -%}{%- assign pi_preco = pi_preco | times: pi_keep | divided_by: 100.0 | round -%}{%- endif -%}{%- assign pi_parcela = pi_preco | divided_by: 3 | money -%}
+            {%- capture pi_pct -%}{%- render 'brk-pct-off', product: card_product -%}{%- endcapture -%}{%- assign pi_pct = pi_pct | strip -%}{%- assign pi_preco = card_product.price -%}{%- if pi_pct != blank -%}{%- assign pi_keep = 100 | minus: pi_pct -%}{%- assign pi_desc = pi_preco | times: pi_pct | divided_by: 100 -%}{%- assign pi_preco = pi_preco | minus: pi_desc -%}{%- endif -%}{%- assign pi_parcela = pi_preco | divided_by: 3 | money -%}
             <div class="product-item__installment{% if type == 'list' or type == 'sticky' %} text-start{% endif %}">
               <span class="pi-ou">ou</span> 3x de {{ pi_parcela }}
             </div>

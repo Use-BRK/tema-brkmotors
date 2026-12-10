@@ -23,7 +23,8 @@
     if compare_at_price == blank or compare_at_price <= price
       assign compare_at_price = price
     endif
-    assign price = price | times: pct_keep | divided_by: 100.0 | round
+    assign pct_disc = price | times: pct_off | divided_by: 100
+    assign price = price | minus: pct_disc
     assign compare_class = 'compare-price brk-pct-compare'
   endif
 

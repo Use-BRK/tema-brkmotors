@@ -12,10 +12,7 @@
     "pct_enable": true,
     "pct_percent": 12,
     "pct_collections": [
-      "masculino",
-      "feminino",
-      "segunda-pele-masculino",
-      "segunda-pele-femininas"
+      "camisas-brk"
     ],
     "pct_exclude": [],
     "pct_exclude_types": "Kit, Bandana Tubeneck",

@@ -1,0 +1,22 @@
+{% comment %} Pass product, gender, gender_label, section. Gender classification is performed by the catalog section. {% endcomment %}
+{%- assign product_image = product.featured_image -%}
+<article class="brkx-product" data-brkx-gender="{{ gender | escape }}">
+  <a class="brkx-product-photo" href="{{ product.url | escape }}" aria-label="{{ product.title | escape }}">
+    {%- if product_image != blank -%}
+      {%- assign product_alt = product_image.alt | default: product.title -%}
+      {{ product_image | image_url: width: 800 | image_tag: widths: '180,240,360,480,640,800', sizes: '(max-width: 650px) 46vw, (max-width: 1000px) 31vw, (max-width: 1300px) 24vw, 300px', loading: 'lazy', decoding: 'async', alt: product_alt }}
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag: 'brkx-placeholder' }}
+    {%- endif -%}
+    {%- if gender_label != blank -%}<span class="brkx-product-tag">{{ gender_label | escape }}</span>{%- endif -%}
+    {%- unless product.available -%}<span class="brkx-soldout">{{ section.settings.soldout_label | escape }}</span>{%- endunless -%}
+  </a>
+  <div class="brkx-product-info">
+    <h3><a href="{{ product.url | escape }}">{{ product.title | escape }}</a></h3>
+    <p class="brkx-price">
+      {%- if product.price_varies -%}<span>{{ section.settings.from_label | escape }} </span>{%- endif -%}
+      <strong>{{ product.price_min | money }}</strong>
+    </p>
+    <a class="brkx-button brkx-outline" href="{{ product.url | escape }}" aria-label="{{ section.settings.product_cta | escape }}: {{ product.title | escape }}">{{ section.settings.product_cta | escape }} {% render 'brkx-icon', name: 'arrow' %}</a>
+  </div>
+</article>

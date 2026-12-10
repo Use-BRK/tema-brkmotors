@@ -1,0 +1,196 @@
+{{ 'brkx-launch.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'brkx-catalog.js' | asset_url }}" defer></script>
+{%- liquid
+  assign launch_collection = section.settings.collection | default: collection
+  assign masc_tags = section.settings.masculine_tags | downcase | split: ','
+  assign fem_tags = section.settings.feminine_tags | downcase | split: ','
+  assign unisex_tags = section.settings.unisex_tags | downcase | split: ','
+  assign product_limit = section.settings.product_limit
+-%}
+<section id="brk-explorer-colecao" class="brkx brkx-catalog" data-brkx-catalog data-page-size="{{ product_limit }}" style="--brkx-accent:{{ section.settings.accent }}" aria-labelledby="brkx-catalog-title-{{ section.id }}">
+  <div class="brkx-wrap">
+    <div class="brkx-section-head">
+      <div>
+        <p class="brkx-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        <h2 id="brkx-catalog-title-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+        <p class="brkx-muted">{{ section.settings.description | escape }}</p>
+      </div>
+    </div>
+    {%- if launch_collection == blank or launch_collection.products_count == 0 -%}
+      <div class="brkx-empty">
+        {%- if request.design_mode -%}<p>Selecione a coleção oficial Explorer X nas configurações desta seção e adicione produtos ativos publicados na Loja virtual.</p>{%- else -%}<p>{{ section.settings.empty_text | escape }}</p>{%- endif -%}
+      </div>
+    {%- else -%}
+      {%- paginate launch_collection.products by product_limit -%}
+        <div class="brkx-filter-row" data-brkx-controls hidden>
+          <div class="brkx-filters" data-brkx-filters-group role="group" aria-label="Filtrar por modelagem">
+            <button type="button" class="brkx-filter" data-brkx-filter="all" aria-pressed="true" aria-controls="brkx-grid-{{ section.id }}">{{ section.settings.all_label | escape }}</button>
+            <button type="button" class="brkx-filter" data-brkx-filter="masculino" aria-pressed="false" aria-controls="brkx-grid-{{ section.id }}">{{ section.settings.masculine_label | escape }}</button>
+            <button type="button" class="brkx-filter" data-brkx-filter="feminino" aria-pressed="false" aria-controls="brkx-grid-{{ section.id }}">{{ section.settings.feminine_label | escape }}</button>
+          </div>
+          <span class="brkx-result" data-brkx-count data-total="{{ launch_collection.products_count }}" data-singular="{{ section.settings.count_singular | escape }}" data-plural="{{ section.settings.count_plural | escape }}" role="status" aria-live="polite" aria-atomic="true">{{ launch_collection.products_count }} {{ section.settings.count_plural | escape }}</span>
+        </div>
+        <div id="brkx-grid-{{ section.id }}" class="brkx-products" data-brkx-grid>
+          {%- for product in launch_collection.products -%}
+            {%- liquid
+              assign is_masc = false
+              assign is_fem = false
+              assign is_unisex = false
+
+              assign mf_genero = product.metafields.custom.genero.value
+              if mf_genero != blank
+                for g_item in mf_genero
+                  assign g_val = g_item | strip | downcase
+                  if g_val contains 'unissex' or g_val contains 'unisex'
+                    assign is_unisex = true
+                  elsif g_val contains 'feminin' or g_val == 'female'
+                    assign is_fem = true
+                  elsif g_val contains 'masculin' or g_val == 'male'
+                    assign is_masc = true
+                  endif
+                endfor
+              endif
+
+              assign mf_target_gender = product.metafields.shopify['target-gender'].value
+              if mf_target_gender != blank
+                for tg in mf_target_gender
+                  assign tg_val = tg.label | default: tg.handle | default: tg | strip | downcase
+                  if tg_val contains 'unissex' or tg_val contains 'unisex'
+                    assign is_unisex = true
+                  elsif tg_val contains 'feminin' or tg_val contains 'female'
+                    assign is_fem = true
+                  elsif tg_val contains 'masculin' or tg_val contains 'male'
+                    assign is_masc = true
+                  endif
+                endfor
+              endif
+
+              assign mf_modelagem = product.metafields.brk.modelagem.value
+              if mf_modelagem != blank
+                assign mod_val = mf_modelagem | strip | downcase
+                if mod_val contains 'unissex' or mod_val contains 'unisex'
+                  assign is_unisex = true
+                elsif mod_val contains 'feminin' or mod_val == 'female'
+                  assign is_fem = true
+                elsif mod_val contains 'masculin' or mod_val == 'male'
+                  assign is_masc = true
+                endif
+              endif
+
+              if is_masc == false and is_fem == false and is_unisex == false
+                for tag in product.tags
+                  assign normalized = tag | strip | downcase
+                  for allowed in masc_tags
+                    assign allowed_tag = allowed | strip
+                    if allowed_tag != blank and allowed_tag == normalized
+                      assign is_masc = true
+                    endif
+                  endfor
+                  for allowed in fem_tags
+                    assign allowed_tag = allowed | strip
+                    if allowed_tag != blank and allowed_tag == normalized
+                      assign is_fem = true
+                    endif
+                  endfor
+                  for allowed in unisex_tags
+                    assign allowed_tag = allowed | strip
+                    if allowed_tag != blank and allowed_tag == normalized
+                      assign is_unisex = true
+                    endif
+                  endfor
+                endfor
+              endif
+
+              if section.settings.title_fallback and is_masc == false and is_fem == false and is_unisex == false
+                assign normalized_title = product.title | downcase
+                if normalized_title contains 'feminina' or normalized_title contains 'feminino'
+                  assign is_fem = true
+                elsif normalized_title contains 'masculina' or normalized_title contains 'masculino'
+                  assign is_masc = true
+                elsif normalized_title contains 'unissex' or normalized_title contains 'unisex'
+                  assign is_unisex = true
+                endif
+              endif
+              assign gender = 'unknown'
+              assign gender_label = ''
+              if is_unisex or is_masc and is_fem
+                assign gender = 'unissex'
+                assign gender_label = section.settings.unisex_label
+              elsif is_masc
+                assign gender = 'masculino'
+                assign gender_label = section.settings.masculine_label
+              elsif is_fem
+                assign gender = 'feminino'
+                assign gender_label = section.settings.feminine_label
+              endif
+            -%}
+            {% render 'brkx-product-card', product: product, gender: gender, gender_label: gender_label, section: section %}
+          {%- endfor -%}
+        </div>
+        <p class="brkx-empty" data-brkx-empty hidden>{{ section.settings.filter_empty | escape }}</p>
+        {%- if paginate.pages > 1 -%}
+          <nav class="brkx-pagination" data-brkx-pagination aria-label="Paginação da coleção">
+            {%- if paginate.previous -%}
+              <a class="brkx-page-btn" href="{{ paginate.previous.url }}#brk-explorer-colecao" aria-label="Página anterior">&larr; Anterior</a>
+            {%- endif -%}
+            {%- for part in paginate.parts -%}
+              {%- if part.is_link -%}
+                <a class="brkx-page-btn" href="{{ part.url }}#brk-explorer-colecao">{{ part.title }}</a>
+              {%- elsif part.title == paginate.current_page -%}
+                <span class="brkx-page-btn is-current" aria-current="page">{{ part.title }}</span>
+              {%- else -%}
+                <span class="brkx-page-btn is-ellipsis">{{ part.title }}</span>
+              {%- endif -%}
+            {%- endfor -%}
+            {%- if paginate.next -%}
+              <a class="brkx-page-btn" href="{{ paginate.next.url }}#brk-explorer-colecao" aria-label="Próxima página">Próxima &rarr;</a>
+            {%- endif -%}
+          </nav>
+        {%- endif -%}
+      {%- endpaginate -%}
+    {%- endif -%}
+  </div>
+  {%- if section.settings.mobile_sticky -%}
+    <aside class="brkx-mobile-cta" data-brkx-sticky hidden aria-label="Atalho para a coleção">
+      <span><strong>Explorer X</strong><small>{{ section.settings.mobile_caption | escape }}</small></span>
+      <a class="brkx-button brkx-primary" href="#brk-explorer-colecao">{{ section.settings.mobile_cta | escape }} {% render 'brkx-icon', name: 'arrow' %}</a>
+    </aside>
+  {%- endif -%}
+</section>
+{% schema %}
+{
+  "name":"Explorer X - Vitrine",
+  "enabled_on":{"templates":["collection","page"]},
+  "settings":[
+    {"type":"collection","id":"collection","label":"Coleção (opcional — usa a coleção atual automaticamente)"},
+    {"type":"range","id":"product_limit","label":"Produtos por página","min":4,"max":24,"step":2,"default":24},
+    {"type":"text","id":"eyebrow","label":"Chamada superior","default":"COLEÇÃO EXPLORER X"},
+    {"type":"text","id":"heading","label":"Título","default":"Encontre sua Explorer X."},
+    {"type":"textarea","id":"description","label":"Descrição","default":"Seu estilo. Sua estrada. Sua próxima aventura."},
+    {"type":"header","content":"Filtros por modelagem"},
+    {"type":"text","id":"masculine_tags","label":"Tags masculinas, separadas por vírgula","default":"Masculino, Masculina"},
+    {"type":"text","id":"feminine_tags","label":"Tags femininas, separadas por vírgula","default":"Feminino, Feminina, Motociclismo Fem"},
+    {"type":"text","id":"unisex_tags","label":"Tags unissex, separadas por vírgula","default":"Unissex, Unisex"},
+    {"type":"checkbox","id":"title_fallback","label":"Usar termos de gênero no título quando não houver tags","default":true},
+    {"type":"text","id":"all_label","label":"Filtro Todos","default":"Todos"},
+    {"type":"text","id":"masculine_label","label":"Filtro Masculino","default":"Masculino"},
+    {"type":"text","id":"feminine_label","label":"Filtro Feminino","default":"Feminino"},
+    {"type":"text","id":"unisex_label","label":"Rótulo Unissex","default":"Unissex"},
+    {"type":"text","id":"count_singular","label":"Contagem singular","default":"modelo"},
+    {"type":"text","id":"count_plural","label":"Contagem plural","default":"modelos"},
+    {"type":"text","id":"product_cta","label":"Botão do produto","default":"Ver produto"},
+    {"type":"text","id":"from_label","label":"Preço variável","default":"A partir de"},
+    {"type":"text","id":"soldout_label","label":"Produto indisponível","default":"Esgotado"},
+    {"type":"textarea","id":"empty_text","label":"Coleção vazia","default":"Os modelos da coleção estarão disponíveis em breve."},
+    {"type":"textarea","id":"filter_empty","label":"Filtro sem resultados","default":"Nenhum modelo nesta seleção. Experimente outro filtro."},
+    {"type":"text","id":"more_description","label":"Aviso de limite","default":"Mais modelos estão disponíveis na coleção completa."},
+    {"type":"text","id":"more_cta","label":"Botão coleção completa","default":"Ver todos os modelos"},
+    {"type":"header","content":"Mobile"},
+    {"type":"checkbox","id":"mobile_sticky","label":"Exibir CTA flutuante no mobile","default":true},
+    {"type":"text","id":"mobile_caption","label":"Texto auxiliar do CTA","default":"Sua próxima aventura."},
+    {"type":"text","id":"mobile_cta","label":"Texto do botão mobile","default":"Ver coleção"},
+    {"type":"color","id":"accent","label":"Cor de destaque","default":"#b8ee72"}
+  ],
+  "presets":[{"name":"Explorer X - Vitrine"}]
+}
+{% endschema %}

@@ -1,0 +1,75 @@
+{{ 'brkx-launch.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign desktop_image = section.settings.desktop_image
+  assign mobile_image = section.settings.mobile_image
+-%}
+<section class="brkx brkx-hero-section" style="--brkx-accent:{{ section.settings.accent }}" aria-labelledby="brkx-title-{{ section.id }}">
+  {%- if section.settings.show_strip and section.settings.strip_text != blank -%}
+    <div class="brkx-strip"><span aria-hidden="true"></span>{{ section.settings.strip_text | escape }}</div>
+  {%- endif -%}
+  <div class="brkx-hero">
+    <picture class="brkx-hero-picture">
+      {%- if mobile_image != blank -%}
+        <source media="(max-width: 650px)" srcset="{{ mobile_image | image_url: width: 480 }} 480w, {{ mobile_image | image_url: width: 780 }} 780w, {{ mobile_image | image_url: width: 1080 }} 1080w" sizes="100vw">
+      {%- elsif desktop_image == blank -%}
+        <source media="(max-width: 650px)" srcset="{{ 'brkx-hero-mobile.webp' | asset_url }}">
+      {%- endif -%}
+      {%- if desktop_image != blank -%}
+        {{ desktop_image | image_url: width: 1920 | image_tag: widths: '640,960,1280,1440,1920', sizes: '100vw', loading: 'eager', fetchpriority: 'high', class: 'brkx-hero-art', alt: '' }}
+      {%- else -%}
+        <img class="brkx-hero-art" src="{{ 'brkx-hero-desktop.webp' | asset_url }}" width="1440" height="600" alt="" loading="eager" fetchpriority="high" decoding="async">
+      {%- endif -%}
+    </picture>
+    <div class="brkx-hero-content">
+      {%- if section.settings.eyebrow != blank -%}<p class="brkx-eyebrow brkx-hero-eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+      <h1 id="brkx-title-{{ section.id }}" class="brkx-logo-title">
+        {%- if section.settings.logo_image != blank -%}
+          {{ section.settings.logo_image | image_url: width: 720 | image_tag: widths: '360,540,720', sizes: '(max-width: 650px) 82vw, 500px', alt: section.settings.title, loading: 'eager' }}
+        {%- elsif section.settings.use_pack_logo -%}
+          <img src="{{ 'brkx-explorer-logo.png' | asset_url }}" width="442" height="96" alt="{{ section.settings.title | escape }}" decoding="async">
+        {%- else -%}{{ section.settings.title | escape }}{%- endif -%}
+      </h1>
+      <p class="brkx-hero-heading">{{ section.settings.heading | escape }} <span>{{ section.settings.highlight | escape }}</span></p>
+      {%- if section.settings.description != blank -%}<p class="brkx-hero-description">{{ section.settings.description | escape }}</p>{%- endif -%}
+      <a class="brkx-button brkx-primary" href="#brk-explorer-colecao">{{ section.settings.cta | escape }} {% render 'brkx-icon', name: 'arrow' %}</a>
+    </div>
+  </div>
+  {%- if section.blocks.size > 0 -%}
+    <div class="brkx-featurebar"><div class="brkx-wrap brkx-feature-grid">
+      {%- for block in section.blocks -%}
+        <div class="brkx-feature" {{ block.shopify_attributes }}>
+          {% render 'brkx-icon', name: block.settings.icon %}
+          <div><strong>{{ block.settings.title | escape }}</strong>{%- if block.settings.subtitle != blank -%}<small>{{ block.settings.subtitle | escape }}</small>{%- endif -%}</div>
+        </div>
+      {%- endfor -%}
+    </div></div>
+  {%- endif -%}
+</section>
+{% schema %}
+{
+  "name": "Explorer X - Banner",
+  "enabled_on": {"templates": ["collection", "page"]},
+  "settings": [
+    {"type":"checkbox","id":"show_strip","label":"Exibir faixa de lançamento","default":true},
+    {"type":"text","id":"strip_text","label":"Texto da faixa","default":"LANÇAMENTO OFICIAL / EXPLORER X"},
+    {"type":"image_picker","id":"desktop_image","label":"Banner desktop (sem texto)"},
+    {"type":"image_picker","id":"mobile_image","label":"Banner mobile (sem texto)"},
+    {"type":"image_picker","id":"logo_image","label":"Logo Explorer X (opcional)"},
+    {"type":"checkbox","id":"use_pack_logo","label":"Usar logo fornecida no pack se nenhuma for selecionada","default":true},
+    {"type":"text","id":"title","label":"Nome da coleção / texto alternativo da logo","default":"Explorer X"},
+    {"type":"text","id":"eyebrow","label":"Chamada superior","default":"A NOVA GERAÇÃO CHEGOU"},
+    {"type":"text","id":"heading","label":"Headline - início","default":"Uma nova rota"},
+    {"type":"text","id":"highlight","label":"Headline - destaque","default":"começa agora."},
+    {"type":"textarea","id":"description","label":"Descrição","default":"Desenvolvida para quem vive sobre duas rodas. Vista essa tecnologia e explore o próximo destino."},
+    {"type":"text","id":"cta","label":"Texto do botão","default":"Escolha sua Explorer X"},
+    {"type":"color","id":"accent","label":"Cor de destaque","default":"#b8ee72"}
+  ],
+  "blocks":[{"type":"benefit","name":"Diferencial","settings":[
+    {"type":"select","id":"icon","label":"Ícone","default":"sun","options":[{"value":"sun","label":"Sol"},{"value":"mask","label":"Capuz"},{"value":"snow","label":"Frio"},{"value":"wind","label":"Vento"}]},
+    {"type":"text","id":"title","label":"Título","default":"Proteção UV50+"},
+    {"type":"text","id":"subtitle","label":"Descrição curta","default":"Para dias de sol"}
+  ]}],
+  "max_blocks":4,
+  "presets":[{"name":"Explorer X - Banner"}]
+}
+{% endschema %}

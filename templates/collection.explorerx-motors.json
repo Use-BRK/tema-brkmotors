@@ -1,58 +1,99 @@
 {
   "sections": {
-    "explorer_x": {
-      "type": "brk-explorer-x-launch",
-      "settings": {
-        "launch_date": "",
-        "launch_hour": "20",
-        "launch_minute": "00",
-        "launch_timezone": "-03:00",
-        "access_label": "Ligue o Motor e Participe",
-        "access_url": "https://chat.whatsapp.com/Cf483DdDFhsAVEhCd4HXUT?mode=gi_t",
-        "ignition_delay": 1500,
-        "launch_url": "",
-        "launch_label": "Conheça a Explorer X",
-        "animate_scene": true,
-        "mobile_position": 16,
-        "desktop_position": 19
-      }
-    },
-    "main": {
-      "type": "main-collection-product",
-      "disabled": true,
+    "hero": {
+      "type": "brkx-hero",
+      "settings": {},
       "blocks": {
-        "filter_explorerx": {
-          "type": "filter",
-          "settings": {}
+        "uv": {
+          "type": "benefit",
+          "settings": {
+            "icon": "sun",
+            "title": "Proteção UV50+",
+            "subtitle": "Para dias de sol"
+          }
+        },
+        "mask": {
+          "type": "benefit",
+          "settings": {
+            "icon": "mask",
+            "title": "Capuz + máscara",
+            "subtitle": "Design integrado"
+          }
+        },
+        "cool": {
+          "type": "benefit",
+          "settings": {
+            "icon": "snow",
+            "title": "Toque gelado",
+            "subtitle": "Conforto térmico"
+          }
+        },
+        "wind": {
+          "type": "benefit",
+          "settings": {
+            "icon": "wind",
+            "title": "Respirabilidade",
+            "subtitle": "Conforto no seu ritmo"
+          }
         }
       },
       "block_order": [
-        "filter_explorerx"
-      ],
+        "uv",
+        "mask",
+        "cool",
+        "wind"
+      ]
+    },
+    "catalog": {
+      "type": "brkx-catalog",
       "settings": {
-        "section_width": "fluid_container",
-        "enable_filtering": true,
-        "show_filter_counts": true,
-        "default_filter": "open_all",
-        "filter_layout": "horizontal",
-        "vertical_posion": "left",
-        "number_products_per_page": true,
-        "sorting": true,
-        "grid_list": false,
-        "items_to_show": 16,
-        "items_per_row": 4,
-        "column_gap": 10,
-        "pagination": "infinit_scrolling",
-        "button_show_more": "Ver mais",
-        "promotion_postion": 6,
-        "items_per_row_mobile": "2",
-        "padding_top": 40,
-        "padding_bottom": 100
+        "product_limit": 24
       }
+    },
+    "technology": {
+      "type": "brkx-technology",
+      "settings": {},
+      "blocks": {
+        "uv": {
+          "type": "benefit",
+          "settings": {
+            "icon": "sun",
+            "title": "Proteção solar UV50+"
+          }
+        },
+        "mask": {
+          "type": "benefit",
+          "settings": {
+            "icon": "mask",
+            "title": "Capuz e máscara integrados"
+          }
+        },
+        "cool": {
+          "type": "benefit",
+          "settings": {
+            "icon": "snow",
+            "title": "Toque gelado"
+          }
+        },
+        "wind": {
+          "type": "benefit",
+          "settings": {
+            "icon": "wind",
+            "title": "Tecido respirável"
+          }
+        }
+      },
+      "block_order": [
+        "uv",
+        "mask",
+        "cool",
+        "wind"
+      ]
     }
   },
   "order": [
-    "explorer_x",
-    "main"
+    "hero",
+    "catalog",
+    "technology"
   ]
 }

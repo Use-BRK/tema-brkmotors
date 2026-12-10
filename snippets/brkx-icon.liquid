@@ -1,0 +1,10 @@
+{% comment %} Icons used by the Explorer X launch sections. Pass name. {% endcomment %}
+<svg class="brkx-icon{% if name == 'arrow' %} brkx-arrow{% endif %}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  {%- case name -%}
+    {%- when 'sun' -%}<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42"/>
+    {%- when 'mask' -%}<path d="M12 2C6.8 2 4 6.8 4 12v6l8 4 8-4v-6c0-5.2-2.8-10-8-10Z"/><path d="M7 12c0-3.8 2-7 5-7s5 3.2 5 7v4l-5 3-5-3Z"/><path d="m7 13 5 2 5-2"/>
+    {%- when 'snow' -%}<path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 3 3-3M9 20l3-3 3 3M4 10l4-1-1-4m13 9-4 1 1 4"/>
+    {%- when 'wind' -%}<path d="M3 8h14a3 3 0 1 0-3-3M3 12h17a2 2 0 1 1-2 2M3 16h9a3 3 0 1 1-3 3"/>
+    {%- else -%}<path d="M5 12h14m-6-6 6 6-6 6"/>
+  {%- endcase -%}
+</svg>

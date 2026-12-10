@@ -14,7 +14,7 @@
   "parent": "header-group.json",
   "sections": {
     "top_bar_CbXNYj": {
-      "disabled": false,
+      "disabled": true,
       "custom_css": [
         "#topbar {padding-inline: 4rem;}",
         "@media (max-width: 600px) {#topbar {padding-inline: 0; }}",
@@ -95,7 +95,7 @@
         },
         "text_slider_LFaC38": {
           "settings": {
-            "text1": "<strong>&nbsp;FRETE FIXO R$9,90 — TODO BRASIL&nbsp;</strong>",
+            "text1": "",
             "coupon1": "",
             "coupon1_enabled": false,
             "text2": "",

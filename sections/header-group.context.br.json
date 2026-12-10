@@ -20,7 +20,8 @@
         "@media (max-width: 600px) {#topbar {padding-inline: 0; }}",
         "#topbar .topbar-cd-text,#topbar .topbar-shipping {text-transform: uppercase;}",
         "@media (max-width: 1024px) {#topbar .topbar__section-inner:has(> .topbar-cd-text:not([hidden])) {padding-inline: 15px; }}",
-        "#topbar {background: #0b2a9e;}"
+        "#topbar {background: #0b2a9e;}",
+        "#topbar .text-slide, #topbar .text-slide * {color: #fff !important; --swiper-navigation-color: #fff;}"
       ],
       "settings": {
         "section_width": "full_width",

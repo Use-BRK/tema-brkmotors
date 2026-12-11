@@ -106,3 +106,82 @@ mobile-navigation-bar > svg {
   padding-inline: 5px !important;
   font-size: 11px !important;
 }
+/* ---- Carrinho no mobile: barra de frete grátis, barra de brinde e rodapé do
+   minicart compactos, para sobrar altura para a lista de itens quando o upsell
+   e as barras estão ativos ao mesmo tempo. Desktop sem alteração. ---- */
+@media (max-width: 767.98px) {
+  /* Barras de progresso (frete e brinde) no minicart */
+  .minicart .cart_shipping,
+  .minicart .gift-progress-bar--minicart {
+    padding: 1.5rem 1.5rem 0.9rem !important;
+  }
+  .minicart .cart_shipping .cart_bar_w,
+  .minicart .gift-progress-bar--minicart .cart_bar_w,
+  #MainContent .cart_shipping .cart_bar_w,
+  #MainContent .gift-progress-bar--cart-page .cart_bar_w {
+    height: 4px;
+    margin-right: 1.2rem;
+  }
+  .minicart .cart_shipping .percent_shipping_bar svg,
+  .minicart .gift-progress-bar--minicart .percent_shipping_bar svg,
+  #MainContent .cart_shipping .percent_shipping_bar svg,
+  #MainContent .gift-progress-bar--cart-page .percent_shipping_bar svg {
+    /* O SVG não tem viewBox: reduzir width/height corta o desenho, então o
+       ícone de 30px é reduzido por scale (fica com ~22px). */
+    transform: translate(50%, -50%) scale(0.75);
+    right: 0;
+  }
+  .minicart .cart_shipping_free .cart_bar_w span svg,
+  .minicart .cart_gift_unlocked .cart_bar_w span svg,
+  #MainContent .cart_shipping_free .cart_bar_w span svg,
+  #MainContent .cart_gift_unlocked .cart_bar_w span svg {
+    right: 1.1rem;
+  }
+  .minicart .cart_shipping .free-shipping-message,
+  .minicart .gift-progress-bar--minicart .gift-bar-message,
+  #MainContent .cart_shipping .free-shipping-message,
+  #MainContent .gift-progress-bar--cart-page .gift-bar-message {
+    margin-top: 0.8rem;
+    font-size: 1.3rem;
+    line-height: 1.35;
+  }
+  .minicart .gift-progress-bar--minicart .gift-bar-actions {
+    margin-top: 0.6rem;
+  }
+
+  /* Barras de progresso na página do carrinho */
+  #MainContent .cart_shipping,
+  #MainContent .gift-progress-bar--cart-page {
+    margin-top: 1.2rem;
+    padding-bottom: 1.4rem;
+  }
+
+  /* Rodapé do minicart */
+  .minicart .minicart-coupon-note {
+    margin-bottom: 0.4rem;
+    font-size: 1.2rem;
+    line-height: 1.3;
+  }
+  .minicart .drawer-bottom .cart-discounts:not(:has(li)) {
+    margin-bottom: 0;
+  }
+  .minicart .drawer-bottom .cart-discounts {
+    margin-bottom: 0.4rem;
+  }
+  .minicart .drawer-bottom .brk-cart-savings {
+    margin: 0;
+    font-size: 1.3rem;
+  }
+  .minicart .drawer-bottom .subtotal h5,
+  .minicart .drawer-bottom .subtotal-price {
+    margin: 0;
+    font-size: 1.6rem;
+    line-height: 1.6;
+  }
+  .minicart .drawer-bottom .btn-checkout {
+    min-height: 4.4rem;
+    margin-top: 0.6rem;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+}

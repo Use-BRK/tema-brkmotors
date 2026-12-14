@@ -14,7 +14,7 @@
   "parent": "header-group.json",
   "sections": {
     "top_bar_CbXNYj": {
-      "disabled": true,
+      "disabled": false,
       "custom_css": [
         "#topbar {padding-inline: 4rem;}",
         "@media (max-width: 600px) {#topbar {padding-inline: 0; }}",
@@ -95,7 +95,7 @@
         },
         "text_slider_LFaC38": {
           "settings": {
-            "text1": "",
+            "text1": "<strong>&nbsp;FRETE GRÁTIS A PARTIR DE R$299&nbsp;</strong>",
             "coupon1": "",
             "coupon1_enabled": false,
             "text2": "",

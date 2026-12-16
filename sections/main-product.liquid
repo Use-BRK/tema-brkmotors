@@ -171,25 +171,7 @@
           position_index: default_position,
           desktop_layout: desktop_layout
         %}
-        {% if wishlist == empty %}
-          {% assign action_when_click_added_wishlist = 'remove' %}
-        {% endif %}
-        <button-wishlist
-          tabindex="0"
-          class="product-item__button pointer hidden-md product-item__button-wishlist tooltip relative btn-hover transition btn-hover transition bg-white rounded-50 border w-50 h-50 inline-flex content-center skeleton-loading"
-          data-product-id="{{ product.id }}"
-          data-action="{{ action_when_click_added_wishlist }}"
-          data-tooltip-remove="{{ 'products.product.actions.wishlist.remove' | t }}"
-          data-tooltip-add="{{ 'products.product.actions.wishlist.add' | t }}"
-          data-tooltip-redirect="{{ 'products.product.actions.wishlist.redirect' | t }}"
-        >
-          <svg width="14" height="13" fill="none">
-            <use href="#icon-wishlist" />
-          </svg>
-          <span class="tooltip-content invisible rounded-3 absolute pointer-none">
-            {{- 'products.product.actions.wishlist.add' | t -}}
-          </span>
-        </button-wishlist>
+        {% render 'share-button', product: product %}
       </div>
     {% endif %}
     {% comment %} Product infomration {% endcomment %}

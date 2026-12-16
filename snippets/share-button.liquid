@@ -1,0 +1,107 @@
+{%- comment -%}
+  Botão de compartilhar da PDP (canto superior direito da foto).
+  Usa o compartilhamento nativo do aparelho (navigator.share: WhatsApp, Instagram, etc.).
+  Sem suporte (alguns navegadores de desktop): copia o link e avisa "Link copiado".
+  Uso: {% render 'share-button', product: product %}
+{%- endcomment -%}
+<style>
+  .product-detail__media { position: relative; }
+  .pdp-share {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 3;
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 0;
+    background: rgba(255, 255, 255, 0.85);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    color: #222;
+    cursor: pointer;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.15s ease;
+  }
+  .pdp-share:active { transform: scale(0.92); }
+  /* só no celular */
+  @media (min-width: 768px) {
+    .pdp-share { display: none; }
+  }
+  .pdp-share svg { display: block; flex-shrink: 0; width: 20px; height: 20px; pointer-events: none; }
+  .pdp-share__toast {
+    position: absolute;
+    top: 50%;
+    right: calc(100% + 8px);
+    transform: translateY(-50%);
+    white-space: nowrap;
+    background: #111;
+    color: #fff;
+    font-size: 12px;
+    line-height: 1;
+    padding: 8px 10px;
+    border-radius: 6px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+  .pdp-share.is-copied .pdp-share__toast { opacity: 1; }
+</style>
+<pdp-share-button
+  class="pdp-share"
+  role="button"
+  tabindex="0"
+  aria-label="Compartilhar"
+  data-title="{{ product.title | escape }}"
+  data-url="{{ shop.url }}{{ product.url }}"
+>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+  </svg>
+  <span class="pdp-share__toast">Link copiado</span>
+</pdp-share-button>
+<script>
+  if (!customElements.get('pdp-share-button')) {
+    customElements.define('pdp-share-button', class extends HTMLElement {
+      connectedCallback() {
+        this.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); this.share(); });
+        this.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.share(); }
+        });
+      }
+      buildUrl() {
+        const url = new URL(this.dataset.url);
+        const variant = new URLSearchParams(window.location.search).get('variant');
+        if (variant) url.searchParams.set('variant', variant);
+        url.searchParams.set('utm_source', 'compartilhar');
+        url.searchParams.set('utm_medium', 'pdp');
+        return url.toString();
+      }
+      async share() {
+        const data = { title: this.dataset.title, text: this.dataset.title, url: this.buildUrl() };
+        if (navigator.share) {
+          try { await navigator.share(data); } catch (err) { /* cancelado pelo cliente */ }
+          return;
+        }
+        try {
+          await navigator.clipboard.writeText(data.url);
+        } catch (err) {
+          const input = document.createElement('textarea');
+          input.value = data.url;
+          document.body.appendChild(input);
+          input.select();
+          document.execCommand('copy');
+          input.remove();
+        }
+        this.classList.add('is-copied');
+        clearTimeout(this._t);
+        this._t = setTimeout(() => this.classList.remove('is-copied'), 1800);
+      }
+    });
+  }
+</script>

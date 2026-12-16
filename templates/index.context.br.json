@@ -552,14 +552,14 @@
       "blocks": {
         "slider_item_black": {
           "type": "slider_item",
-          "name": "BLACK WEEK",
-          "disabled": true,
+          "name": "Especial de Natal",
+          "disabled": false,
           "settings": {
             "header-ccf6939a1512bf7e1c750955efb8a344": null,
-            "image": "shopify://shop_images/DESKTOP_1_b73bb354-2289-42f4-b2c4-0e6bce8284c5.png",
-            "image_mobile": "shopify://shop_images/MOBILE_8_8bbe4327-ec58-43cf-a6d3-ce91713b98e8.png",
+            "image": "shopify://shop_images/natal-10off-motors-desktop.jpg",
+            "image_mobile": "shopify://shop_images/natal-10off-motors-mobile.jpg",
             "local_video": null,
-            "image_link": "shopify://pages/12-12",
+            "image_link": "shopify://pages/especial-de-natal",
             "overlay_opacity": 0,
             "header-bff2770fcec469dade0dc8f459efa807": null,
             "slider_effect": "effect_fadeinup",
@@ -589,7 +589,7 @@
         },
         "slider_item_bigtrail": {
           "type": "slider_item",
-          "disabled": false,
+          "disabled": true,
           "name": "Big Trail",
           "settings": {
             "header-bcbabe45caf2dc70cc571f210466d426": null,
@@ -626,7 +626,7 @@
         },
         "slider_item_ecKeq9": {
           "type": "slider_item",
-          "disabled": false,
+          "disabled": true,
           "name": "Kit Casal",
           "settings": {
             "header-3ce1d2de68921c51347c8dcb31761bb9": null,

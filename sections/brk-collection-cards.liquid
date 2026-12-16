@@ -220,7 +220,7 @@
   {%- endif -%}
   {%- if s.decor == 'natal' -%}
   {%- comment -%} Decoração de Natal: vinheta verde, galhos de pinheiro nos cantos, luzes douradas (bokeh), brilhos caindo e bolas penduradas {%- endcomment -%}
-  #brk-cc-{{ section.id }} { --cc-deep: color-mix(in srgb, var(--cc-bg) 68%, #000); overflow: hidden; background: radial-gradient(ellipse 80% 55% at 50% 28%, color-mix(in srgb, var(--cc-bg) 70%, #3f8a68) 0%, transparent 70%), linear-gradient(180deg, var(--cc-bg) 0%, var(--cc-bg) 35%, var(--cc-deep) 100%); }
+  #brk-cc-{{ section.id }} { --cc-deep: color-mix(in srgb, var(--cc-bg) 68%, #000); overflow: hidden; background: radial-gradient(ellipse 80% 55% at 50% 28%, color-mix(in srgb, var(--cc-bg) 70%, {{ s.decor_glow | default: '#3f8a68' }}) 0%, transparent 70%), linear-gradient(180deg, var(--cc-bg) 0%, var(--cc-bg) 35%, var(--cc-deep) 100%); }
   {%- if template.name == 'page' -%}
   {%- comment -%} Página: a faixa antes do rodapé continua o verde escuro do fim da seção (sem "degrau") {%- endcomment -%}
   .shopify-section-group-footer-group .sec__icon-box { background: color-mix(in srgb, {{ s.bg_color }} 68%, #000); }
@@ -283,11 +283,12 @@
   #brk-cc-{{ section.id }} .cc__head::before { content: "✦"; position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); color: var(--cc-cream); font-size: 13px; line-height: 14px; }
   #brk-cc-{{ section.id }} .cc__card { outline: 1px solid color-mix(in srgb, var(--cc-cream) 55%, transparent); outline-offset: -7px; box-shadow: 0 14px 34px rgba(0,0,0,.35); transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s; }
   #brk-cc-{{ section.id }} .cc__card:hover { transform: translateY(-4px); box-shadow: 0 22px 44px rgba(0,0,0,.45); }
-  #brk-cc-{{ section.id }} .cc__card::after { background: linear-gradient(180deg, rgba(6,28,20,0) 42%, rgba(6,28,20,.55) 68%, rgba(6,28,20,.94) 100%); }
-  #brk-cc-{{ section.id }} .cc__tag { top: 16px; left: 16px; background: linear-gradient(135deg, #b8892f, #f0d58a 50%, #c9a24a); color: #0d2e22; font-weight: 800; }
+  {%- assign xm_shade = s.decor_shade | default: '#061c14' -%}
+  #brk-cc-{{ section.id }} .cc__card::after { background: linear-gradient(180deg, color-mix(in srgb, {{ xm_shade }} 0%, transparent) 42%, color-mix(in srgb, {{ xm_shade }} 55%, transparent) 68%, color-mix(in srgb, {{ xm_shade }} 94%, transparent) 100%); }
+  #brk-cc-{{ section.id }} .cc__tag { top: 16px; left: 16px; background: linear-gradient(135deg, #b8892f, #f0d58a 50%, #c9a24a); color: {{ xm_shade }}; font-weight: 800; }
   #brk-cc-{{ section.id }} .cc__chips li { border-color: color-mix(in srgb, var(--cc-cream) 50%, transparent); }
   #brk-cc-{{ section.id }} .cc__note span { border-color: color-mix(in srgb, var(--cc-cream) 50%, transparent); }
-  #brk-cc-{{ section.id }} .cc__arrow { color: #0d2e22; }
+  #brk-cc-{{ section.id }} .cc__arrow { color: {{ xm_shade }}; }
   @media (max-width: 989px) {
     #brk-cc-{{ section.id }} .xm__pine { width: 46vw; height: 46vw; }
     #brk-cc-{{ section.id }} .xm__pine--tl, #brk-cc-{{ section.id }} .xm__pine--tr { top: -22px; }
@@ -648,12 +649,14 @@
     { "type": "url", "id": "fill_link", "label": "Link da imagem" },
     { "type": "color", "id": "fill_bg", "label": "Fundo atrás da imagem", "default": "#111214" },
     { "type": "header", "content": "Decoração" },
-    { "type": "select", "id": "decor", "label": "Tema", "default": "none", "options": [ { "value": "none", "label": "Nenhum" }, { "value": "natal", "label": "Natal (verde e dourado)" }, { "value": "doze", "label": "12.12 (azul)" } ] },
+    { "type": "select", "id": "decor", "label": "Tema", "default": "none", "options": [ { "value": "none", "label": "Nenhum" }, { "value": "natal", "label": "Natal (dourado; cor do fundo nas Cores)" }, { "value": "doze", "label": "12.12 (azul)" } ] },
     { "type": "paragraph", "content": "No tema 12.12: pinheiros = faixa diagonal de luz; luzes = feixes de luz; brilhos = pontos de luz. Cor de realce = azul claro do brilho; Destaque = azul do selo." },
     { "type": "checkbox", "id": "decor_pines", "label": "Galhos de pinheiro nos cantos", "default": true },
     { "type": "checkbox", "id": "decor_lights", "label": "Luzes douradas piscando", "default": true },
     { "type": "checkbox", "id": "decor_snow", "label": "Brilhos caindo", "default": true },
     { "type": "checkbox", "id": "decor_balls", "label": "Bolas de Natal penduradas", "default": true },
+    { "type": "color", "id": "decor_glow", "label": "Brilho do fundo (Natal)", "info": "Cor da luz no topo da seção. Agro: verde #3f8a68.", "default": "#3f8a68" },
+    { "type": "color", "id": "decor_shade", "label": "Sombra dos cards e texto do selo (Natal)", "info": "Cor escura do degradê sobre as fotos. Agro: #061c14.", "default": "#061c14" },
     { "type": "text", "id": "decor_watermark", "label": "Texto gigante ao fundo (12.12)", "info": "Só no tema 12.12. Vazio = não mostra.", "default": "12/12" },
     { "type": "range", "id": "decor_slash_height", "label": "Altura da linha de luz (desktop, 12.12)", "min": 20, "max": 300, "step": 5, "unit": "px", "default": 120 },
     { "type": "range", "id": "decor_slash_height_mobile", "label": "Altura da linha de luz (mobile, 12.12)", "min": 10, "max": 200, "step": 5, "unit": "px", "default": 70 },

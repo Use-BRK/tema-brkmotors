@@ -9,19 +9,19 @@
  */
 {
   "current": {
-    "pct_enable": false,
-    "pct_percent": 12,
+    "pct_enable": true,
+    "pct_percent": 10,
     "pct_collections": [
       "camisas-brk"
     ],
     "pct_exclude": [],
     "pct_exclude_types": "Kit, Bandana Tubeneck",
-    "promo_menu_enable": false,
-    "promo_menu_text": "🔥 12.12",
-    "promo_menu_link": "/pages/12-12",
+    "promo_menu_enable": true,
+    "promo_menu_text": "Especial de Natal",
+    "promo_menu_link": "/pages/especial-de-natal",
     "promo_menu_after": "ExplorerX",
-    "promo_menu_label": "12% OFF",
-    "promo_menu_label_bg": "#0a3fd6",
+    "promo_menu_label": "10% OFF",
+    "promo_menu_label_bg": "#fc5106",
     "promo_menu_label_color": "#ffffff",
     "purchase_code": "fa55c980-2c56-4abf-b5e7-930e006045b3",
     "favicon": "shopify://shop_images/favicon.png",
@@ -98,7 +98,7 @@
     "action_when_click_added_wishlist": "remove",
     "action_after_add_cart": "open_drawer",
     "show_on_minicart_cart_page": false,
-    "free_shipping_minimum": "299",
+    "free_shipping_minimum": "199",
     "show_duration_on_minicart_cart_page": false,
     "cart_duration": 10,
     "enable_cart_note": false,

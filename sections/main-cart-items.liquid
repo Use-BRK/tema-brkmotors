@@ -891,7 +891,7 @@
               {%- if show_estimate_shipping -%}
                 <cart-estimate class="addon no-js-hidden field block {% if enable_discount_code %}border-0 border-bottom lh-1 pb-30 mb-25{% else %}mb-20 mb-lg-40 lh-normal mt-15 pb-15{% endif %}" id="shipping">
                   <div class="addon-content">
-                    <h6 class="mt-25 mb-12">{{ 'general.cart.shipping.estimate_shipping_title' | t }}</h6>
+                    {%- render 'brk-calc-envio', contexto: 'cart' -%}
                     <div data-address="root" class="mb-20">
                       <div class="form-group mb-15 flex flex-column">
                         <label class="mb-5" for="address_country">{{ 'customer.addresses.country' | t }}</label>
@@ -929,7 +929,7 @@
                             name="address[zip]"
                             value="{{ form.zip }}"
                             autocapitalize="characters"
-                            placeholder="{{ 'customer.addresses.zip' | t }}"
+                            placeholder="Digite seu CEP"
                           >
                           <label for="AddressZip">{{ 'customer.addresses.zip' | t }}</label>
                           {% # theme-check-disable UndefinedObject %}
@@ -937,9 +937,7 @@
                       </div>
                     </div>
                     <div class="addon-actions">
-                      <button type="button" class="btn-primary btn-save w-full" data-action="shipping">
-                        {{ 'general.cart.shipping.estimate_shipping_button' | t }}
-                      </button>
+                      <button type="button" class="btn-primary btn-save w-full" data-action="shipping">Calcular</button>
                     </div>
                     <div
                       class="addon-message mt-15 rich__text-m0"

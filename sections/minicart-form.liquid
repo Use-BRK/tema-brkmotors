@@ -256,6 +256,9 @@
             <p class="minicart-coupon-note fs-small dark-grey text-center mt-0 mb-10">{{ settings.coupon_checkout_note | escape }}</p>
           {%- endif -%}
         {%- endunless -%}
+        {%- if settings.show_estimate_shipping_rates and settings.action_after_add_cart == 'open_drawer' -%}
+          {%- render 'brk-calc-envio', contexto: 'minicart' -%}
+        {%- endif -%}
         {% if hidden_price == false %}
           <div class="cart-summary {% if enable_rtl %}text-left{% else %}text-right{% endif %}" data-cart-summary>
             <div data-discounts>

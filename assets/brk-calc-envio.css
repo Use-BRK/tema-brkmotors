@@ -1,0 +1,198 @@
+/*
+ * BRK — calculadoras de frete: Kokfy na página do produto e "Calcule o Frete do pedido" no carrinho e no minicart.
+ * O arquivo é o mesmo nas três lojas; só as variáveis abaixo mudam (cor da marca, fundo e borda do cartão).
+ */
+:root {
+  --brk-calc-cor: #fc5106;
+  --brk-calc-fundo: #f7f7f7;
+  --brk-calc-borda: #ececec;
+  --brk-calc-linha: #e6e6e6;
+  --brk-calc-texto: #2b2b2b;
+  --brk-calc-suave: #7c7c7c;
+  --brk-calc-caminhao: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 4h13v11H1z'/%3E%3Cpath d='M14 8h4l4 4v3h-8z'/%3E%3Ccircle cx='5.5' cy='17.5' r='1.8'/%3E%3Ccircle cx='17.5' cy='17.5' r='1.8'/%3E%3C/svg%3E");
+}
+
+/* Ícone de caminhão num círculo claro, na cor da marca (título das calculadoras) */
+.shopify-app-block:has(#formKokfyShipping) #formKokfyShipping > span,
+#shipping .addon-title { position: relative; padding-left: 4.4rem; min-height: 3.4rem; }
+.shopify-app-block:has(#formKokfyShipping) #formKokfyShipping > span::before,
+#shipping .addon-title::before {
+  content: ""; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+  width: 3.4rem; height: 3.4rem; border-radius: 50%;
+  background: color-mix(in srgb, var(--brk-calc-cor) 10%, #fff);
+}
+.shopify-app-block:has(#formKokfyShipping) #formKokfyShipping > span::after,
+#shipping .addon-title::after {
+  content: ""; position: absolute; left: .8rem; top: 50%; transform: translateY(-50%);
+  width: 1.8rem; height: 1.8rem; background: var(--brk-calc-cor);
+  -webkit-mask: var(--brk-calc-caminhao) center / contain no-repeat; mask: var(--brk-calc-caminhao) center / contain no-repeat;
+}
+
+/* ---------- Página do produto: app Kokfy ---------- */
+.shopify-app-block:has(#formKokfyShipping) {
+  margin-block: 1.6rem; padding: 1.6rem 1.8rem 1.4rem;
+  background: var(--brk-calc-fundo); border: 1px solid var(--brk-calc-borda); border-radius: 14px;
+  font-family: var(--body-font); color: var(--brk-calc-texto);
+}
+/* Agro: o bloco fica dentro do cartão "Compra 100% Segura", que já tem fundo e borda */
+.brk-trust__frete .shopify-app-block:has(#formKokfyShipping) {
+  margin: 0; padding: 0; background: transparent; border: 0; border-radius: 0;
+}
+.shopify-app-block:has(#formKokfyShipping) .calculoFrete { padding: 0 !important; background: transparent !important; }
+.shopify-app-block:has(#formKokfyShipping) #formKokfyShipping > span {
+  display: flex; align-items: center;
+  font-family: var(--heading-font, var(--body-font)); font-size: 1.4rem !important; font-weight: 600;
+  color: var(--brk-calc-texto); margin-bottom: 1rem !important; letter-spacing: -.01em;
+}
+.shopify-app-block:has(#formKokfyShipping) .container-btn {
+  display: flex !important; grid-template-columns: none !important; gap: .8rem !important; margin: 0 !important;
+}
+.shopify-app-block:has(#formKokfyShipping) .container-btn > * { width: auto !important; }
+.shopify-app-block:has(#formKokfyShipping) .input_cep {
+  flex: 1 1 auto !important; min-width: 0; height: 4.4rem !important; padding: 0 1.4rem;
+  border: 1px solid #dcd8ce !important; border-radius: 10px !important; background: #fff;
+  font-family: var(--body-font); font-size: 1.4rem; color: var(--brk-calc-texto); box-shadow: none;
+}
+.shopify-app-block:has(#formKokfyShipping) .input_cep:focus {
+  outline: none; border-color: var(--brk-calc-cor) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brk-calc-cor) 15%, transparent);
+}
+.shopify-app-block:has(#formKokfyShipping) .btnForm {
+  flex: 0 0 auto; height: 4.4rem !important; padding: 0 2.4rem !important; border: 0;
+  border-radius: 10px !important; background: var(--brk-calc-cor) !important; color: #fff !important;
+  font-family: var(--body-font); font-size: 1.3rem; font-weight: 600; letter-spacing: .02em;
+  transition: filter .2s ease;
+}
+.shopify-app-block:has(#formKokfyShipping) .btnForm:hover { filter: brightness(1.12); }
+.shopify-app-block:has(#formKokfyShipping) .localization {
+  align-items: center; gap: .6rem; margin: 1.2rem 0 .4rem; padding: 0 !important;
+  background: transparent !important; font-family: var(--body-font); font-size: 1.2rem; color: #6f6f68;
+}
+.shopify-app-block:has(#formKokfyShipping) .localization svg { width: 1.4rem; height: 1.4rem; }
+.shopify-app-block:has(#formKokfyShipping) #calc-carrier { gap: 0 !important; }
+.shopify-app-block:has(#formKokfyShipping) #calc-carrier ul { list-style: none; margin: .4rem 0 0; padding: 0; }
+.shopify-app-block:has(#formKokfyShipping) #calc-carrier li {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 1rem 0; border-top: 1px solid var(--brk-calc-linha); margin: 0 !important; background: transparent !important;
+}
+.shopify-app-block:has(#formKokfyShipping) #calc-carrier li:first-child { border-top: 0; }
+.shopify-app-block:has(#formKokfyShipping) #calc-carrier li > div { display: flex; flex-direction: column; gap: .2rem; }
+.shopify-app-block:has(#formKokfyShipping) #calc-carrier li > div > span:first-child {
+  font-family: var(--body-font); font-size: 1.35rem !important; font-weight: 500; color: var(--brk-calc-texto) !important;
+}
+.shopify-app-block:has(#formKokfyShipping) #calc-carrier li > div > span + span {
+  font-size: 1.2rem !important; color: var(--brk-calc-suave) !important;
+}
+.shopify-app-block:has(#formKokfyShipping) #calc-carrier li > span:last-child,
+.shopify-app-block:has(#formKokfyShipping) #calc-carrier li > :last-child:not(div) {
+  font-family: var(--body-font); font-size: 1.4rem !important; font-weight: 600;
+  color: var(--brk-calc-cor) !important; white-space: nowrap;
+}
+@media (max-width: 480px) {
+  .shopify-app-block:has(#formKokfyShipping) { padding: 1.4rem 1.2rem 1.2rem; border-radius: 12px; }
+  .shopify-app-block:has(#formKokfyShipping) .btnForm { padding: 0 1.4rem !important; }
+}
+
+/* ---------- Carrinho e minicart: gatilho "Calcule o Frete do pedido" ---------- */
+.brk-calc-envio__gatilho {
+  display: inline-flex; align-items: center; gap: .7rem;
+  margin: 0 0 1rem; padding: .2rem 0; border: 0; background: none; cursor: pointer;
+  font-family: var(--body-font); font-size: 1.4rem; font-weight: 500; line-height: 1.3;
+  color: var(--brk-calc-texto);
+}
+.brk-calc-envio__gatilho span { text-decoration: underline; text-underline-offset: .3rem; text-decoration-thickness: 1px; }
+.brk-calc-envio__gatilho .brk-calc-envio__icone { flex: 0 0 auto; color: var(--brk-calc-cor); }
+.brk-calc-envio__gatilho:hover span { color: var(--brk-calc-cor); }
+.brk-calc-envio__gatilho:focus-visible { outline: 2px solid var(--brk-calc-cor); outline-offset: 3px; border-radius: 4px; }
+
+/* Minicart: o botão de ícone (cubo) dá lugar ao gatilho em texto */
+.cart-addons [data-id="shipping"] { display: none !important; }
+.cart-addons:not(:has(> [data-id]:not([data-id="shipping"]))) { display: none !important; }
+.drawer-bottom .brk-calc-envio__gatilho { display: flex; }
+
+/* Janela do minicart e bloco da página do carrinho */
+#shipping.cart__addon-content,
+cart-estimate#shipping .addon-content { font-family: var(--body-font); color: var(--brk-calc-texto); }
+#shipping.cart__addon-content {
+  background: #fff !important; padding: 2.2rem 2rem 2rem !important;
+  border-top: 0 !important; border-radius: 18px 18px 0 0;
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, .12) !important;
+}
+/* O tema só empurra a janela para baixo; fechada, ela fica invisível */
+#shipping.cart__addon-content:not(.is-open) { visibility: hidden; opacity: 0; }
+#shipping.cart__addon-content { transition: transform .35s ease, opacity .25s ease, visibility 0s linear .35s; }
+#shipping.cart__addon-content.is-open { visibility: visible; opacity: 1; transition: transform .35s ease, opacity .25s ease; }
+#shipping .addon-title { display: flex; align-items: center; margin-bottom: 1.6rem !important; }
+#shipping .addon-title svg { display: none; }
+#shipping .addon-title span { font-size: 1.6rem; font-weight: 600; letter-spacing: -.01em; }
+#shipping .addon-content { margin-bottom: 1.4rem !important; }
+
+/* País (só Brasil) e estado (sai do CEP) ficam ocultos */
+#shipping .form-group:has(#address_country),
+#shipping #address_province_container { display: none !important; }
+#shipping .form-group:has(#AddressZip) > label { display: none; }
+#shipping .form-floating > label { display: none !important; }
+#shipping #AddressZip {
+  height: 4.6rem; padding: 0 1.4rem !important; border: 1px solid #dcd8ce !important; border-radius: 10px !important;
+  background: #fff !important; font-family: var(--body-font); font-size: 1.5rem; color: var(--brk-calc-texto);
+  box-shadow: none !important; letter-spacing: .04em;
+}
+#shipping #AddressZip::placeholder { color: #a9a8a0; opacity: 1; }
+#shipping #AddressZip:focus {
+  outline: none; border-color: var(--brk-calc-cor) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brk-calc-cor) 15%, transparent) !important;
+}
+#shipping .addon-actions { display: flex; gap: .8rem; }
+#shipping .addon-actions .btn-save,
+#shipping .addon-actions .btn-cancel {
+  height: 4.6rem; margin: 0 !important; border-radius: 10px !important;
+  font-family: var(--body-font); font-size: 1.4rem; font-weight: 600; letter-spacing: .01em;
+}
+#shipping .addon-actions .btn-save {
+  flex: 1 1 auto; background: var(--brk-calc-cor) !important; border-color: var(--brk-calc-cor) !important; color: #fff !important;
+}
+#shipping .addon-actions .btn-cancel {
+  flex: 0 0 auto; width: auto !important; padding: 0 1.8rem;
+  background: #fff !important; color: var(--brk-calc-texto) !important; border: 1px solid #dcd8ce !important;
+}
+#shipping .addon-actions .btn-save.is-carregando { opacity: .7; cursor: progress; }
+
+/* Página do carrinho: o bloco fica fechado até clicar no gatilho */
+cart-estimate#shipping { display: block; border: 0; }
+cart-estimate#shipping .addon-content > h6 { display: none; }
+cart-estimate#shipping:not(.brk-calc--aberto) .addon-content > :not(.brk-calc-envio__gatilho) { display: none !important; }
+cart-estimate#shipping.brk-calc--aberto .addon-content {
+  padding: 1.6rem 1.8rem; margin-top: .4rem; background: var(--brk-calc-fundo);
+  border: 1px solid var(--brk-calc-borda); border-radius: 14px;
+}
+cart-estimate#shipping.brk-calc--aberto .brk-calc-envio__gatilho { margin-bottom: 1.2rem; }
+cart-estimate#shipping .addon-actions { display: block; }
+cart-estimate#shipping .addon-actions .btn-save {
+  width: 100%; height: 4.6rem; border-radius: 10px !important; font-weight: 600;
+  background: var(--brk-calc-cor) !important; border-color: var(--brk-calc-cor) !important; color: #fff !important;
+}
+cart-estimate#shipping #AddressZip {
+  height: 4.6rem; border: 1px solid #dcd8ce !important; border-radius: 10px !important; box-shadow: none !important;
+}
+cart-estimate#shipping #AddressZip:focus { border-color: var(--brk-calc-cor) !important; }
+cart-estimate#shipping [data-address="root"] { margin-bottom: 1.2rem !important; }
+cart-estimate#shipping .form-group:has(#address_country),
+cart-estimate#shipping #address_province_container { display: none !important; }
+cart-estimate#shipping .form-group:has(#AddressZip) > label,
+cart-estimate#shipping .form-floating > label { display: none !important; }
+
+/* Resultado (mesmo visual no minicart e no carrinho) */
+.brk-calc__saida { margin-top: 1.4rem !important; }
+.brk-calc__saida p { margin: 0; }
+.brk-calc__destino { font-size: 1.25rem; color: var(--brk-calc-suave); margin-bottom: .6rem !important; }
+.brk-calc__lista { list-style: none; margin: 0; padding: 0; }
+.brk-calc__opcao {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 1rem 0; border-top: 1px solid var(--brk-calc-linha);
+}
+.brk-calc__opcao:first-child { border-top: 0; }
+.brk-calc__nome { display: flex; flex-direction: column; gap: .2rem; font-size: 1.4rem; font-weight: 500; color: var(--brk-calc-texto); }
+.brk-calc__nome small { font-size: 1.2rem; font-weight: 400; color: var(--brk-calc-suave); }
+.brk-calc__preco { font-size: 1.4rem; font-weight: 600; color: var(--brk-calc-cor); white-space: nowrap; }
+.brk-calc__aviso { font-size: 1.3rem; color: var(--brk-calc-texto); }
+.brk-calc__saida.is-erro .brk-calc__aviso { color: #b42318; }

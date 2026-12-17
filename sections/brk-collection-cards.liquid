@@ -254,6 +254,10 @@
     background-size: 220% 100%; animation: xm-shine 6s linear infinite;
   }
   @keyframes xm-shine { from { background-position: 100% 0; } to { background-position: -120% 0; } }
+  {%- if s.decor_title_tone == 'light' -%}
+  {%- comment -%} Destaque claro (fundo laranja da Motors): dourado-claro/branco com sombra, para não sumir no fundo {%- endcomment -%}
+  #brk-cc-{{ section.id }} .cc__title em { background-image: linear-gradient(100deg, #ffd27a 0%, #fff6dc 22%, #ffe09a 40%, #ffffff 50%, #ffe09a 60%, #fff6dc 78%, #ffd27a 100%); filter: drop-shadow(0 4px 14px color-mix(in srgb, {{ s.decor_shade | default: '#061c14' }} 55%, transparent)); }
+  {%- endif -%}
   #brk-cc-{{ section.id }} .cc__sub { opacity: .85; }
   /* Título: destaque dourado em linha própria; padding embaixo para o gradiente não cortar descendentes (g, p) */
   /* Textos em 1 linha sempre que couber; se quebrar, balanceado (sem palavra sozinha na última linha) */
@@ -261,13 +265,13 @@
   #brk-cc-{{ section.id }} .cc__sub { max-width: none; white-space: nowrap; }
   /* Título em 2 linhas equilibradas: "Seu Natal com" / "mais vantagens" (dourado), mesmo corpo e respiro uniforme */
   #brk-cc-{{ section.id }} .cc__title { line-height: 1.04; }
-  #brk-cc-{{ section.id }} .cc__title em { display: block; font-size: 1.08em; padding: .02em .04em .16em; margin: .02em 0 -.16em; line-height: 1; white-space: nowrap; }
+  #brk-cc-{{ section.id }} .cc__title em { display: block; font-size: 1.5em; padding: .02em .04em .16em; margin: .02em 0 -.16em; line-height: 1; white-space: nowrap; }
   #brk-cc-{{ section.id }} .cc__eyebrow { margin-bottom: 18px; }
   #brk-cc-{{ section.id }} .cc__sub { margin-top: 18px; }
   #brk-cc-{{ section.id }} .cc__chips { margin-top: 18px; }
   @media (max-width: 989px) {
     #brk-cc-{{ section.id }} .cc__title { font-size: clamp(28px, 9.6vw, 44px); line-height: 1.04; letter-spacing: -0.03em; }
-    #brk-cc-{{ section.id }} .cc__title em { font-size: 1.04em; margin-top: .02em; }
+    #brk-cc-{{ section.id }} .cc__title em { font-size: 1.42em; margin-top: .02em; }
     #brk-cc-{{ section.id }} .cc__eyebrow { margin-bottom: 14px; }
     #brk-cc-{{ section.id }} .cc__sub { margin-top: 14px; }
     #brk-cc-{{ section.id }} .cc__chips { margin-top: 14px; }
@@ -657,6 +661,7 @@
     { "type": "checkbox", "id": "decor_balls", "label": "Bolas de Natal penduradas", "default": true },
     { "type": "color", "id": "decor_glow", "label": "Brilho do fundo (Natal)", "info": "Cor da luz no topo da seção. Agro: verde #3f8a68.", "default": "#3f8a68" },
     { "type": "color", "id": "decor_shade", "label": "Sombra dos cards e texto do selo (Natal)", "info": "Cor escura do degradê sobre as fotos. Agro: #061c14.", "default": "#061c14" },
+    { "type": "select", "id": "decor_title_tone", "label": "Cor do destaque do título (Natal)", "default": "gold", "options": [ { "value": "gold", "label": "Dourado" }, { "value": "light", "label": "Claro (para fundo laranja)" } ] },
     { "type": "text", "id": "decor_watermark", "label": "Texto gigante ao fundo (12.12)", "info": "Só no tema 12.12. Vazio = não mostra.", "default": "12/12" },
     { "type": "range", "id": "decor_slash_height", "label": "Altura da linha de luz (desktop, 12.12)", "min": 20, "max": 300, "step": 5, "unit": "px", "default": 120 },
     { "type": "range", "id": "decor_slash_height_mobile", "label": "Altura da linha de luz (mobile, 12.12)", "min": 10, "max": 200, "step": 5, "unit": "px", "default": 70 },

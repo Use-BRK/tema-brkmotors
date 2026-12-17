@@ -90,11 +90,11 @@
         "radius": 6,
         "gap": 10,
         "fill_link": "",
-        "fill_bg": "#7a2604",
-        "bg_color": "#7a2604",
+        "fill_bg": "#c9400a",
+        "bg_color": "#c9400a",
         "text_color": "#f7f1e1",
-        "accent_color": "#4a1702",
-        "cream_color": "#e7c873",
+        "accent_color": "#5c1a02",
+        "cream_color": "#ffe2a6",
         "decor": "natal",
         "decor_pines": true,
         "decor_lights": true,
@@ -111,8 +111,9 @@
         "height_mobile": 52,
         "padding_top": 96,
         "padding_bottom": 88,
-        "decor_glow": "#fc5106",
-        "decor_shade": "#1f0a01"
+        "decor_glow": "#f2600f",
+        "decor_shade": "#3a1001",
+        "decor_title_tone": "light"
       }
     }
   },

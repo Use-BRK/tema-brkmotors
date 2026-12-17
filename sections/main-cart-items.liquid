@@ -893,6 +893,7 @@
                 <cart-estimate class="addon no-js-hidden field block {% if enable_discount_code %}border-0 border-bottom lh-1 pb-30 mb-25{% else %}mb-20 mb-lg-40 lh-normal mt-15 pb-15{% endif %}" id="shipping">
                   <div class="addon-content">
                     {%- render 'brk-calc-envio', contexto: 'cart' -%}
+                    {%- render 'brk-calc-fechar' -%}
                     <div data-address="root" class="mb-20">
                       <div class="form-group mb-15 flex flex-column">
                         <label class="mb-5" for="address_country">{{ 'customer.addresses.country' | t }}</label>
@@ -939,6 +940,7 @@
                     </div>
                     <div class="addon-actions">
                       <button type="button" class="btn-primary btn-save w-full" data-action="shipping">Calcular</button>
+                      <button type="button" class="btn-cancel btn-outline">{{ 'general.cart.cancel' | t }}</button>
                     </div>
                     <div
                       class="addon-message mt-15 rich__text-m0"

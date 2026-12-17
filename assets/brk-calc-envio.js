@@ -217,6 +217,16 @@
     preencher(pop);
   }
 
+  // Página do carrinho: fecha o bloco aberto pelo gatilho.
+  function fecharCarrinho(el) {
+    var est = el.closest('cart-estimate');
+    if (!est) return;
+    est.classList.remove('brk-calc--aberto');
+    estado.cart = null;
+    var g = est.querySelector('[data-brk-calc-envio]');
+    if (g) g.setAttribute('aria-expanded', 'false');
+  }
+
   function preencher(box) {
     var input = box.querySelector('input[name="address[zip]"]');
     if (!input) return;
@@ -240,7 +250,22 @@
       calcular(container(b));
       return;
     }
+    var f = ev.target.closest('[data-brk-calc-fechar]');
+    if (f) {
+      ev.preventDefault();
+      var popF = f.closest('.cart__addon-content');
+      // No minicart, o "X" aciona o "Cancelar" do próprio tema, que fecha a janela e desmarca o botão de origem.
+      var cancelar = popF && popF.querySelector('.addon-actions .btn-cancel');
+      if (cancelar) { cancelar.click(); return; }
+      fecharCarrinho(f);
+      return;
+    }
     var c = ev.target.closest('#shipping .btn-cancel');
+    if (c && c.closest('cart-estimate')) {
+      ev.preventDefault();
+      fecharCarrinho(c);
+      return;
+    }
     if (c) {
       estado.minicart = null;
       document.querySelectorAll('[data-brk-calc-envio]').forEach(function (x) { x.setAttribute('aria-expanded', 'false'); });

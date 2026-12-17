@@ -123,7 +123,7 @@ cart-estimate#shipping .addon-content { font-family: var(--body-font); color: va
 #shipping.cart__addon-content { transition: transform .35s ease, opacity .25s ease, visibility 0s linear .35s; }
 #shipping.cart__addon-content.is-open { visibility: visible; opacity: 1; transition: transform .35s ease, opacity .25s ease; }
 #shipping .addon-title { display: flex; align-items: center; margin-bottom: 1.6rem !important; }
-#shipping .addon-title svg { display: none; }
+#shipping .addon-title > svg { display: none; }
 #shipping .addon-title span { font-size: 1.6rem; font-weight: 600; letter-spacing: -.01em; }
 #shipping .addon-content { margin-bottom: 1.4rem !important; }
 
@@ -166,11 +166,19 @@ cart-estimate#shipping.brk-calc--aberto .addon-content {
   border: 1px solid var(--brk-calc-borda); border-radius: 14px;
 }
 cart-estimate#shipping.brk-calc--aberto .brk-calc-envio__gatilho { margin-bottom: 1.2rem; }
-cart-estimate#shipping .addon-actions { display: block; }
-cart-estimate#shipping .addon-actions .btn-save {
-  width: 100%; height: 4.6rem; border-radius: 10px !important; font-weight: 600;
-  background: var(--brk-calc-cor) !important; border-color: var(--brk-calc-cor) !important; color: #fff !important;
+cart-estimate#shipping .addon-actions .btn-save { width: auto !important; }
+
+/* Botão "X" de fechar (minicart e página do carrinho) */
+.brk-calc__fechar {
+  display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
+  width: 3.2rem; height: 3.2rem; margin: -.4rem -.6rem -.4rem auto; padding: 0;
+  border: 0; border-radius: 50%; background: transparent; color: var(--brk-calc-texto); cursor: pointer;
 }
+.brk-calc__fechar:hover { background: var(--brk-calc-fundo); color: var(--brk-calc-cor); }
+.brk-calc__fechar:focus-visible { outline: 2px solid var(--brk-calc-cor); outline-offset: 2px; }
+cart-estimate#shipping.brk-calc--aberto .addon-content { position: relative; }
+cart-estimate#shipping .brk-calc__fechar { position: absolute; top: 1rem; right: 1.2rem; margin: 0; }
+cart-estimate#shipping .brk-calc__fechar:hover { background: #fff; }
 cart-estimate#shipping #AddressZip {
   height: 4.6rem; border: 1px solid #dcd8ce !important; border-radius: 10px !important; box-shadow: none !important;
 }

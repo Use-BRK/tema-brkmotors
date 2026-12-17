@@ -1,0 +1,53 @@
+{%- comment -%}
+  BRK — marcação do teste A/B do cálculo de frete (Shopify Rollouts, dezembro de 2026).
+  Grava no carrinho o atributo privado "_ab_frete" ("com" quando a calculadora do carrinho/minicart está ligada,
+  "sem" quando não está). Atributo com "_" não aparece no checkout e chega ao pedido e ao checkout abandonado,
+  para cruzar abandono e compra por grupo depois do teste.
+{%- endcomment -%}
+{%- liquid
+  if settings.show_estimate_shipping_rates
+    assign brk_ab_grupo = 'com'
+  else
+    assign brk_ab_grupo = 'sem'
+  endif
+-%}
+<script>
+  // Frete grátis a partir de (configuração do tema), usado pelas calculadoras de frete (assets/brk-calc-envio.js).
+  window.BRK_FRETE_GRATIS_ACIMA = {{ settings.free_shipping_minimum | default: 0 | plus: 0 }};
+</script>
+<script>
+  (function () {
+    var grupo = '{{ brk_ab_grupo }}';
+    var chave = '_ab_frete';
+    var raiz = (window.Shopify && Shopify.routes && Shopify.routes.root) || '/';
+    var espera = null;
+    function conferir() {
+      fetch(raiz + 'cart.js', { headers: { Accept: 'application/json' } })
+        .then(function (r) { return r.json(); })
+        .then(function (c) {
+          if (!c.item_count || (c.attributes || {})[chave] === grupo) return;
+          var a = {}; a[chave] = grupo;
+          return fetch(raiz + 'cart/update.js', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ attributes: a })
+          });
+        })
+        .catch(function () {});
+    }
+    {%- if cart.item_count > 0 and cart.attributes._ab_frete != brk_ab_grupo %}
+    conferir();
+    {%- endif %}
+    // Carrinho criado ou alterado sem recarregar a página (minicart): confere de novo.
+    if ('PerformanceObserver' in window) {
+      try {
+        new PerformanceObserver(function (lista) {
+          var mudou = lista.getEntries().some(function (e) { return /\/cart\/(add|change)(\.js)?(\?|$)/.test(e.name); });
+          if (!mudou) return;
+          clearTimeout(espera);
+          espera = setTimeout(conferir, 800);
+        }).observe({ type: 'resource', buffered: false });
+      } catch (e) {}
+    }
+  })();
+</script>

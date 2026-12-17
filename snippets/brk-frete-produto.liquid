@@ -1,0 +1,14 @@
+{%- comment -%}
+  BRK — dados da página do produto para a calculadora de frete (app Kokfy), lidos por assets/brk-calc-envio.js:
+  - fabricacao: o produto tem a tag "prazo_producao" (o prazo mostrado soma os dias de fabricação);
+  - variantes: preço de cada variante em centavos (frete grátis da campanha pelo valor do produto).
+  Parâmetro: product.
+{%- endcomment -%}
+<script type="application/json" id="brk-frete-produto">
+  {
+    "fabricacao": {% if product.tags contains 'prazo_producao' %}true{% else %}false{% endif %},
+    "variantes": { {%- for v in product.variants -%}"{{ v.id }}": {{ v.price }}{% unless forloop.last %},{% endunless %}{%- endfor -%} }
+  }
+</script>
+{{ 'brk-calc-envio.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'brk-calc-envio.js' | asset_url }}" defer></script>

@@ -257,6 +257,10 @@
   {%- if s.decor_title_tone == 'light' -%}
   {%- comment -%} Destaque claro (fundo laranja da Motors): dourado-claro/branco com sombra, para não sumir no fundo {%- endcomment -%}
   #brk-cc-{{ section.id }} .cc__title em { background-image: linear-gradient(100deg, #ffd27a 0%, #fff6dc 22%, #ffe09a 40%, #ffffff 50%, #ffe09a 60%, #fff6dc 78%, #ffd27a 100%); filter: drop-shadow(0 4px 14px color-mix(in srgb, {{ s.decor_shade | default: '#061c14' }} 55%, transparent)); }
+  {%- elsif s.decor_title_tone == 'white' -%}
+  {%- comment -%} Destaque branco (fundo dourado da Motors): letras brancas sólidas com sombra suave {%- endcomment -%}
+  #brk-cc-{{ section.id }} .cc__title em { background-image: none; color: #fff; -webkit-text-fill-color: #fff; animation: none; filter: drop-shadow(0 4px 14px color-mix(in srgb, {{ s.decor_shade | default: '#061c14' }} 45%, transparent)); }
+  #brk-cc-{{ section.id }} .cc__title, #brk-cc-{{ section.id }} .cc__sub, #brk-cc-{{ section.id }} .cc__eyebrow { text-shadow: 0 2px 12px color-mix(in srgb, {{ s.decor_shade | default: '#061c14' }} 35%, transparent); }
   {%- endif -%}
   #brk-cc-{{ section.id }} .cc__sub { opacity: .85; }
   /* Título: destaque dourado em linha própria; padding embaixo para o gradiente não cortar descendentes (g, p) */
@@ -661,7 +665,7 @@
     { "type": "checkbox", "id": "decor_balls", "label": "Bolas de Natal penduradas", "default": true },
     { "type": "color", "id": "decor_glow", "label": "Brilho do fundo (Natal)", "info": "Cor da luz no topo da seção. Agro: verde #3f8a68.", "default": "#3f8a68" },
     { "type": "color", "id": "decor_shade", "label": "Sombra dos cards e texto do selo (Natal)", "info": "Cor escura do degradê sobre as fotos. Agro: #061c14.", "default": "#061c14" },
-    { "type": "select", "id": "decor_title_tone", "label": "Cor do destaque do título (Natal)", "default": "gold", "options": [ { "value": "gold", "label": "Dourado" }, { "value": "light", "label": "Claro (para fundo laranja)" } ] },
+    { "type": "select", "id": "decor_title_tone", "label": "Cor do destaque do título (Natal)", "default": "gold", "options": [ { "value": "gold", "label": "Dourado" }, { "value": "light", "label": "Claro (para fundo laranja)" }, { "value": "white", "label": "Branco (para fundo dourado)" } ] },
     { "type": "text", "id": "decor_watermark", "label": "Texto gigante ao fundo (12.12)", "info": "Só no tema 12.12. Vazio = não mostra.", "default": "12/12" },
     { "type": "range", "id": "decor_slash_height", "label": "Altura da linha de luz (desktop, 12.12)", "min": 20, "max": 300, "step": 5, "unit": "px", "default": 120 },
     { "type": "range", "id": "decor_slash_height_mobile", "label": "Altura da linha de luz (mobile, 12.12)", "min": 10, "max": 200, "step": 5, "unit": "px", "default": 70 },

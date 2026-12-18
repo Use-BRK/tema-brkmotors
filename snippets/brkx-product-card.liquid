@@ -1,22 +1,66 @@
-{% comment %} Pass product, gender, gender_label, section. Gender classification is performed by the catalog section. {% endcomment %}
-{%- assign product_image = product.featured_image -%}
+{% comment %}
+  Card da vitrine Explorer X. Recebe product, gender, gender_label, section (a classificação de gênero é feita na seção).
+  Preço: aplica a Promo % OFF do tema (snippet brk-pct-off, o mesmo do card padrão), então mostra o preço que o cliente paga no carrinho.
+  "De": compare_at_price do produto; se não houver e a promo estiver ativa, usa o preço cheio.
+{% endcomment %}
+{%- liquid
+  assign product_image = product.featured_media.preview_image | default: product.featured_image
+  assign hover_image = blank
+  if section.settings.hover_second_image and product.media.size > 1
+    assign hover_image = product.media[1].preview_image
+  endif
+
+  assign card_price = product.price_min
+  assign card_compare = product.compare_at_price_min
+
+  capture card_pct
+    render 'brk-pct-off', product: product
+  endcapture
+  assign card_pct = card_pct | strip
+  if card_pct != blank
+    if card_compare == blank or card_compare <= card_price
+      assign card_compare = card_price
+    endif
+    assign card_disc = card_price | times: card_pct | divided_by: 100
+    assign card_price = card_price | minus: card_disc
+  endif
+
+  assign show_compare = false
+  if section.settings.show_compare and card_compare > card_price
+    assign show_compare = true
+  endif
+
+  assign n_inst = section.settings.installments | default: 1
+  assign inst_value = card_price | divided_by: n_inst
+-%}
 <article class="brkx-product" data-brkx-gender="{{ gender | escape }}">
-  <a class="brkx-product-photo" href="{{ product.url | escape }}" aria-label="{{ product.title | escape }}">
+  <a class="brkx-product-photo{% if hover_image != blank %} has-hover{% endif %}" href="{{ product.url | escape }}" aria-label="{{ product.title | escape }}">
     {%- if product_image != blank -%}
       {%- assign product_alt = product_image.alt | default: product.title -%}
-      {{ product_image | image_url: width: 800 | image_tag: widths: '180,240,360,480,640,800', sizes: '(max-width: 650px) 46vw, (max-width: 1000px) 31vw, (max-width: 1300px) 24vw, 300px', loading: 'lazy', decoding: 'async', alt: product_alt }}
+      {{ product_image | image_url: width: 800 | image_tag: widths: '240,360,480,640,800', sizes: '(max-width: 650px) 48vw, (max-width: 1000px) 31vw, 300px', loading: 'lazy', decoding: 'async', alt: product_alt, class: 'brkx-product-img' }}
+      {%- if hover_image != blank -%}
+        {{ hover_image | image_url: width: 800 | image_tag: widths: '240,360,480,640,800', sizes: '(max-width: 650px) 48vw, (max-width: 1000px) 31vw, 300px', loading: 'lazy', decoding: 'async', alt: '', class: 'brkx-product-img brkx-product-img--hover' }}
+      {%- endif -%}
     {%- else -%}
       {{ 'product-1' | placeholder_svg_tag: 'brkx-placeholder' }}
     {%- endif -%}
-    {%- if gender_label != blank -%}<span class="brkx-product-tag">{{ gender_label | escape }}</span>{%- endif -%}
+    {%- if section.settings.show_gender_tag and gender_label != blank -%}<span class="brkx-product-tag">{{ gender_label | escape }}</span>{%- endif -%}
+    {%- if card_pct != blank and section.settings.show_pct_badge -%}<span class="brkx-product-off">-{{ card_pct }}%</span>{%- endif -%}
     {%- unless product.available -%}<span class="brkx-soldout">{{ section.settings.soldout_label | escape }}</span>{%- endunless -%}
   </a>
   <div class="brkx-product-info">
     <h3><a href="{{ product.url | escape }}">{{ product.title | escape }}{%- render 'brk-ebook-titulo' -%}</a></h3>
-    <p class="brkx-price">
-      {%- if product.price_varies -%}<span>{{ section.settings.from_label | escape }} </span>{%- endif -%}
-      <strong>{{ product.price_min | money }}</strong>
-    </p>
-    <a class="brkx-button brkx-outline" href="{{ product.url | escape }}" aria-label="{{ section.settings.product_cta | escape }}: {{ product.title | escape }}">{{ section.settings.product_cta | escape }} {% render 'brkx-icon', name: 'arrow' %}</a>
+    <div class="brkx-price">
+      {%- if show_compare -%}<s class="brkx-price-compare"><span class="brkx-sr">De </span>{{ card_compare | money }}</s>{%- endif -%}
+      <strong class="brkx-price-now">
+        {%- if product.price_varies -%}<span class="brkx-price-from">{{ section.settings.from_label | escape }} </span>{%- endif -%}
+        {%- if show_compare -%}<span class="brkx-sr">Por </span>{%- endif -%}
+        {{ card_price | money }}
+      </strong>
+      {%- if n_inst > 1 -%}<small class="brkx-price-inst">ou {{ n_inst }}x de {{ inst_value | money }}</small>{%- endif -%}
+    </div>
+    {%- if section.settings.show_product_cta -%}
+      <a class="brkx-button brkx-outline" href="{{ product.url | escape }}" aria-label="{{ section.settings.product_cta | escape }}: {{ product.title | escape }}">{{ section.settings.product_cta | escape }} {% render 'brkx-icon', name: 'arrow' %}</a>
+    {%- endif -%}
   </div>
 </article>

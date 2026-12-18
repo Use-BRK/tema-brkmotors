@@ -11,9 +11,9 @@
   <div class="brkx-wrap">
     <div class="brkx-section-head">
       <div>
-        <p class="brkx-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- if section.settings.eyebrow != blank -%}<p class="brkx-eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
         <h2 id="brkx-catalog-title-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
-        <p class="brkx-muted">{{ section.settings.description | escape }}</p>
+        {%- if section.settings.description != blank -%}<p class="brkx-muted">{{ section.settings.description | escape }}</p>{%- endif -%}
       </div>
     </div>
     {%- if launch_collection == blank or launch_collection.products_count == 0 -%}
@@ -178,6 +178,13 @@
     {"type":"text","id":"unisex_label","label":"Rótulo Unissex","default":"Unissex"},
     {"type":"text","id":"count_singular","label":"Contagem singular","default":"modelo"},
     {"type":"text","id":"count_plural","label":"Contagem plural","default":"modelos"},
+    {"type":"header","content":"Card do produto"},
+    {"type":"checkbox","id":"show_compare","label":"Mostrar preço \"De\" riscado","default":true,"info":"Usa o preço comparativo do produto. Com a Promo % OFF do tema ativa, o card já mostra o preço com desconto e o cheio riscado."},
+    {"type":"range","id":"installments","label":"Parcelas exibidas (ou Nx de)","min":1,"max":6,"step":1,"default":3,"info":"1 = não mostra parcelamento."},
+    {"type":"checkbox","id":"show_pct_badge","label":"Selo de % OFF na foto (quando a promo estiver ativa)","default":true},
+    {"type":"checkbox","id":"hover_second_image","label":"Trocar para a 2ª foto ao passar o mouse","default":true},
+    {"type":"checkbox","id":"show_gender_tag","label":"Selo Masculino/Feminino na foto","default":false},
+    {"type":"checkbox","id":"show_product_cta","label":"Botão \"Ver produto\" no card","default":false},
     {"type":"text","id":"product_cta","label":"Botão do produto","default":"Ver produto"},
     {"type":"text","id":"from_label","label":"Preço variável","default":"A partir de"},
     {"type":"text","id":"soldout_label","label":"Produto indisponível","default":"Esgotado"},

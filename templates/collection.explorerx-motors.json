@@ -2,14 +2,21 @@
   "sections": {
     "hero": {
       "type": "brkx-hero",
-      "settings": {},
+      "settings": {
+        "show_strip": false,
+        "eyebrow": "",
+        "heading": "Uma nova rota",
+        "highlight": "começa agora.",
+        "description": "Camisa com capuz e máscara integrados, proteção UV50+ e toque gelado. Modelagem masculina e feminina.",
+        "cta": "Ver as estampas"
+      },
       "blocks": {
         "uv": {
           "type": "benefit",
           "settings": {
             "icon": "sun",
             "title": "Proteção UV50+",
-            "subtitle": "Para dias de sol"
+            "subtitle": ""
           }
         },
         "mask": {
@@ -17,7 +24,7 @@
           "settings": {
             "icon": "mask",
             "title": "Capuz + máscara",
-            "subtitle": "Design integrado"
+            "subtitle": ""
           }
         },
         "cool": {
@@ -25,15 +32,15 @@
           "settings": {
             "icon": "snow",
             "title": "Toque gelado",
-            "subtitle": "Conforto térmico"
+            "subtitle": ""
           }
         },
         "wind": {
           "type": "benefit",
           "settings": {
             "icon": "wind",
-            "title": "Respirabilidade",
-            "subtitle": "Conforto no seu ritmo"
+            "title": "Tecido respirável",
+            "subtitle": ""
           }
         }
       },
@@ -47,11 +54,17 @@
     "catalog": {
       "type": "brkx-catalog",
       "settings": {
-        "product_limit": 24
+        "product_limit": 24,
+        "eyebrow": "",
+        "heading": "Escolha sua estampa",
+        "description": "",
+        "mobile_caption": "Capuz, máscara e UV50+",
+        "mobile_cta": "Ver estampas"
       }
     },
     "technology": {
       "type": "brkx-technology",
+      "disabled": true,
       "settings": {},
       "blocks": {
         "uv": {

@@ -9,20 +9,7 @@
  */
 {
   "current": {
-    "pct_enable": true,
-    "pct_percent": 10,
-    "pct_collections": [
-      "camisas-brk"
-    ],
-    "pct_exclude": [],
-    "pct_exclude_types": "Kit, Bandana Tubeneck",
-    "promo_menu_enable": true,
-    "promo_menu_text": "Especial de Natal",
-    "promo_menu_link": "/pages/especial-de-natal",
-    "promo_menu_after": "ExplorerX",
-    "promo_menu_label": "10% OFF",
-    "promo_menu_label_bg": "#fc5106",
-    "promo_menu_label_color": "#ffffff",
+    "brk_ebook_titulo": true,
     "purchase_code": "fa55c980-2c56-4abf-b5e7-930e006045b3",
     "favicon": "shopify://shop_images/favicon.png",
     "logo": "shopify://shop_images/Logo_BRKMOTORS.png",
@@ -151,6 +138,38 @@
     "show_check_box_in_quick_view": false,
     "text_terms_conditions": "<p>Eu concordo com os<a> Termos & Condições.</a></p>",
     "page_terms_conditions": "term-and-conditions",
+    "promo2_enable": true,
+    "promo2_percent": 40,
+    "promo2_exclude": [],
+    "promo2_exclude_types": "Kit, Bandana Tubeneck",
+    "promo2_cat1_singular": "camisa",
+    "promo2_cat1_collections": [
+      "masculino",
+      "feminino",
+      "segunda-pele-masculino",
+      "segunda-pele-femininas"
+    ],
+    "promo2_cat1_link": "",
+    "promo2_badge_enable": false,
+    "promo2_pdp_style": "dark",
+    "promo2_pdp_tag": "BLACK NOVEMBER",
+    "promo2_pdp_title": "Escolha 2 produtos e ganhe <strong>[percent] OFF no 2º</strong>!",
+    "promo2_pdp_line": "Você economiza <strong>[economia]</strong>",
+    "promo2_pdp_note": "Válido para camisas e segundas peles.",
+    "pct_enable": true,
+    "pct_percent": 10,
+    "pct_collections": [
+      "camisas-brk"
+    ],
+    "pct_exclude": [],
+    "pct_exclude_types": "Kit, Bandana Tubeneck",
+    "promo_menu_enable": true,
+    "promo_menu_text": "Especial de Natal",
+    "promo_menu_link": "/pages/especial-de-natal",
+    "promo_menu_after": "ExplorerX",
+    "promo_menu_label": "10% OFF",
+    "promo_menu_label_bg": "#fc5106",
+    "promo_menu_label_color": "#ffffff",
     "hidden_add_cart": false,
     "sections": {
       "custom-colors": {
@@ -330,21 +349,6 @@
     },
     "content_for_index": [],
     "blocks": {
-      "17730292167556765394": {
-        "type": "shopify://apps/pagbrasil-app-companion/blocks/app_embedded_extra_info/356201f0-7b27-4511-ac69-c1627db6da45",
-        "disabled": false,
-        "settings": {}
-      },
-      "15184704725445319147": {
-        "type": "shopify://apps/pagbrasil-app-companion/blocks/app_embedded_pagshield/356201f0-7b27-4511-ac69-c1627db6da45",
-        "disabled": false,
-        "settings": {}
-      },
-      "4893908813801555860": {
-        "type": "shopify://apps/pagbrasil-app-companion/blocks/app_embedded_pagstream/356201f0-7b27-4511-ac69-c1627db6da45",
-        "disabled": false,
-        "settings": {}
-      },
       "2567389343055140935": {
         "type": "shopify://apps/microsoft-clarity/blocks/clarity_js/31c3d126-8116-4b4a-8ba1-baeda7c4aeea",
         "disabled": false,
@@ -622,25 +626,7 @@
           "button_link_hover_color": "#fc5106"
         }
       }
-    },
-    "promo2_enable": true,
-    "promo2_percent": 40,
-    "promo2_exclude": [],
-    "promo2_exclude_types": "Kit, Bandana Tubeneck",
-    "promo2_cat1_singular": "camisa",
-    "promo2_cat1_collections": [
-      "masculino",
-      "feminino",
-      "segunda-pele-masculino",
-      "segunda-pele-femininas"
-    ],
-    "promo2_cat1_link": "",
-    "promo2_badge_enable": false,
-    "promo2_pdp_line": "Você economiza <strong>[economia]</strong>",
-    "promo2_pdp_note": "Válido para camisas e segundas peles.",
-    "promo2_pdp_style": "dark",
-    "promo2_pdp_tag": "BLACK NOVEMBER",
-    "promo2_pdp_title": "Escolha 2 produtos e ganhe <strong>[percent] OFF no 2º</strong>!"
+    }
   },
   "presets": {
     "Default": {}

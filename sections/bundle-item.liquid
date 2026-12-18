@@ -41,7 +41,7 @@
 </div>
 <div class="bundle-content">
   <a class="no-underline product-title__truncate  heading-style heading-color" href="{{- product.url -}}" aria-label="{{ product.title | escape }}">
-    {{- product.title | escape -}}
+    {{- product.title | escape -}}{%- render 'brk-ebook-titulo' -%}
   </a>
   {% if selected_variant.title != 'Default Title' %}
     <span class="text-muted">{{- selected_variant.title -}}</span>

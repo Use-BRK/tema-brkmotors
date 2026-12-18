@@ -119,7 +119,7 @@
                         href="{{ product.url | within: collection }}"
                         arial-label="{{ product.title }}"
                       >
-                        {{ product.title }}
+                        {{ product.title }}{%- render 'brk-ebook-titulo' -%}
                       </a>
                       <div class="variant-select mt-10 flex flex-wrap gap-5">
                         {%- if product.variants.size > 1 -%}

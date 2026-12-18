@@ -364,7 +364,7 @@
                 href="{{ card_product.url }}"
               {% endif %}
             >
-              {{- card_product.title -}}
+              {{- card_product.title -}}{%- render 'brk-ebook-titulo' -%}
             </a>
           {% comment %} Product item rating {% endcomment %}
   

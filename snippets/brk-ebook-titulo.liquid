@@ -1,0 +1,9 @@
+{%- comment -%}
+  BRK — Ebook no nome do produto (Configurações do tema › BRK — Ebook no nome do produto).
+  Mostra um texto (padrão "+ Ebook Digital") logo depois do nome do produto, só na tela. O nome do produto na Shopify
+  não muda, e o texto não entra em alt, aria-label, breadcrumbs, SEO nem dados estruturados.
+  O ebook é incluído no pedido pelo Nimbus (regra "Produto Incluído"), não pela loja.
+{%- endcomment -%}
+{%- if settings.brk_ebook_titulo and settings.brk_ebook_titulo_texto != blank -%}
+  <span class="brk-ebook-titulo"> {{ settings.brk_ebook_titulo_texto | escape }}</span>
+{%- endif -%}

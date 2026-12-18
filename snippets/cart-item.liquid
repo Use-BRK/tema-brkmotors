@@ -263,7 +263,7 @@
   <div class="minicart__product-info flex-1 relative flex flex-column">
     <h3 class="minicart__product-name my-0 fs-small">
       <a class="no-underline heading-color" href="{{- item.url -}}" aria-label="{{ item.product.title | escape }}">
-        {{- item.product.title | escape -}}
+        {{- item.product.title | escape -}}{%- render 'brk-ebook-titulo' -%}
       </a>
     </h3>
     <div class="minicart__item-variant cart-options flex flex-wrap">

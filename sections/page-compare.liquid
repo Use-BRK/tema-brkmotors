@@ -216,7 +216,7 @@
                   href="{{ product.url | within: collection }}"
                   aria-label=" {{ product.title }}"
                 >
-                  {{ product.title }}
+                  {{ product.title }}{%- render 'brk-ebook-titulo' -%}
                 </a>
 
                 {% if hidden_price != true %}

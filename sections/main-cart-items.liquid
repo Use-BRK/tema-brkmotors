@@ -402,7 +402,7 @@
                               href="{{ item.url }}"
                               class="product-item__name unset heading-style no-underline fs-custom block lh-normal pe-20 pe-md-0 word-break"
                             >
-                              {{- item.product.title | escape -}}
+                              {{- item.product.title | escape -}}{%- render 'brk-ebook-titulo' -%}
                             </a>
 
                             {%- if item.product.has_only_default_variant == false

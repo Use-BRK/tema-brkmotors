@@ -355,7 +355,7 @@
             {%- assign p = b.product -%}
             <a class="brk-hs__card-product" href="{{ p.url }}">
               {%- if p.featured_image -%}<img src="{{ p.featured_image | image_url: width: 120 }}" width="56" height="56" alt="{{ p.title | escape }}" loading="lazy">{%- endif -%}
-              <span><span class="brk-hs__card-pname">{{ p.title }}</span><span class="brk-hs__card-price">{{ p.price | money_with_currency }}</span></span>
+              <span><span class="brk-hs__card-pname">{{ p.title }}{%- render 'brk-ebook-titulo' -%}</span><span class="brk-hs__card-price">{{ p.price | money_with_currency }}</span></span>
             </a>
           {%- endif -%}
           {%- assign link = b.link | default: b.product.url -%}

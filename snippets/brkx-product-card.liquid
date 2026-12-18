@@ -12,7 +12,7 @@
     {%- unless product.available -%}<span class="brkx-soldout">{{ section.settings.soldout_label | escape }}</span>{%- endunless -%}
   </a>
   <div class="brkx-product-info">
-    <h3><a href="{{ product.url | escape }}">{{ product.title | escape }}</a></h3>
+    <h3><a href="{{ product.url | escape }}">{{ product.title | escape }}{%- render 'brk-ebook-titulo' -%}</a></h3>
     <p class="brkx-price">
       {%- if product.price_varies -%}<span>{{ section.settings.from_label | escape }} </span>{%- endif -%}
       <strong>{{ product.price_min | money }}</strong>

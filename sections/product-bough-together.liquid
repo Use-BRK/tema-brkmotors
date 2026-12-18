@@ -247,7 +247,7 @@
                           class="heading-style heading-letter-spacing no-underline"
                           href="{{ product.url | within: collection }}"
                         >
-                          {{ product.title }}
+                          {{ product.title }}{%- render 'brk-ebook-titulo' -%}
                         </a>
                       </div>
                       <div class="variant-select mr-15">

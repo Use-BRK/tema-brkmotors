@@ -363,7 +363,7 @@
                                       href="{{- product.url -}}"
                                       aria-label="{{ product.title | escape }}"
                                     >
-                                      {{- product.title | escape -}}
+                                      {{- product.title | escape -}}{%- render 'brk-ebook-titulo' -%}
                                     </a>
                                   </h3>
                                   <div class="block-text-product__price">

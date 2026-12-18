@@ -76,7 +76,7 @@
               class="product-item__name unset heading-style no-underline fs-custom block lh-normal my-0"
               style="--font-size: {{ settings.product_size }}"
             >
-              {{ product.title }}
+              {{ product.title }}{%- render 'brk-ebook-titulo' -%}
             </h3>
             {% if hidden_price == false %}
               <div class="product__price price mb-15">

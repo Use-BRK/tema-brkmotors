@@ -155,7 +155,7 @@
               >  
               <h2 class="product-detail__title heading-letter-spacing fs-26 mt-0 mb-10" {{ block.shopify_attributes }}>
                 {%- if product.title != blank -%}
-                  {{ product.title | escape }}
+                  {{ product.title | escape }}{%- render 'brk-ebook-titulo' -%}
                 {%- else -%}
                   {{ 'onboarding.product_title_example' | t }}
                 {%- endif -%}

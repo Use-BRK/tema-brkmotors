@@ -24,6 +24,17 @@
     ]
   },
   {
+    "name": "BRK — Ebook no nome do produto",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Mostra um texto depois do nome de todo produto na loja: página do produto, vitrines, busca, carrinho e minicart. O nome do produto na Shopify não muda: o texto só aparece na tela."
+      },
+      { "type": "checkbox", "id": "brk_ebook_titulo", "label": "Mostrar o texto depois do nome do produto", "default": false },
+      { "type": "text", "id": "brk_ebook_titulo_texto", "label": "Texto", "default": "+ Ebook Digital" }
+    ]
+  },
+  {
     "name": "t:settings_schema.purchase_code.name",
     "settings": [
       {

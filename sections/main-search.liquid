@@ -246,7 +246,7 @@
                                 <div class="card__information">
                                   <h3 class="card__heading">
                                     <a href="{{ product.url }}" class="full-unstyled-link">
-                                      {{ product.title | escape }}
+                                      {{ product.title | escape }}{%- render 'brk-ebook-titulo' -%}
                                     </a>
                                   </h3>
                                 </div>

@@ -308,6 +308,54 @@
         "reset_spacing": false
       }
     },
+    "brk_explorer_x_detalhes": {
+      "type": "brk-explorer-x-detalhes",
+      "blocks": {
+        "capuz": {
+          "type": "detalhe",
+          "settings": {
+            "default_image": "capuz",
+            "title": "Capuz integrado",
+            "text": "Cobre a cabeça e a nuca."
+          }
+        },
+        "mascara": {
+          "type": "detalhe",
+          "settings": {
+            "default_image": "mascara",
+            "title": "Máscara integrada",
+            "text": "Cobre nariz e boca, com painel perfurado."
+          }
+        },
+        "punho": {
+          "type": "detalhe",
+          "settings": {
+            "default_image": "punho",
+            "title": "Encaixe para o polegar",
+            "text": "Cobre o dorso da mão e firma a manga."
+          }
+        },
+        "uv50": {
+          "type": "detalhe",
+          "settings": {
+            "default_image": "uv50",
+            "title": "Proteção UV50+",
+            "text": "Bloqueia até 98% dos raios UVA e UVB."
+          }
+        }
+      },
+      "block_order": [
+        "capuz",
+        "mascara",
+        "punho",
+        "uv50"
+      ],
+      "settings": {
+        "collection_value": "ExplorerX",
+        "heading": "Detalhes da Explorer X",
+        "accent_color": "#fc5106"
+      }
+    },
     "brk_benefits": {
       "type": "brk-product-benefits",
       "settings": {
@@ -525,6 +573,7 @@
     "breadcrumb",
     "scrolling_text_yFWFAa",
     "main",
+    "brk_explorer_x_detalhes",
     "brk_benefits",
     "brk_specs",
     "divider_tjfNx6",

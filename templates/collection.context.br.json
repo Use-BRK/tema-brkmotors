@@ -19,17 +19,17 @@
       "settings": {
         "section_width": "full_width",
         "color_scheme": "scheme-4faf0e4d-27f4-4d02-bc51-617383bab1a9",
-        "header-34475f3dfc20db1fffc0c48bea2e7044": null,
+        "header-9669ddb8ec00c938ce465a306cacc6fb": null,
         "direction": "right",
         "icon_between_item": "unset",
         "speed": 10,
         "space_between_text": 45,
-        "header-d462afb393afb4830635b3adfafddb6d": null,
+        "header-16f04d171bc03a481866e20923cbae9a": null,
         "font_size": 14,
         "font_weight": "body_weight",
         "uppercase": false,
         "use_heading_font": false,
-        "header-77238a810404ba696bb0a96b494f04e8": null,
+        "header-c68cc314ae403da3e601c47a1b8b6464": null,
         "padding_top": 10,
         "padding_bottom": 10,
         "reset_spacing": false
@@ -91,7 +91,8 @@
               "lancamentos",
               "expedicao-manga-longa",
               "1ª-oferta-brkmotors",
-              "motociclismo"
+              "motociclismo",
+              "caveira-e-militar"
             ]
           }
         }

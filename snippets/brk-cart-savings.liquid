@@ -1,0 +1,29 @@
+{%- comment -%}
+  "Você economizou R$ X" no resumo do minicart/carrinho.
+  Economia = soma do preço cheio dos itens (o maior entre "comparar em" e o preço do produto) − total do carrinho.
+  Cobre preço riscado, descontos automáticos, cupons e kits. Liga/desliga e texto: Configurações do tema > Carrinho > Economia.
+{%- endcomment -%}
+{%- liquid
+  assign sv_full = 0
+  for item in cart.items
+    assign sv_unit = item.original_price
+    if item.variant.compare_at_price > sv_unit
+      assign sv_unit = item.variant.compare_at_price
+    endif
+    assign sv_line = sv_unit | times: item.quantity
+    assign sv_full = sv_full | plus: sv_line
+  endfor
+  assign sv_saved = sv_full | minus: cart.total_price
+-%}
+{%- if settings.cart_savings_enable != false and sv_saved > 0 -%}
+  <div class="brk-cart-savings flex gap-10 justify-between align-center" data-cart-savings>
+    <span class="brk-cart-savings__label">{{ settings.cart_savings_label | default: 'Você economizou' | escape }}</span>
+    <strong class="brk-cart-savings__value">{{ sv_saved | money }}</strong>
+  </div>
+  <style>
+    .brk-cart-savings { margin: 0 0 6px; font-size: 14px; color: var(--color-heading); }
+    .brk-cart-savings__value { color: {{ settings.cart_savings_color | default: '#1e7b45' }}; font-weight: 700; }
+    /* Página do carrinho: fica dentro de .totals, o bloco que o cart.js redesenha ao mudar a quantidade */
+    .totals .brk-cart-savings { width: 100%; margin: 0; font-weight: 400; }
+  </style>
+{%- endif -%}

@@ -1024,6 +1024,7 @@
                 </cart-discount>
               {% endif %}
               <div class="totals flex flex-wrap gap-5 align-center justify-between mb-10 h5 mt-20 pt-25 border-top">
+                {%- render 'brk-cart-savings' -%}
                 <span class="totals__subtotal"> {{ 'general.cart.subtotal' | t }}:</span>
                 <span>{{ cart.total_price | money_with_currency }}</span>
               </div>

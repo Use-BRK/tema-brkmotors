@@ -58,6 +58,11 @@ mobile-navigation-bar > svg {
   padding: 10px;
 }
 
+/* popup flutuante da edrone cobre os itens do minicart: esconde enquanto ele está aberto */
+html.open-minicart #edrone--main--custom-popup--container {
+  display: none !important;
+}
+
 /* Compact cart item styles */
 .cart-item .minicart__product-name {
   line-height: 1.3;
@@ -183,5 +188,86 @@ mobile-navigation-bar > svg {
     margin-top: 0.6rem;
     padding-top: 0;
     padding-bottom: 0;
+  }
+}
+
+/* ---- Itens do carrinho no celular (minicart e /cart): textos compactos e quantidade
+   sem cobrir o preço em telas estreitas. Desktop sem alteração. ---- */
+@media (max-width: 767.98px) {
+  /* Desconto da linha: menor que o nome do produto */
+  .minicart__wrapper .cart-item .discounts,
+  #MainContent .page__cart-item .discounts {
+    margin: 0.4rem 0 0;
+  }
+  .minicart__wrapper .cart-item .discounts__discount,
+  #MainContent .page__cart-item .discounts__discount {
+    color: #1e7b45;
+    font-size: 1.2rem;
+    line-height: 1.35;
+  }
+  .minicart__wrapper .cart-item .icon-discount,
+  #MainContent .page__cart-item .icon-discount {
+    flex-shrink: 0;
+  }
+
+  /* Minicart: editar/remover na mesma linha da quantidade */
+  .minicart__wrapper .cart-item .minicart__bottom {
+    position: absolute !important;
+    inset: auto 0 0 auto !important;
+    flex-direction: row;
+    height: 2.8rem;
+    margin: 0;
+    transform: none;
+  }
+  .minicart__wrapper .cart-item .quantity__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  /* o desenho do "−" tem 1px de altura e ficava no topo da caixa de 8px */
+  .minicart__wrapper .cart-item .quantity__button[name="minus"] svg {
+    height: 1px;
+  }
+
+  /* Página do carrinho */
+  #MainContent .page__cart-item {
+    --custom-width: 8rem !important;
+    grid-template-columns: 8rem minmax(0, 1fr);
+    column-gap: 1.2rem;
+    padding-bottom: 1.6rem;
+    margin-bottom: 1.6rem;
+  }
+  #MainContent .page__cart-item .product-item__name {
+    padding-inline-end: 3.2rem;
+    font-size: 1.5rem !important;
+    line-height: 1.3 !important;
+  }
+  #MainContent .page__cart-item .cart_info cart-remove-button {
+    top: -0.6rem;
+    right: -0.6rem;
+  }
+  #MainContent .page__cart-item .cart_info cart-remove-button .cart-remove {
+    width: 3.2rem;
+    height: 3.2rem;
+  }
+  #MainContent .page__cart-item .cart_info cart-remove-button .remove-icon svg {
+    top: 0.9rem;
+    right: 0.9rem;
+  }
+  /* reserva a largura do seletor de quantidade, que fica no canto direito */
+  #MainContent .page__cart-item .cart-item__totals {
+    min-height: 3.2rem;
+    margin-top: 0.8rem;
+    padding-inline-end: 10.4rem;
+  }
+  #MainContent .page__cart-item .cart-item__quantity {
+    bottom: 1.6rem;
+  }
+  #MainContent .page__cart-item .cart-item__quantity .quantity__button {
+    --custom-width: 3.2rem !important;
+  }
+  #MainContent .page__cart-item .cart-item__quantity .quantity-input {
+    --custom-width: 2.8rem !important;
+    width: 2.8rem;
   }
 }

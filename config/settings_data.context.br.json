@@ -12,6 +12,7 @@
     "market": "br"
   },
   "current": {
+    "brk_ebook_titulo_texto": "+ Ebook",
     "button_radius": 8,
     "badges_rounded_corner": 0,
     "show_sale": true,

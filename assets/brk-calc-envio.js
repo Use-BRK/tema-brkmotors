@@ -11,7 +11,7 @@
   /*
    * Regras exibidas nas duas calculadoras (produto e carrinho/minicart):
    * - Campanha: frete grátis a partir do valor configurado no tema ("Frete grátis a partir de", free_shipping_minimum,
-   *   o mesmo da barra do carrinho; valor do carrinho com descontos) até 25/12/2026, horário de Brasília. A opção mais
+   *   o mesmo da barra do carrinho; valor do carrinho com descontos) até 31/12/2027, horário de Brasília. A opção mais
    *   barata aparece como
    *   "Grátis", como o checkout aplica. Depois da data, a regra se desliga sozinha.
    * - Fabricação: com a tag "prazo_producao", o prazo mostrado é o total (transportadora + 10 dias úteis de fabricação)
@@ -22,7 +22,7 @@
   var REGRAS = {
     // snippets/brk-ab-frete.liquid publica o valor do tema; 0 ou vazio desliga a regra.
     freteGratisAcima: Number(window.BRK_FRETE_GRATIS_ACIMA) || 0,
-    freteGratisAte: '2026-12-25T23:59:59-03:00',
+    freteGratisAte: '2027-12-31T23:59:59-03:00',
     tagFabricacao: 'prazo_producao',
     diasFabricacao: 10,
     textoFabricacao: '(inclui 10 Dias Úteis de Fabricação)'

@@ -26,8 +26,8 @@
         "section_width": "full_width",
         "color_scheme": "scheme-e6eb46f3-2f9c-4508-b6fd-d7b50d025920",
         "show_separator_line": false,
-        "link": "/pages/especial-de-natal",
-        "link_label": "Ver Especial de Natal",
+        "link": "",
+        "link_label": "Ver promoção",
         "uppercase": false,
         "font_size": 14,
         "font_weight": "body_weight",
@@ -37,7 +37,7 @@
       "blocks": {
         "countdown_text_XF7cFC": {
           "type": "countdown_text",
-          "disabled": false,
+          "disabled": true,
           "settings": {
             "badge_hidden_on_mobile": true,
             "paragraph-6a80c17c3999914a073653f51bf36c6d": null,
@@ -67,7 +67,7 @@
         },
         "shipping_countdown_F86tnm": {
           "type": "shipping_countdown",
-          "disabled": false,
+          "disabled": true,
           "name": "Timer",
           "settings": {
             "mobile_style": "boxed",
@@ -96,7 +96,7 @@
         },
         "text_slider_LFaC38": {
           "settings": {
-            "text1": "<strong>&nbsp;10% OFF + FRETE GRÁTIS ACIMA DE R$199&nbsp;</strong>",
+            "text1": "<strong>&nbsp;FRETE GRÁTIS A PARTIR DE R$199&nbsp;</strong>",
             "coupon1": "",
             "coupon1_enabled": false,
             "text2": "",

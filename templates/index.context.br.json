@@ -556,7 +556,7 @@
         "slider_item_black": {
           "type": "slider_item",
           "name": "Especial de Natal",
-          "disabled": false,
+          "disabled": true,
           "settings": {
             "header-203225c59cee14609baa7df64d78950f": null,
             "image": "shopify://shop_images/natal-10off-motors-desktop.jpg",

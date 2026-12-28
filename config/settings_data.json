@@ -156,14 +156,14 @@
     "promo2_pdp_title": "Escolha 2 produtos e ganhe <strong>[percent] OFF no 2º</strong>!",
     "promo2_pdp_line": "Você economiza <strong>[economia]</strong>",
     "promo2_pdp_note": "Válido para camisas e segundas peles.",
-    "pct_enable": true,
+    "pct_enable": false,
     "pct_percent": 10,
     "pct_collections": [
       "camisas-brk"
     ],
     "pct_exclude": [],
     "pct_exclude_types": "Kit, Bandana Tubeneck",
-    "promo_menu_enable": true,
+    "promo_menu_enable": false,
     "promo_menu_text": "Especial de Natal",
     "promo_menu_link": "/pages/especial-de-natal",
     "promo_menu_after": "ExplorerX",

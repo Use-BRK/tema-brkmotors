@@ -74,7 +74,7 @@
     "limit_color": "5",
     "swatch_item_type": "color_swatches",
     "color_swatch_trigger": "Cor, Cores",
-    "size_trigger": "Tamanho",
+    "size_trigger": "Tamanho, Tamanho Baby Look, Tamanho Infantil",
     "search_type": "drawer",
     "search_result": "products",
     "enable_search_suggestion": true,
